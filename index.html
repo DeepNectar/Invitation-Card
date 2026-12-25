@@ -338,7 +338,6 @@
   .email-preview{margin-top:20px;padding:20px;background:#0B0B0F;border:1px solid var(--line);border-radius:12px;max-height:400px;overflow-y:auto}
   .email-preview-label{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px}
   
-  /* IO Modal specific */
   .io-section{background:rgba(212,175,55,.03);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:15px;transition:all .3s}
   .io-section:hover{border-color:rgba(212,175,55,.4);background:rgba(212,175,55,.05)}
   .io-section h3{font-family:var(--serif);color:var(--gold);font-size:1.2rem;margin-bottom:8px;display:flex;align-items:center;gap:10px}
@@ -753,7 +752,7 @@ document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,input,se
 document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.slide-dot,.slide-fullscreen'))ring.classList.remove('hover')});
 
 /* ============ DATA STORE ============ */
-const STORAGE_KEY='invitation_studio_v8';
+const STORAGE_KEY='invitation_studio_v9';
 let store=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
 if(!store){
   store={
@@ -1209,7 +1208,6 @@ function renderAdmin(){
   document.getElementById('allInvGrid').innerHTML=store.invitations.map(renderInvCard).join('')||emptyState();
   const filter=document.getElementById('rsvpInvFilter');
   filter.innerHTML='<option value="all">All Invitations</option>'+store.invitations.map(i=>`<option value="${i.id}">${i.names} (${i.code})</option>`).join('');
-  // Populate export dropdown
   const expSel = document.getElementById('exportInvSelect');
   expSel.innerHTML = '<option value="">— Select Invitation —</option>' + store.invitations.map(i=>`<option value="${i.id}">${i.names} — ${i.type} (${i.code})</option>`).join('');
   renderAllRsvps();
@@ -1496,20 +1494,30 @@ function downloadTailoredTemplate(){
   const eventType = document.getElementById('templateEventType').value;
   const sample = getSampleDataForType(eventType);
   const code = genCode(eventType);
-  
-  // Future date (30 days from now)
   const futureDate = new Date(Date.now()+30*86400000).toISOString().split('T')[0];
   
-  const headers = [
-    'Event Type', 'Event Title', 'Names', 'Date', 'Time',
-    'Venue', 'Location', 'Map Link', 'Dress Code', 'Host',
-    'Hero Image (Drive ID)', 'Video URL (catbox.moe)',
-    'Gallery Images (comma-sep Drive IDs)',
-    'Timeline Story (JSON)', 'Schedule (JSON)',
-    'Invitation Code'
+  const wb = XLSX.utils.book_new();
+  
+  // ============ SHEET 1: EVENT DETAILS ============
+  // Unique headers for this sheet - focused on event core information
+  const eventHeaders = [
+    'Event Category',
+    'Celebration Title', 
+    'Honoree(s) / Main Names',
+    'Event Date (YYYY-MM-DD)',
+    'Event Time (HH:MM)',
+    'Venue Name',
+    'City / Region',
+    'Google Maps Directions URL',
+    'Attire / Dress Code',
+    'Host / Organizer',
+    'Hero Image (Drive File ID)',
+    'Featured Video URL (catbox.moe)',
+    'Gallery Image IDs (comma-separated)',
+    'Unique Access Code'
   ];
   
-  const row = [
+  const eventRow = [
     eventType,
     sample.title,
     sample.names,
@@ -1523,58 +1531,128 @@ function downloadTailoredTemplate(){
     sample.hero,
     sample.videoUrl,
     sample.gallery,
-    sample.story,
-    sample.schedule,
     code
   ];
   
-  const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.aoa_to_sheet([headers, row]);
+  const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
+  wsEvent['!cols'] = [
+    {wch:18},{wch:28},{wch:28},{wch:15},{wch:10},
+    {wch:28},{wch:22},{wch:45},{wch:28},{wch:28},
+    {wch:32},{wch:48},{wch:65},{wch:15}
+  ];
+  XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
   
-  // Set column widths for readability
-  ws['!cols'] = [
-    {wch:15},{wch:25},{wch:25},{wch:12},{wch:8},
-    {wch:25},{wch:20},{wch:40},{wch:25},{wch:25},
-    {wch:30},{wch:45},{wch:60},{wch:80},{wch:80},{wch:15}
+  // ============ SHEET 2: TIMELINE STORY ============
+  // Unique headers for story/timeline entries
+  const storyHeaders = [
+    'Access Code',
+    'Story Year / Era',
+    'Chapter Title',
+    'Story Description',
+    'Associated Image (Drive ID)'
   ];
   
-  XLSX.utils.book_append_sheet(wb, ws, 'Invitation');
+  let storyData = [storyHeaders];
+  try {
+    const storyArr = JSON.parse(sample.story);
+    storyArr.forEach(s => {
+      storyData.push([code, s.year, s.title, s.text, s.img]);
+    });
+  } catch(e){
+    storyData.push([code, '', '', '', '']);
+  }
   
-  // Add instructions sheet
-  const instructions = [
-    ['📋 HOW TO FILL THIS TEMPLATE'],
-    [''],
-    ['FIELD', 'DESCRIPTION', 'EXAMPLE'],
-    ['Event Type', 'Type of event', 'Wedding, Birthday, Anniversary, etc.'],
-    ['Event Title', 'Name of the celebration', 'The Grand Celebration'],
-    ['Names', 'Main heading / couple / honoree', 'Deep & Chota Don'],
-    ['Date', 'Event date (YYYY-MM-DD)', '2026-01-31'],
-    ['Time', 'Event time (HH:MM, 24hr)', '17:00'],
-    ['Venue', 'Venue name', 'The Grand Palace Estate'],
-    ['Location', 'City / area', 'Udaipur, Rajasthan'],
-    ['Map Link', 'Google Maps URL for directions', 'https://maps.google.com/?q=...'],
-    ['Dress Code', 'Attire guidance', 'Black Tie & Traditional'],
-    ['Host', 'Organizer / family name', 'The Sharma Family'],
-    ['Hero Image', 'Google Drive File ID (NOT full URL)', '1aBcDeFgHiJkLmNoPqRsTuVwXyZ'],
-    ['Video URL', 'Full catbox.moe .mp4 URL', 'https://files.catbox.moe/xxx.mp4'],
-    ['Gallery Images', 'Comma-separated Drive File IDs', 'id1, id2, id3'],
-    ['Timeline Story', 'JSON array of story entries', '[{"year":"2021","title":"...","text":"...","img":"DriveID"}]'],
-    ['Schedule', 'JSON array of schedule entries', '[{"time":"5:00 PM","event":"...","loc":"..."}]'],
-    ['Invitation Code', 'Unique access code (auto-generated if blank)', 'WED-A3B9C'],
-    [''],
-    ['💡 IMPORTANT NOTES:'],
-    ['• Images: Use ONLY Google Drive File IDs (the long alphanumeric string from Drive URLs)'],
-    ['• Videos: Use FULL catbox.moe URLs (https://files.catbox.moe/xxx.mp4)'],
-    ['• Multiple images: Separate with commas in the same cell'],
-    ['• JSON fields: Keep the exact JSON format shown in the sample'],
-    ['• Date format: Must be YYYY-MM-DD (e.g., 2026-01-31)'],
-    ['• Time format: Must be HH:MM in 24-hour format (e.g., 17:00)'],
-    [''],
-    ['After filling, use the "Upload & Import" option to create your invitation.']
+  const wsStory = XLSX.utils.aoa_to_sheet(storyData);
+  wsStory['!cols'] = [{wch:15},{wch:15},{wch:25},{wch:50},{wch:32}];
+  XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
+  
+  // ============ SHEET 3: EVENT SCHEDULE ============
+  // Unique headers for schedule/itinerary
+  const schedHeaders = [
+    'Access Code',
+    'Time Slot',
+    'Activity / Program',
+    'Venue / Location Within Venue'
   ];
-  const wsInst = XLSX.utils.aoa_to_sheet(instructions);
-  wsInst['!cols'] = [{wch:20},{wch:50},{wch:50}];
-  XLSX.utils.book_append_sheet(wb, wsInst, 'Instructions');
+  
+  let schedData = [schedHeaders];
+  try {
+    const schedArr = JSON.parse(sample.schedule);
+    schedArr.forEach(s => {
+      schedData.push([code, s.time, s.event, s.loc]);
+    });
+  } catch(e){
+    schedData.push([code, '', '', '']);
+  }
+  
+  const wsSched = XLSX.utils.aoa_to_sheet(schedData);
+  wsSched['!cols'] = [{wch:15},{wch:15},{wch:35},{wch:30}];
+  XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
+  
+  // ============ SHEET 4: FIELD GUIDE (Instructions) ============
+  // Completely different structure - instructions and reference
+  const guideData = [
+    ['📋 FIELD GUIDE — HOW TO FILL THIS TEMPLATE'],
+    [''],
+    ['═══════════════════════════════════════════════════════════'],
+    ['SHEET 1: EVENT DETAILS — Core information about your celebration'],
+    ['═══════════════════════════════════════════════════════════'],
+    ['Column Name', 'What to Enter', 'Example'],
+    ['Event Category', 'Type of event', 'Wedding, Birthday, Anniversary, etc.'],
+    ['Celebration Title', 'Name of the event', 'The Grand Celebration'],
+    ['Honoree(s) / Main Names', 'Couple / birthday person / guest of honor', 'Deep & Chota Don'],
+    ['Event Date (YYYY-MM-DD)', 'Date in ISO format', '2026-01-31'],
+    ['Event Time (HH:MM)', '24-hour time format', '17:00'],
+    ['Venue Name', 'Name of the venue', 'The Grand Palace Estate'],
+    ['City / Region', 'City and state/country', 'Udaipur, Rajasthan'],
+    ['Google Maps Directions URL', 'Full Google Maps link', 'https://maps.google.com/?q=...'],
+    ['Attire / Dress Code', 'What guests should wear', 'Black Tie & Traditional'],
+    ['Host / Organizer', 'Family or organization hosting', 'The Sharma Family'],
+    ['Hero Image (Drive File ID)', 'Google Drive FILE ID only (not URL)', '1aBcDeFgHiJkLmNoPqRsTuVwXyZ'],
+    ['Featured Video URL (catbox.moe)', 'Full catbox.moe video link', 'https://files.catbox.moe/xxx.mp4'],
+    ['Gallery Image IDs', 'Comma-separated Drive File IDs', 'id1, id2, id3'],
+    ['Unique Access Code', 'Auto-generated if left blank', 'WED-A3B9C'],
+    [''],
+    ['═══════════════════════════════════════════════════════════'],
+    ['SHEET 2: LOVE STORY TIMELINE — Your journey / story entries'],
+    ['═══════════════════════════════════════════════════════════'],
+    ['Column Name', 'What to Enter', 'Example'],
+    ['Access Code', 'Same code from Sheet 1', 'WED-A3B9C'],
+    ['Story Year / Era', 'Year or period', '2021'],
+    ['Chapter Title', 'Title of this story moment', 'Where It Began'],
+    ['Story Description', 'The story text', 'A chance meeting...'],
+    ['Associated Image (Drive ID)', 'Drive File ID for this moment', '1aBcDeFgHiJkLmNoPqRsTuVwXyZ'],
+    [''],
+    ['═══════════════════════════════════════════════════════════'],
+    ['SHEET 3: EVENT SCHEDULE — Timeline of the event day'],
+    ['═══════════════════════════════════════════════════════════'],
+    ['Column Name', 'What to Enter', 'Example'],
+    ['Access Code', 'Same code from Sheet 1', 'WED-A3B9C'],
+    ['Time Slot', 'Time of activity', '5:00 PM'],
+    ['Activity / Program', 'What happens', 'Wedding Ceremony'],
+    ['Venue / Location Within Venue', 'Where it happens', 'Garden Pavilion'],
+    [''],
+    ['═══════════════════════════════════════════════════════════'],
+    ['💡 CRITICAL NOTES:'],
+    ['═══════════════════════════════════════════════════════════'],
+    ['• IMAGES: Use ONLY Google Drive File IDs (the long string from Drive URLs)'],
+    ['  Example Drive URL: https://drive.google.com/file/d/1aBcDeFgHiJkLmNoPqRsTuVwXyZ/view'],
+    ['  Extract just: 1aBcDeFgHiJkLmNoPqRsTuVwXyZ'],
+    [''],
+    ['• VIDEOS: Use FULL catbox.moe URLs (not just IDs)'],
+    ['  Example: https://files.catbox.moe/abc123.mp4'],
+    [''],
+    ['• MULTIPLE IMAGES: Separate with commas in the same cell'],
+    ['  Example: id1, id2, id3, id4'],
+    [''],
+    ['• DATE FORMAT: Must be YYYY-MM-DD (e.g., 2026-01-31)'],
+    ['• TIME FORMAT: Must be HH:MM in 24-hour format (e.g., 17:00)'],
+    [''],
+    ['After filling all sheets, use "Upload & Import" to create your invitation.']
+  ];
+  const wsGuide = XLSX.utils.aoa_to_sheet(guideData);
+  wsGuide['!cols'] = [{wch:35},{wch:50},{wch:50}];
+  XLSX.utils.book_append_sheet(wb, wsGuide, 'Field Guide');
   
   XLSX.writeFile(wb, `${eventType.replace(/\s+/g,'_')}_Template_${code}.xlsx`);
   toast(`${eventType} template downloaded ✦`);
@@ -1591,56 +1669,92 @@ function handleImport(event){
       const data = new Uint8Array(e.target.result);
       const wb = XLSX.read(data, { type: 'array' });
       
-      // Look for 'Invitation' sheet (primary) or first sheet
-      let sheetName = wb.SheetNames.find(s => s.toLowerCase() === 'invitation') || wb.SheetNames[0];
-      const ws = wb.Sheets[sheetName];
-      const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+      // Find the Event Details sheet (or first sheet)
+      let eventSheetName = wb.SheetNames.find(s => s.toLowerCase().includes('event')) || wb.SheetNames[0];
+      const wsEvent = wb.Sheets[eventSheetName];
+      const eventRows = XLSX.utils.sheet_to_json(wsEvent, { defval: '' });
       
-      if(!rows.length){
+      if(!eventRows.length){
         toast('⚠️ No data found in file');
         return;
       }
       
-      const row = rows[0];
-      const preview = document.getElementById('importPreview');
+      const row = eventRows[0];
       
-      // Parse JSON fields safely
-      let story = [], schedule = [];
-      try {
-        if(row['Timeline Story (JSON)']) story = JSON.parse(row['Timeline Story (JSON)']);
-      } catch(e){}
-      try {
-        if(row['Schedule (JSON)']) schedule = JSON.parse(row['Schedule (JSON)']);
-      } catch(e){}
+      // Map flexible column names to our fields
+      const getField = (keys) => {
+        for (const key of keys) {
+          const found = Object.keys(row).find(k => k.toLowerCase().includes(key.toLowerCase()));
+          if (found && row[found]) return row[found];
+        }
+        return '';
+      };
+      
+      // Parse Timeline Story sheet
+      let story = [];
+      const storySheetName = wb.SheetNames.find(s => s.toLowerCase().includes('story') || s.toLowerCase().includes('timeline'));
+      if (storySheetName) {
+        const wsStory = wb.Sheets[storySheetName];
+        const storyRows = XLSX.utils.sheet_to_json(wsStory, { defval: '' });
+        story = storyRows.map(r => {
+          const year = getField.call(null, ['Year', 'Era']) || '';
+          const title = Object.keys(r).find(k => k.toLowerCase().includes('title') || k.toLowerCase().includes('chapter'));
+          const text = Object.keys(r).find(k => k.toLowerCase().includes('description') || k.toLowerCase().includes('text'));
+          const img = Object.keys(r).find(k => k.toLowerCase().includes('image') || k.toLowerCase().includes('drive'));
+          return {
+            year: String(r[Object.keys(r)[1]] || ''),
+            title: r[title] || '',
+            text: r[text] || '',
+            img: r[img] || ''
+          };
+        }).filter(s => s.title || s.text);
+      }
+      
+      // Parse Schedule sheet
+      let schedule = [];
+      const schedSheetName = wb.SheetNames.find(s => s.toLowerCase().includes('schedule'));
+      if (schedSheetName) {
+        const wsSched = wb.Sheets[schedSheetName];
+        const schedRows = XLSX.utils.sheet_to_json(wsSched, { defval: '' });
+        schedule = schedRows.map(r => {
+          const keys = Object.keys(r);
+          return {
+            time: r[keys[1]] || '',
+            event: r[keys[2]] || '',
+            loc: r[keys[3]] || ''
+          };
+        }).filter(s => s.event);
+      }
       
       // Parse gallery (comma-separated)
-      const gallery = String(row['Gallery Images (comma-sep Drive IDs)'] || '')
-        .split(',').map(s => s.trim()).filter(Boolean);
+      const galleryStr = getField(['Gallery', 'Image IDs']);
+      const gallery = String(galleryStr).split(',').map(s => s.trim()).filter(Boolean);
       
       const invData = {
         id: 'inv_' + Date.now(),
-        type: row['Event Type'] || 'Custom',
-        title: row['Event Title'] || '',
-        names: row['Names'] || '',
-        date: formatDate(row['Date']),
-        time: formatTime(row['Time']),
-        venue: row['Venue'] || '',
-        location: row['Location'] || '',
-        mapLink: row['Map Link'] || '',
-        dress: row['Dress Code'] || '',
-        host: row['Host'] || '',
-        hero: row['Hero Image (Drive ID)'] || '',
-        videoUrl: row['Video URL (catbox.moe)'] || '',
+        type: getField(['Category', 'Event Type', 'Type']) || 'Custom',
+        title: getField(['Title', 'Celebration']) || '',
+        names: getField(['Names', 'Honoree']) || '',
+        date: formatDate(getField(['Date'])),
+        time: formatTime(getField(['Time'])),
+        venue: getField(['Venue']) || '',
+        location: getField(['City', 'Region', 'Location']) || '',
+        mapLink: getField(['Maps', 'Directions']) || '',
+        dress: getField(['Attire', 'Dress']) || '',
+        host: getField(['Host', 'Organizer']) || '',
+        hero: getField(['Hero', 'Background']) || '',
+        videoUrl: getField(['Video', 'catbox']) || '',
         gallery: gallery,
         story: story,
         schedule: schedule,
-        code: (row['Invitation Code'] || '').trim() || genCode(row['Event Type'] || 'Custom'),
+        code: (getField(['Code', 'Access']) || '').trim() || genCode(getField(['Category', 'Type']) || 'Custom'),
         published: false,
         createdAt: Date.now(),
         guestList: [],
         rsvps: []
       };
       
+      const preview = document.getElementById('importPreview');
       preview.innerHTML = `
         <h4 style="font-family:var(--serif);color:var(--gold);margin-bottom:15px">📋 Import Preview</h4>
         <div style="display:grid;grid-template-columns:140px 1fr;gap:8px;font-size:.85rem">
@@ -1712,44 +1826,89 @@ function exportSelectedInv(){
   const inv = store.invitations.find(i => i.id === id);
   if(!inv){ toast('⚠️ Invitation not found'); return; }
   
-  const headers = [
-    'Event Type', 'Event Title', 'Names', 'Date', 'Time',
-    'Venue', 'Location', 'Map Link', 'Dress Code', 'Host',
-    'Hero Image (Drive ID)', 'Video URL (catbox.moe)',
-    'Gallery Images (comma-sep Drive IDs)',
-    'Timeline Story (JSON)', 'Schedule (JSON)',
-    'Invitation Code'
-  ];
+  const wb = XLSX.utils.book_new();
   
-  const row = [
+  // ============ SHEET 1: EVENT DETAILS ============
+  const eventHeaders = [
+    'Event Category', 'Celebration Title', 'Honoree(s) / Main Names',
+    'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name',
+    'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code',
+    'Host / Organizer', 'Hero Image (Drive File ID)',
+    'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)',
+    'Unique Access Code'
+  ];
+  const eventRow = [
     inv.type, inv.title, inv.names, inv.date, inv.time,
     inv.venue, inv.location, inv.mapLink, inv.dress, inv.host,
-    inv.hero, inv.videoUrl,
-    (inv.gallery || []).join(', '),
-    JSON.stringify(inv.story || []),
-    JSON.stringify(inv.schedule || []),
-    inv.code
+    inv.hero, inv.videoUrl, (inv.gallery || []).join(', '), inv.code
   ];
-  
-  const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.aoa_to_sheet([headers, row]);
-  ws['!cols'] = [
-    {wch:15},{wch:25},{wch:25},{wch:12},{wch:8},
-    {wch:25},{wch:20},{wch:40},{wch:25},{wch:25},
-    {wch:30},{wch:45},{wch:60},{wch:80},{wch:80},{wch:15}
+  const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
+  wsEvent['!cols'] = [
+    {wch:18},{wch:28},{wch:28},{wch:15},{wch:10},
+    {wch:28},{wch:22},{wch:45},{wch:28},{wch:28},
+    {wch:32},{wch:48},{wch:65},{wch:15}
   ];
-  XLSX.utils.book_append_sheet(wb, ws, 'Invitation');
+  XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
   
-  // Add RSVP sheet if any
+  // ============ SHEET 2: LOVE STORY TIMELINE ============
+  const storyHeaders = ['Access Code', 'Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
+  let storyData = [storyHeaders];
+  (inv.story || []).forEach(s => {
+    storyData.push([inv.code, s.year, s.title, s.text, s.img]);
+  });
+  const wsStory = XLSX.utils.aoa_to_sheet(storyData);
+  wsStory['!cols'] = [{wch:15},{wch:15},{wch:25},{wch:50},{wch:32}];
+  XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
+  
+  // ============ SHEET 3: EVENT SCHEDULE ============
+  const schedHeaders = ['Access Code', 'Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
+  let schedData = [schedHeaders];
+  (inv.schedule || []).forEach(s => {
+    schedData.push([inv.code, s.time, s.event, s.loc]);
+  });
+  const wsSched = XLSX.utils.aoa_to_sheet(schedData);
+  wsSched['!cols'] = [{wch:15},{wch:15},{wch:35},{wch:30}];
+  XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
+  
+  // ============ SHEET 4: GUEST RESPONSES (if any RSVPs) ============
   if(inv.rsvps && inv.rsvps.length){
-    const rsvpHeaders = ['Name', 'Status', 'Guests', 'Meal', 'Message', 'Date'];
+    const rsvpHeaders = [
+      'Guest Name',
+      'Attendance Status',
+      'Number of Attendees',
+      'Meal Preference',
+      'Personal Message',
+      'Response Timestamp'
+    ];
     const rsvpRows = inv.rsvps.map(r => [r.name, r.attend, r.guests, r.meal, r.msg, r.date]);
     const wsRsvp = XLSX.utils.aoa_to_sheet([rsvpHeaders, ...rsvpRows]);
-    wsRsvp['!cols'] = [{wch:25},{wch:10},{wch:8},{wch:12},{wch:40},{wch:25}];
-    XLSX.utils.book_append_sheet(wb, wsRsvp, 'RSVPs');
+    wsRsvp['!cols'] = [{wch:25},{wch:15},{wch:18},{wch:15},{wch:45},{wch:28}];
+    XLSX.utils.book_append_sheet(wb, wsRsvp, 'Guest Responses');
   }
   
-  XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi,'_')}_${inv.code}.xlsx`);
+  // ============ SHEET 5: FIELD GUIDE ============
+  const guideData = [
+    ['📋 FIELD GUIDE — YOUR EXPORTED INVITATION'],
+    [''],
+    [`Exported: ${new Date().toLocaleString()}`],
+    [`Invitation Code: ${inv.code}`],
+    [`Event: ${inv.type} — ${inv.title}`],
+    [''],
+    ['This file contains 4-5 sheets:'],
+    [''],
+    ['1. Event Details — Core event information (1 row)'],
+    ['2. Love Story Timeline — Your story entries (multiple rows)'],
+    ['3. Event Schedule — Day-of itinerary (multiple rows)'],
+    ['4. Guest Responses — RSVPs received (if any)'],
+    ['5. Field Guide — This sheet (instructions)'],
+    [''],
+    ['💡 To re-import: Use the "Upload & Import" option in the admin panel.']
+  ];
+  const wsGuide = XLSX.utils.aoa_to_sheet(guideData);
+  wsGuide['!cols'] = [{wch:60}];
+  XLSX.utils.book_append_sheet(wb, wsGuide, 'Field Guide');
+  
+  XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi,'_')}_${inv.code}_Export.xlsx`);
   toast(`${inv.names} exported ✦`);
 }
 
