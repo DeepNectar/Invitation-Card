@@ -126,7 +126,6 @@
   .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease, transform 1s ease}
   .reveal.in{opacity:1;transform:translateY(0)}
 
-  /* SLIDESHOW */
   .slideshow{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
   .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center;animation:slideZoom 8s ease-in-out infinite alternate}
   .slide.active{opacity:1}
@@ -330,6 +329,11 @@
   .share-wa:hover{background:#128C7E}
   .share-email{background:transparent;border:1px solid var(--line);color:var(--text)}
   .share-email:hover{border-color:var(--gold);color:var(--gold)}
+  .share-html{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .share-html:hover{border-color:var(--gold);color:var(--gold)}
+  
+  .email-preview{margin-top:20px;padding:20px;background:#0B0B0F;border:1px solid var(--line);border-radius:12px;max-height:400px;overflow-y:auto}
+  .email-preview-label{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -414,7 +418,6 @@
     <div class="scroll-ind">Scroll to begin</div>
   </section>
 
-  <!-- SLIDESHOW SECTION -->
   <section class="sec" id="slideshow">
     <div class="sec-head reveal"><div class="eyebrow">Captured Moments</div><h2>A Cinematic <em>Journey</em></h2><div class="ornament">✦</div></div>
     <div class="slideshow reveal" id="slideshowEl"></div>
@@ -583,8 +586,19 @@
           <p>Click to upload .csv or .xlsx (Name, Email, Relation)</p>
           <input type="file" id="csvImport" accept=".csv,.xlsx,.xls">
         </div>
-        <button type="button" class="btn-ghost small" onclick="downloadTemplate()">↓ Download Excel Template</button>
+        <button type="button" class="btn-ghost small" onclick="downloadGuestTemplate()">↓ Download Guest List Template</button>
         <div id="guestListPreview" style="margin-top:10px;font-size:.8rem;color:var(--gold)"></div>
+      </div>
+
+      <div class="field">
+        <label>Import Complete Invitation from Excel/CSV</label>
+        <div class="file-upload">
+          <div class="icon">📋</div>
+          <p>Click to upload invitation template (auto-fills all fields)</p>
+          <input type="file" id="invTemplateImport" accept=".csv">
+        </div>
+        <button type="button" class="btn-ghost small" onclick="downloadInvitationTemplate()">↓ Download Invitation Template</button>
+        <div id="invTemplatePreview" style="margin-top:10px;font-size:.8rem;color:var(--gold)"></div>
       </div>
 
       <div class="field"><label>Timeline Story (JSON - optional)</label><textarea id="inv-story" placeholder='[{"year":"2021","title":"Where It Began","text":"...","img":"url"}]' style="min-height:100px;font-family:monospace;font-size:.8rem"></textarea></div>
@@ -599,7 +613,7 @@
 </div>
 
 <div class="modal" id="shareModal">
-  <div class="modal-card" style="max-width:500px">
+  <div class="modal-card" style="max-width:550px">
     <button class="modal-close" onclick="document.getElementById('shareModal').classList.remove('open')">×</button>
     <h2 style="font-size:1.8rem">Share <em>Invitation</em></h2>
     <p class="sub">Send this exclusive link and code to your guest.</p>
@@ -619,10 +633,19 @@
       </button>
       <button class="share-btn-modal share-email" onclick="shareEmail()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        Email
+        Send Email
       </button>
     </div>
-    <button class="btn-ghost" onclick="copyShareLink()" style="width:100%">Copy Link & Instructions</button>
+    <button class="share-btn-modal share-html" onclick="copyHtmlEmail()" style="width:100%;margin-bottom:10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+      Copy HTML Email Code
+    </button>
+    <button class="btn-ghost" onclick="copyShareLink()" style="width:100%">Copy Plain Text</button>
+    
+    <div class="email-preview">
+      <div class="email-preview-label">Email Preview</div>
+      <div id="emailPreviewContent"></div>
+    </div>
   </div>
 </div>
 
@@ -655,7 +678,7 @@ document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,input,se
 document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.slide-dot,.slide-fullscreen'))ring.classList.remove('hover')});
 
 /* ============ DATA STORE ============ */
-const STORAGE_KEY='invitation_studio_v5';
+const STORAGE_KEY='invitation_studio_v6';
 let store=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
 if(!store){
   store={
@@ -800,7 +823,6 @@ function getEventMessage(inv, format='whatsapp'){
   let baseUrl = window.location.origin + window.location.pathname;
   if (window.location.protocol === 'file:') baseUrl = '[Your Deployed Website Link]';
   
-  // Event-specific tone & emoji
   const eventStyles = {
     'Wedding': { emoji:'💍', tone:'romantic', opener:'Together with their families, we joyfully invite you to celebrate the union of', closing:'Your presence would mean the world to us as we begin our forever.' },
     'Engagement': { emoji:'💎', tone:'excited', opener:'With thrilled hearts, we invite you to celebrate our engagement —', closing:'Join us as we take this beautiful step towards forever.' },
@@ -832,7 +854,6 @@ function getEventMessage(inv, format='whatsapp'){
   
   const style = eventStyles[inv.type] || eventStyles['Custom'];
   
-  // Format helpers
   const bold = (t) => format === 'whatsapp' ? `*${t}*` : (format === 'email' ? `<b>${t}</b>` : t);
   const italic = (t) => format === 'whatsapp' ? `_${t}_` : (format === 'email' ? `<i>${t}</i>` : t);
   const nl = format === 'email' ? '<br>' : '\n';
@@ -864,7 +885,6 @@ function getEventMessage(inv, format='whatsapp'){
     return msg;
   }
   
-  // WhatsApp / Plain text
   msg += `${style.emoji} ${bold(inv.type.toUpperCase())} ${style.emoji}${nl}${nl}`;
   msg += `${italic(style.opener)}${nl}`;
   msg += `${bold(inv.names)}${nl}${nl}`;
@@ -912,7 +932,6 @@ function renderSite(inv){
   document.getElementById('heroDate').innerHTML=`<span class="bar"></span>${dateStr}<span class="bar"></span>`;
   updateCD();
 
-  // Slideshow
   initSlideshow(inv.gallery || []);
 
   document.getElementById('timeline').innerHTML=(inv.story||[]).map(s=>`
@@ -1095,6 +1114,7 @@ let currentShareInv = null;
 function openShareModal(inv) {
   currentShareInv = inv;
   document.getElementById('shareCode').textContent = inv.code;
+  document.getElementById('emailPreviewContent').innerHTML = getEventMessage(inv, 'email');
   document.getElementById('shareModal').classList.add('open');
 }
 function shareWhatsApp() {
@@ -1107,11 +1127,15 @@ function shareEmail() {
   const body = getEventMessage(currentShareInv, 'email');
   window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+function copyHtmlEmail() {
+  const html = getEventMessage(currentShareInv, 'email');
+  navigator.clipboard.writeText(html);
+  toast('HTML email code copied ✦');
+}
 function copyShareLink() {
   const msg = getEventMessage(currentShareInv, 'plain');
   navigator.clipboard.writeText(msg);
-  toast('Invitation details copied ✦');
-  document.getElementById('shareModal').classList.remove('open');
+  toast('Plain text copied ✦');
 }
 
 document.getElementById('publicShareBtn').addEventListener('click', () => {
@@ -1238,7 +1262,7 @@ document.getElementById('modalClose').addEventListener('click',()=>modal.classLi
 document.getElementById('modalCancel').addEventListener('click',()=>modal.classList.remove('open'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 
-function downloadTemplate() {
+function downloadGuestTemplate() {
   const csvContent = "Name,Email,Relation\nJohn Doe,john@example.com,Friend\nJane Smith,jane@example.com,Family\nAlex Johnson,alex@example.com,Colleague";
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
@@ -1248,7 +1272,21 @@ function downloadTemplate() {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  toast('Excel template downloaded ✦');
+  toast('Guest list template downloaded ✦');
+}
+
+function downloadInvitationTemplate() {
+  const csvContent = `Event Type,Event Title,Names,Date,Time,Venue,Location,Map Link,Dress Code,Host,Hero Image URL,Video URL,Gallery Images (comma-separated),Timeline Story (JSON),Schedule (JSON)
+Wedding,The Grand Celebration,Deep & Chota Don,2026-01-31,17:00,The Grand Palace Estate,"Udaipur, Rajasthan",https://maps.google.com/?q=City+Palace+Udaipur,Black Tie & Traditional Elegance,The Sharma Family,https://images.unsplash.com/photo-1519225421980-715cb0215aed,,https://images.unsplash.com/photo-1519741497674-611481863552,"[{""year"":""2021"",""title"":""Where It Began"",""text"":""A chance meeting..."",""img"":""https://images.unsplash.com/photo-1529634806980-85c4a9833469""}]","[{""time"":""5:00 PM"",""event"":""Ceremony"",""loc"":""Garden""}]"`;
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'Invitation_Template.csv';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  toast('Invitation template downloaded ✦');
 }
 
 document.getElementById('csvImport').addEventListener('change', (e) => {
@@ -1270,9 +1308,63 @@ document.getElementById('csvImport').addEventListener('change', (e) => {
   reader.readAsText(file);
 });
 
+document.getElementById('invTemplateImport').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    const text = event.target.result;
+    const rows = text.split('\n').map(row => {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < row.length; i++) {
+        const char = row[i];
+        if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += char;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    });
+    
+    if (rows.length < 2) {
+      toast('Invalid template file');
+      return;
+    }
+    
+    const data = rows[1];
+    document.getElementById('inv-type').value = data[0] || 'Wedding';
+    document.getElementById('inv-title').value = data[1] || '';
+    document.getElementById('inv-names').value = data[2] || '';
+    document.getElementById('inv-date').value = data[3] || '';
+    document.getElementById('inv-time').value = data[4] || '';
+    document.getElementById('inv-venue').value = data[5] || '';
+    document.getElementById('inv-location').value = data[6] || '';
+    document.getElementById('inv-map').value = data[7] || '';
+    document.getElementById('inv-dress').value = data[8] || '';
+    document.getElementById('inv-host').value = data[9] || '';
+    document.getElementById('inv-hero').value = data[10] || '';
+    document.getElementById('inv-video').value = data[11] || '';
+    document.getElementById('inv-gallery').value = data[12] || '';
+    document.getElementById('inv-story').value = data[13] || '';
+    document.getElementById('inv-schedule').value = data[14] || '';
+    
+    document.getElementById('invTemplatePreview').textContent = `✓ Invitation template loaded successfully`;
+    toast('Invitation template imported ✦');
+  };
+  reader.readAsText(file);
+});
+
 function openModal(inv=null){
   tempGuestList = [];
   document.getElementById('guestListPreview').textContent = '';
+  document.getElementById('invTemplatePreview').textContent = '';
   document.getElementById('invForm').reset();
   document.getElementById('inv-id').value=inv?inv.id:'';
   document.getElementById('modalTitle').innerHTML=inv?'Edit <em>Invitation</em>':'New <em>Invitation</em>';
