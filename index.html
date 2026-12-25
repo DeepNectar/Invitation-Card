@@ -73,7 +73,9 @@
   .btn-ghost{width:100%;padding:14px;background:transparent;border:1px solid var(--line);border-radius:50px;color:var(--text);font-family:var(--sans);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:none;transition:all .3s}
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
   .btn-ghost.small{width:auto;padding:8px 15px;font-size:.75rem;margin-top:10px}
-  .gate-foot{text-align:center;margin-top:25px;font-size:.78rem;color:var(--text-dim)}
+  .gate-foot{text-align:center;margin-top:25px;font-size:.78rem;color:var(--text-dim);display:flex;flex-direction:column;align-items:center;gap:12px}
+  .admin-link{font-size:.7rem;color:var(--gold);opacity:.4;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;padding:8px 16px;border:1px solid rgba(212,175,55,.2);border-radius:20px;transition:all .3s;background:transparent;font-family:var(--sans);user-select:none;-webkit-tap-highlight-color:transparent}
+  .admin-link:hover,.admin-link:active{opacity:1;border-color:var(--gold);background:rgba(212,175,55,.05)}
   .err-msg{color:var(--danger);font-size:.8rem;margin-top:-10px;margin-bottom:15px;display:none}
   .err-msg.show{display:block}
   @media (max-width:900px){#gate{grid-template-columns:1fr}.gate-visual{display:none}.gate-card{padding:35px 25px}}
@@ -331,7 +333,6 @@
 <div class="cursor-ring"></div>
 <div class="cursor-dot"></div>
 
-<!-- LOADING OVERLAY -->
 <div class="loading-overlay" id="loadingOverlay">
   <div class="loading-spinner"></div>
   <div class="loading-text" id="loadingText">Loading...</div>
@@ -363,7 +364,11 @@
         <div class="err-msg" id="errMsg">Invalid or unpublished invitation code.</div>
         <button type="submit" class="btn-gold">Enter the Celebration</button>
       </form>
-      <div class="gate-foot">By entering, you agree to keep this celebration a private affair.</div>
+      <div class="gate-foot">
+        <span>By entering, you agree to keep this celebration a private affair.</span>
+        <!-- 📱 PHONE ADMIN BUTTON - visible but subtle -->
+        <button type="button" class="admin-link" id="phoneAdminBtn" onclick="openAdminModal()">🔐 Admin</button>
+      </div>
     </div>
   </div>
 </div>
@@ -377,7 +382,7 @@
     <form id="adminAuthForm">
       <div class="field">
         <label>Master Key</label>
-        <input type="password" id="masterKey" placeholder="••••••••" required>
+        <input type="password" id="masterKey" placeholder="••••••••" required autocomplete="off">
       </div>
       <div class="err-msg" id="adminErr">Incorrect master key.</div>
       <button type="submit" class="btn-gold">Authenticate</button>
@@ -459,7 +464,7 @@
     <div class="foot-names" id="footNames">—</div>
     <div class="foot-date" id="footDate">—</div>
     <button class="share-btn" id="publicShareBtn">✦ Share this Invitation</button>
-    <div class="foot-copy">CRAFTED WITH LOVE · MMXXVI</div>
+    <div class="foot-copy" id="siteFooter">CRAFTED WITH LOVE · MMXXVI</div>
   </footer>
 </div>
 
@@ -675,7 +680,6 @@ const SUPABASE_CONFIG = {
   anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVqenVvZnFzZnhyZWJva3F3dnNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNzczMTEsImV4cCI6MjExMzc1MzMxMX0.wwSHhg_4uFRY5c52HhNEy5Q7QtNNrzwgTUaF5Czf3Rg'
 };
 
-// Initialize Supabase client
 const { createClient } = window.supabase;
 const db = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
 
@@ -699,9 +703,31 @@ function toast(msg) {
 }
 
 /* ============================================================
+   📱 PHONE ADMIN ACCESS - UNIVERSAL FUNCTION
+   ============================================================ */
+function openAdminModal() {
+  document.getElementById('adminSecretModal').classList.add('open');
+  setTimeout(() => {
+    document.getElementById('masterKey').focus();
+  }, 300);
+}
+
+/* ============================================================
    LOADER
    ============================================================ */
-window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1200));
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1200);
+  
+  // 📱 METHOD 1: URL Hash - visit site.com/#admin
+  const hash = window.location.hash.toLowerCase();
+  if (hash === '#admin' || hash === '#admin-open' || hash === '#master') {
+    setTimeout(() => {
+      openAdminModal();
+      // Clean URL without reload
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }, 1500);
+  }
+});
 
 /* ============================================================
    CURSOR
@@ -864,7 +890,7 @@ function getEventMessage(inv, format = 'whatsapp') {
 }
 
 /* ============================================================
-   RENDER SITE (from invitation object)
+   RENDER SITE
    ============================================================ */
 let currentInv = null;
 async function renderSite(inv) {
@@ -885,7 +911,6 @@ async function renderSite(inv) {
   document.getElementById('heroDate').innerHTML = `<span class="bar"></span>${dateStr}<span class="bar"></span>`;
   updateCD();
 
-  // Load related data from Supabase
   const [galleryRes, storyRes, schedRes] = await Promise.all([
     db.from('gallery_images').select('*').eq('invitation_id', inv.id).order('sort_order'),
     db.from('timeline_stories').select('*').eq('invitation_id', inv.id).order('sort_order'),
@@ -952,16 +977,39 @@ document.getElementById('navToggle').addEventListener('click', () => document.ge
 document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
 
 /* ============================================================
-   HIDDEN ADMIN ACCESS (Ctrl+Shift+A)
+   📱 PHONE ADMIN ACCESS - ALL 3 METHODS
    ============================================================ */
+
+// METHOD 1: URL Hash (already handled in window.load above)
+
+// METHOD 2: Desktop shortcut - Ctrl+Shift+A
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
     e.preventDefault();
-    document.getElementById('adminSecretModal').classList.add('open');
-    document.getElementById('masterKey').focus();
+    openAdminModal();
   }
 });
 
+// METHOD 3: 5-tap footer easter egg (on site footer)
+let footerTapCount = 0;
+let footerTapTimer = null;
+document.getElementById('siteFooter')?.addEventListener('click', () => {
+  footerTapCount++;
+  clearTimeout(footerTapTimer);
+  footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1500);
+  if (footerTapCount >= 5) {
+    footerTapCount = 0;
+    openAdminModal();
+    toast('🔐 Admin access unlocked');
+  }
+});
+
+// METHOD 4: Visible "Admin" button on login gate (phoneAdminBtn)
+// Already wired via onclick="openAdminModal()" in HTML
+
+/* ============================================================
+   HIDDEN ADMIN AUTH
+   ============================================================ */
 document.getElementById('adminAuthForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const key = document.getElementById('masterKey').value;
@@ -981,7 +1029,7 @@ document.getElementById('adminAuthForm').addEventListener('submit', async (e) =>
 });
 
 /* ============================================================
-   PUBLIC AUTH (Login with invitation code)
+   PUBLIC AUTH
    ============================================================ */
 const gate = document.getElementById('gate'), site = document.getElementById('site'), admin = document.getElementById('admin');
 
@@ -1016,7 +1064,7 @@ document.getElementById('logoutBtn').addEventListener('click', logout);
 document.getElementById('adminLogout').addEventListener('click', logout);
 
 /* ============================================================
-   PREVIEW INVITE (admin)
+   PREVIEW INVITE
    ============================================================ */
 async function previewInvite(id) {
   showLoading('Loading invitation...');
@@ -1051,7 +1099,7 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('op
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('open'); if (document.getElementById('slideshowEl').classList.contains('fullscreen')) toggleFullscreen() } });
 
 /* ============================================================
-   RSVP (saves to Supabase)
+   RSVP
    ============================================================ */
 document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1151,38 +1199,25 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 
 async function renderAdmin() {
   showLoading('Loading dashboard...');
-  
-  // Load all invitations
   const { data: invitations, error } = await db.from('invitations').select('*').order('created_at', { ascending: false });
   if (error) { hideLoading(); toast('⚠️ Error: ' + error.message); return; }
-  
-  // Load all RSVPs
   const { data: allRsvps } = await db.from('rsvps').select('*, invitations(names,code)');
-  
   hideLoading();
-  
   const total = invitations.length;
   const pub = invitations.filter(i => i.status === 'published').length;
   const totalRsvp = (allRsvps || []).length;
   const totalGuests = (allRsvps || []).filter(r => r.attendance === 'yes').reduce((s, r) => s + parseInt(r.guests_count || 1), 0);
-  
   document.getElementById('s-inv').textContent = total;
   document.getElementById('s-pub').textContent = pub;
   document.getElementById('s-rsvp').textContent = totalRsvp;
   document.getElementById('s-guests').textContent = totalGuests;
-  
   const recent = invitations.slice(0, 3);
   document.getElementById('recentInvGrid').innerHTML = recent.map(renderInvCard).join('') || emptyState();
   document.getElementById('allInvGrid').innerHTML = invitations.map(renderInvCard).join('') || emptyState();
-  
-  // Populate RSVP filter
   const filter = document.getElementById('rsvpInvFilter');
   filter.innerHTML = '<option value="all">All Invitations</option>' + invitations.map(i => `<option value="${i.id}">${i.names} (${i.code || 'DRAFT'})</option>`).join('');
-  
-  // Populate export dropdown
   const expSel = document.getElementById('exportInvSelect');
   expSel.innerHTML = '<option value="">— Select Invitation —</option>' + invitations.map(i => `<option value="${i.id}">${i.names} — ${i.type} (${i.code || 'DRAFT'})</option>`).join('');
-  
   renderAllRsvps(allRsvps || []);
 }
 
@@ -1197,7 +1232,6 @@ function renderInvCard(inv) {
   const codeDisplay = isPublished && inv.code
     ? `<span>${inv.code}</span><button onclick="copyCode('${inv.code}')">Copy</button>`
     : `<span style="color:var(--text-dim);font-style:italic">Code will appear on publish</span>`;
-  
   return `
     <div class="inv-card">
       <div class="inv-thumb" style="background-image:url('${parseDriveUrl(inv.hero_image)}');position:relative">
@@ -1213,9 +1247,7 @@ function renderInvCard(inv) {
           <button class="inv-btn" onclick="previewInvite('${inv.id}')">Preview</button>
           ${isPublished ? `<button class="inv-btn" onclick="openShareModalById('${inv.id}')">Share</button>` : ''}
           <button class="inv-btn" onclick="editInv('${inv.id}')">Edit</button>
-          ${isPublished
-      ? `<button class="inv-btn" onclick="unpublishInv('${inv.id}')">Unpublish</button>`
-      : `<button class="inv-btn publish" onclick="publishInv('${inv.id}')">🔑 Publish</button>`}
+          ${isPublished ? `<button class="inv-btn" onclick="unpublishInv('${inv.id}')">Unpublish</button>` : `<button class="inv-btn publish" onclick="publishInv('${inv.id}')">🔑 Publish</button>`}
           <button class="inv-btn danger" onclick="deleteInv('${inv.id}')">Delete</button>
         </div>
       </div>
@@ -1224,12 +1256,10 @@ function renderInvCard(inv) {
 }
 
 function copyCode(code) { navigator.clipboard.writeText(code); toast('Code copied: ' + code) }
-
 async function openShareModalById(id) {
   const { data: inv } = await db.from('invitations').select('*').eq('id', id).single();
   if (inv) openShareModal(inv);
 }
-
 async function publishInv(id) {
   if (!confirm('Publish this invitation? A unique code will be generated and cannot be changed.')) return;
   showLoading('Publishing invitation...');
@@ -1239,7 +1269,6 @@ async function publishInv(id) {
   toast(`✓ Published! Code: ${data.code} ✦`);
   renderAdmin();
 }
-
 async function unpublishInv(id) {
   if (!confirm('Unpublish this invitation? The code will be preserved for future use.')) return;
   showLoading('Unpublishing...');
@@ -1249,7 +1278,6 @@ async function unpublishInv(id) {
   toast('Invitation unpublished (code preserved) ✦');
   renderAdmin();
 }
-
 async function deleteInv(id) {
   if (!confirm('Delete this invitation? This cannot be undone.')) return;
   showLoading('Deleting...');
@@ -1259,20 +1287,16 @@ async function deleteInv(id) {
   toast('Invitation deleted ✦');
   renderAdmin();
 }
-
 async function editInv(id) {
   showLoading('Loading invitation...');
   const { data: inv, error } = await db.from('invitations').select('*').eq('id', id).single();
   if (error || !inv) { hideLoading(); toast('⚠️ Not found'); return; }
-  
-  // Load related data
   const [galleryRes, storyRes, schedRes] = await Promise.all([
     db.from('gallery_images').select('*').eq('invitation_id', id).order('sort_order'),
     db.from('timeline_stories').select('*').eq('invitation_id', id).order('sort_order'),
     db.from('event_schedules').select('*').eq('invitation_id', id).order('sort_order')
   ]);
   hideLoading();
-  
   openModal({
     ...inv,
     gallery: (galleryRes.data || []).map(g => g.image_url),
@@ -1280,7 +1304,6 @@ async function editInv(id) {
     schedule: schedRes.data || []
   });
 }
-
 async function renderAllRsvps(allRsvps) {
   const filter = document.getElementById('rsvpInvFilter').value;
   const search = document.getElementById('rsvpSearch').value.toLowerCase();
@@ -1288,7 +1311,6 @@ async function renderAllRsvps(allRsvps) {
   if (filter !== 'all') list = list.filter(r => r.invitation_id === filter);
   if (search) list = list.filter(r => r.guest_name.toLowerCase().includes(search));
   list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-  
   document.getElementById('allRsvpTbody').innerHTML = list.length ? list.map(r => `
     <tr>
       <td><strong>${r.invTitle}</strong><br><small style="color:var(--text-dim)">${r.invCode}</small></td>
@@ -1300,10 +1322,8 @@ async function renderAllRsvps(allRsvps) {
     </tr>
   `).join('') : '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-dim)">No RSVPs yet</td></tr>';
 }
-
 document.getElementById('rsvpInvFilter').addEventListener('change', () => renderAdmin());
 document.getElementById('rsvpSearch').addEventListener('input', () => renderAdmin());
-
 document.getElementById('exportRsvpCsv').addEventListener('click', async () => {
   showLoading('Exporting...');
   const { data: list } = await db.from('rsvps').select('*, invitations(names,code)');
@@ -1317,7 +1337,7 @@ document.getElementById('exportRsvpCsv').addEventListener('click', async () => {
 });
 
 /* ============================================================
-   INVITATION FORM (Create/Update)
+   INVITATION FORM
    ============================================================ */
 const modal = document.getElementById('invModal');
 document.getElementById('newInvBtn').addEventListener('click', () => openModal());
@@ -1356,7 +1376,6 @@ document.getElementById('invForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const id = document.getElementById('inv-id').value;
   const isEdit = !!id;
-  
   const baseData = {
     type: document.getElementById('inv-type').value,
     title: document.getElementById('inv-title').value,
@@ -1371,42 +1390,28 @@ document.getElementById('invForm').addEventListener('submit', async (e) => {
     hero_image: document.getElementById('inv-hero').value,
     video_url: document.getElementById('inv-video').value
   };
-  
   const gallery = document.getElementById('inv-gallery').value.split(',').map(s => s.trim()).filter(Boolean);
   const story = safeJsonParse(document.getElementById('inv-story').value, []);
   const schedule = safeJsonParse(document.getElementById('inv-schedule').value, []);
-  
   showLoading(isEdit ? 'Updating invitation...' : 'Creating invitation...');
-  
   let invId;
   if (isEdit) {
     const { error } = await db.from('invitations').update(baseData).eq('id', id);
     if (error) { hideLoading(); toast('⚠️ ' + error.message); return; }
     invId = id;
-    // Delete and re-insert related data
     await Promise.all([
       db.from('gallery_images').delete().eq('invitation_id', id),
       db.from('timeline_stories').delete().eq('invitation_id', id),
       db.from('event_schedules').delete().eq('invitation_id', id)
     ]);
   } else {
-    // NOTE: status stays 'draft', code stays NULL
     const { data, error } = await db.from('invitations').insert({ ...baseData, status: 'draft' }).select().single();
     if (error) { hideLoading(); toast('⚠️ ' + error.message); return; }
     invId = data.id;
   }
-  
-  // Insert related data
-  if (gallery.length) {
-    await db.from('gallery_images').insert(gallery.map((url, i) => ({ invitation_id: invId, image_url: url, sort_order: i })));
-  }
-  if (story.length) {
-    await db.from('timeline_stories').insert(story.map((s, i) => ({ invitation_id: invId, year: s.year, title: s.title, description: s.text, image_url: s.img, sort_order: i })));
-  }
-  if (schedule.length) {
-    await db.from('event_schedules').insert(schedule.map((s, i) => ({ invitation_id: invId, time_slot: s.time, activity: s.event, location: s.loc, sort_order: i })));
-  }
-  
+  if (gallery.length) await db.from('gallery_images').insert(gallery.map((url, i) => ({ invitation_id: invId, image_url: url, sort_order: i })));
+  if (story.length) await db.from('timeline_stories').insert(story.map((s, i) => ({ invitation_id: invId, year: s.year, title: s.title, description: s.text, image_url: s.img, sort_order: i })));
+  if (schedule.length) await db.from('event_schedules').insert(schedule.map((s, i) => ({ invitation_id: invId, time_slot: s.time, activity: s.event, location: s.loc, sort_order: i })));
   hideLoading();
   toast(isEdit ? 'Invitation updated ✦' : 'Invitation saved as draft ✦ (Code will be generated on publish)');
   modal.classList.remove('open');
@@ -1422,7 +1427,6 @@ document.getElementById('ioBtn').addEventListener('click', async () => {
   document.getElementById('templateStep').classList.remove('active');
   document.getElementById('importPreview').style.display = 'none';
   document.getElementById('importFileInput').value = '';
-  // Populate export dropdown
   const { data: invitations } = await db.from('invitations').select('*').order('created_at', { ascending: false });
   const expSel = document.getElementById('exportInvSelect');
   expSel.innerHTML = '<option value="">— Select Invitation —</option>' + (invitations || []).map(i => `<option value="${i.id}">${i.names} — ${i.type} (${i.code || 'DRAFT'})</option>`).join('');
@@ -1450,40 +1454,24 @@ function downloadTailoredTemplate() {
   const eventType = document.getElementById('templateEventType').value;
   const sample = getSampleDataForType(eventType);
   const futureDate = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
-  
   const wb = XLSX.utils.book_new();
-  
-  // NOTE: NO "Unique Access Code" column — code is auto-generated on publish
-  const eventHeaders = [
-    'Event Category', 'Celebration Title', 'Honoree(s) / Main Names',
-    'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name',
-    'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code',
-    'Host / Organizer', 'Hero Image (Drive File ID)',
-    'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)'
-  ];
-  const eventRow = [
-    eventType, sample.title, sample.names, futureDate, '17:00',
-    sample.venue, sample.location, sample.map_link, sample.dress_code, sample.host,
-    sample.hero_image, sample.video_url, sample.gallery
-  ];
+  const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)'];
+  const eventRow = [eventType, sample.title, sample.names, futureDate, '17:00', sample.venue, sample.location, sample.map_link, sample.dress_code, sample.host, sample.hero_image, sample.video_url, sample.gallery];
   const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
   wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 32 }, { wch: 48 }, { wch: 65 }];
   XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
-  
   const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
   let storyData = [storyHeaders];
   try { JSON.parse(sample.story).forEach(s => storyData.push([s.year, s.title, s.text, s.img])); } catch (e) { }
   const wsStory = XLSX.utils.aoa_to_sheet(storyData);
   wsStory['!cols'] = [{ wch: 15 }, { wch: 25 }, { wch: 50 }, { wch: 32 }];
   XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
-  
   const schedHeaders = ['Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
   let schedData = [schedHeaders];
   try { JSON.parse(sample.schedule).forEach(s => schedData.push([s.time, s.event, s.loc])); } catch (e) { }
   const wsSched = XLSX.utils.aoa_to_sheet(schedData);
   wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
   XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
-  
   const guideData = [
     ['📋 FIELD GUIDE — HOW TO FILL THIS TEMPLATE'],
     [''],
@@ -1522,7 +1510,6 @@ function downloadTailoredTemplate() {
   const wsGuide = XLSX.utils.aoa_to_sheet(guideData);
   wsGuide['!cols'] = [{ wch: 35 }, { wch: 50 }, { wch: 50 }];
   XLSX.utils.book_append_sheet(wb, wsGuide, 'Field Guide');
-  
   XLSX.writeFile(wb, `${eventType.replace(/\s+/g, '_')}_Template.xlsx`);
   toast(`${eventType} template downloaded ✦`);
 }
@@ -1530,19 +1517,15 @@ function downloadTailoredTemplate() {
 async function handleImport(event) {
   const file = event.target.files[0];
   if (!file) return;
-  
   const reader = new FileReader();
   reader.onload = async (e) => {
     try {
       const data = new Uint8Array(e.target.result);
       const wb = XLSX.read(data, { type: 'array' });
-      
       let eventSheetName = wb.SheetNames.find(s => s.toLowerCase().includes('event')) || wb.SheetNames[0];
       const wsEvent = wb.Sheets[eventSheetName];
       const eventRows = XLSX.utils.sheet_to_json(wsEvent, { defval: '' });
-      
       if (!eventRows.length) { toast('⚠️ No data found'); return; }
-      
       const row = eventRows[0];
       const getField = (keys) => {
         for (const key of keys) {
@@ -1551,7 +1534,6 @@ async function handleImport(event) {
         }
         return '';
       };
-      
       let story = [];
       const storySheetName = wb.SheetNames.find(s => s.toLowerCase().includes('story') || s.toLowerCase().includes('timeline'));
       if (storySheetName) {
@@ -1562,7 +1544,6 @@ async function handleImport(event) {
           return { year: String(r[keys[0]] || ''), title: r[keys[1]] || '', text: r[keys[2]] || '', img: r[keys[3]] || '' };
         }).filter(s => s.title || s.text);
       }
-      
       let schedule = [];
       const schedSheetName = wb.SheetNames.find(s => s.toLowerCase().includes('schedule'));
       if (schedSheetName) {
@@ -1573,10 +1554,8 @@ async function handleImport(event) {
           return { time: r[keys[0]] || '', event: r[keys[1]] || '', loc: r[keys[2]] || '' };
         }).filter(s => s.event);
       }
-      
       const galleryStr = getField(['Gallery', 'Image IDs']);
       const gallery = String(galleryStr).split(',').map(s => s.trim()).filter(Boolean);
-      
       const invData = {
         type: getField(['Category', 'Event Type', 'Type']) || 'Custom',
         title: getField(['Title', 'Celebration']) || '',
@@ -1590,9 +1569,8 @@ async function handleImport(event) {
         host: getField(['Host', 'Organizer']) || '',
         hero_image: getField(['Hero', 'Background']) || '',
         video_url: getField(['Video', 'catbox']) || '',
-        status: 'draft'  // Always draft on import — code will be generated on publish
+        status: 'draft'
       };
-      
       const preview = document.getElementById('importPreview');
       preview.innerHTML = `
         <h4 style="font-family:var(--serif);color:var(--gold);margin-bottom:15px">📋 Import Preview</h4>
@@ -1610,23 +1588,18 @@ async function handleImport(event) {
         <button class="btn-gold small" style="margin-top:20px;width:100%" id="confirmImportBtn">✓ Import as Draft</button>
       `;
       preview.style.display = 'block';
-      
       document.getElementById('confirmImportBtn').onclick = async () => {
         showLoading('Creating invitation...');
         const { data: newInv, error } = await db.from('invitations').insert(invData).select().single();
         if (error) { hideLoading(); toast('⚠️ ' + error.message); return; }
-        
-        // Insert related data
         if (gallery.length) await db.from('gallery_images').insert(gallery.map((url, i) => ({ invitation_id: newInv.id, image_url: url, sort_order: i })));
         if (story.length) await db.from('timeline_stories').insert(story.map((s, i) => ({ invitation_id: newInv.id, year: s.year, title: s.title, description: s.text, image_url: s.img, sort_order: i })));
         if (schedule.length) await db.from('event_schedules').insert(schedule.map((s, i) => ({ invitation_id: newInv.id, time_slot: s.time, activity: s.event, location: s.loc, sort_order: i })));
-        
         hideLoading();
         toast(`✓ Imported as draft ✦ Click "Publish" to generate the code`);
         document.getElementById('ioModal').classList.remove('open');
         renderAdmin();
       };
-      
     } catch (err) {
       console.error(err);
       toast('⚠️ Error: ' + err.message);
@@ -1669,11 +1642,9 @@ function formatTime(val) {
 async function exportSelectedInv() {
   const id = document.getElementById('exportInvSelect').value;
   if (!id) { toast('⚠️ Please select an invitation'); return; }
-  
   showLoading('Loading invitation...');
   const { data: inv, error } = await db.from('invitations').select('*').eq('id', id).single();
   if (error || !inv) { hideLoading(); toast('⚠️ Not found'); return; }
-  
   const [galleryRes, storyRes, schedRes, rsvpRes] = await Promise.all([
     db.from('gallery_images').select('*').eq('invitation_id', id).order('sort_order'),
     db.from('timeline_stories').select('*').eq('invitation_id', id).order('sort_order'),
@@ -1681,45 +1652,24 @@ async function exportSelectedInv() {
     db.from('rsvps').select('*').eq('invitation_id', id)
   ]);
   hideLoading();
-  
   const wb = XLSX.utils.book_new();
-  
-  // Event Details (includes code if published)
-  const eventHeaders = [
-    'Event Category', 'Celebration Title', 'Honoree(s) / Main Names',
-    'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name',
-    'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code',
-    'Host / Organizer', 'Hero Image (Drive File ID)',
-    'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)',
-    'Status', 'Invitation Code (auto-generated on publish)'
-  ];
-  const eventRow = [
-    inv.type, inv.title, inv.names, inv.event_date, inv.event_time,
-    inv.venue, inv.location, inv.map_link, inv.dress_code, inv.host,
-    inv.hero_image, inv.video_url, (galleryRes.data || []).map(g => g.image_url).join(', '),
-    inv.status, inv.code || '(Not yet published)'
-  ];
+  const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)', 'Status', 'Invitation Code (auto-generated on publish)'];
+  const eventRow = [inv.type, inv.title, inv.names, inv.event_date, inv.event_time, inv.venue, inv.location, inv.map_link, inv.dress_code, inv.host, inv.hero_image, inv.video_url, (galleryRes.data || []).map(g => g.image_url).join(', '), inv.status, inv.code || '(Not yet published)'];
   const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
   wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 32 }, { wch: 48 }, { wch: 65 }, { wch: 12 }, { wch: 20 }];
   XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
-  
-  // Story
   const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
   let storyData = [storyHeaders];
   (storyRes.data || []).forEach(s => storyData.push([s.year, s.title, s.description, s.image_url]));
   const wsStory = XLSX.utils.aoa_to_sheet(storyData);
   wsStory['!cols'] = [{ wch: 15 }, { wch: 25 }, { wch: 50 }, { wch: 32 }];
   XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
-  
-  // Schedule
   const schedHeaders = ['Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
   let schedData = [schedHeaders];
   (schedRes.data || []).forEach(s => schedData.push([s.time_slot, s.activity, s.location]));
   const wsSched = XLSX.utils.aoa_to_sheet(schedData);
   wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
   XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
-  
-  // RSVPs (if any)
   if (rsvpRes.data && rsvpRes.data.length) {
     const rsvpHeaders = ['Guest Name', 'Attendance Status', 'Number of Attendees', 'Meal Preference', 'Personal Message', 'Response Timestamp'];
     const rsvpRows = rsvpRes.data.map(r => [r.guest_name, r.attendance, r.guests_count, r.meal_preference, r.message, r.created_at]);
@@ -1727,8 +1677,6 @@ async function exportSelectedInv() {
     wsRsvp['!cols'] = [{ wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 45 }, { wch: 28 }];
     XLSX.utils.book_append_sheet(wb, wsRsvp, 'Guest Responses');
   }
-  
-  // Field Guide
   const guideData = [
     ['📋 FIELD GUIDE — YOUR EXPORTED INVITATION'],
     [''],
@@ -1744,7 +1692,6 @@ async function exportSelectedInv() {
   const wsGuide = XLSX.utils.aoa_to_sheet(guideData);
   wsGuide['!cols'] = [{ wch: 70 }];
   XLSX.utils.book_append_sheet(wb, wsGuide, 'Field Guide');
-  
   XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAFT'}_Export.xlsx`);
   toast(`${inv.names} exported ✦`);
 }
