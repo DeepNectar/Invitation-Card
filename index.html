@@ -65,9 +65,6 @@
   .field input,.field textarea,.field select{width:100%;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:.95rem;transition:all .3s}
   .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);background:rgba(212,175,55,.04);box-shadow:0 0 0 3px rgba(212,175,55,.08)}
   .field textarea{resize:vertical;min-height:80px}
-  .row-between{display:flex;justify-content:space-between;align-items:center;margin:8px 0 25px;font-size:.8rem}
-  .row-between a{color:var(--gold);transition:opacity .2s}
-  .row-between a:hover{opacity:.7}
   .btn-gold{position:relative;width:100%;padding:16px;border:none;border-radius:50px;font-family:var(--sans);font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600;color:var(--ink);cursor:none;overflow:hidden;background:linear-gradient(135deg,#D4AF37 0%,#F5E6C8 50%,#D4AF37 100%);background-size:200% 200%;transition:transform .3s, box-shadow .3s;box-shadow:0 10px 30px rgba(212,175,55,.25)}
   .btn-gold:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(212,175,55,.4);background-position:100% 100%}
   .btn-gold::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:left .6s}
@@ -128,6 +125,25 @@
   .sec-head .ornament::before,.sec-head .ornament::after{content:"";width:60px;height:1px;background:var(--line)}
   .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease, transform 1s ease}
   .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* SLIDESHOW */
+  .slideshow{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease;background-size:cover;background-position:center;animation:slideZoom 8s ease-in-out infinite alternate}
+  .slide.active{opacity:1}
+  @keyframes slideZoom{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+  .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(11,11,15,.7))}
+  .slide-caption{position:absolute;bottom:30px;left:40px;right:40px;z-index:2;color:var(--gold-soft);font-family:var(--serif);font-style:italic;font-size:1.3rem;opacity:0;transform:translateY(20px);transition:all 1s ease .5s}
+  .slide.active .slide-caption{opacity:1;transform:translateY(0)}
+  .slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(11,11,15,.5);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--gold);font-size:1.3rem;cursor:none;transition:all .3s;z-index:3;display:flex;align-items:center;justify-content:center}
+  .slide-arrow:hover{background:var(--gold);color:var(--ink)}
+  .slide-arrow.prev{left:20px}
+  .slide-arrow.next{right:20px}
+  .slide-dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+  .slide-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:none;transition:all .3s}
+  .slide-dot.active{background:var(--gold);width:24px;border-radius:4px}
+  .slide-fullscreen{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(11,11,15,.5);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--gold);cursor:none;transition:all .3s;z-index:3;display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .slide-fullscreen:hover{background:var(--gold);color:var(--ink)}
+  .slideshow.fullscreen{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;aspect-ratio:auto;border-radius:0;z-index:999}
 
   .timeline{position:relative;max-width:1000px;margin:0 auto}
   .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--gold),transparent);transform:translateX(-50%)}
@@ -213,7 +229,6 @@
   .confirm-details .row span:first-child{color:var(--text-dim)}
   .confirm-details .row span:last-child{color:var(--gold)}
 
-  /* ADMIN DASHBOARD */
   #admin{display:none;min-height:100vh;padding-top:80px}
   #admin.visible{display:block;animation:fadeIn .5s}
   .admin-wrap{max-width:1300px;margin:0 auto;padding:40px 5% 80px}
@@ -306,7 +321,6 @@
   .toast{position:fixed;bottom:30px;right:30px;padding:16px 24px;background:var(--ink-2);border:1px solid var(--gold);border-radius:12px;color:var(--gold);font-size:.85rem;z-index:500;transform:translateX(400px);transition:transform .4s;box-shadow:0 10px 40px rgba(0,0,0,.5)}
   .toast.show{transform:translateX(0)}
 
-  /* Share Modal Specifics */
   .share-instructions{background:rgba(212,175,55,.05);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0;text-align:center}
   .share-instructions .code-display{font-family:monospace;font-size:1.8rem;color:var(--gold);letter-spacing:.15em;margin:10px 0 15px}
   .share-instructions .instr-text{font-size:.85rem;color:var(--text-dim);line-height:1.5}
@@ -328,7 +342,6 @@
   <div class="loader-bar"></div>
 </div>
 
-<!-- PUBLIC LOGIN GATE -->
 <div id="gate">
   <div class="gate-visual">
     <div class="gate-quote">
@@ -354,7 +367,6 @@
   </div>
 </div>
 
-<!-- HIDDEN ADMIN MODAL (Triggered by Ctrl+Shift+A) -->
 <div class="modal" id="adminSecretModal">
   <div class="modal-card" style="max-width:400px;text-align:center">
     <button class="modal-close" onclick="document.getElementById('adminSecretModal').classList.remove('open')">×</button>
@@ -371,12 +383,12 @@
   </div>
 </div>
 
-<!-- MAIN SITE (Dynamic) -->
 <div id="site">
   <nav class="top" id="nav">
     <div class="nav-logo" id="siteLogo">Invitation</div>
     <div class="nav-links" id="navLinks">
       <a href="#home">Home</a>
+      <a href="#slideshow">Memories</a>
       <a href="#story">Story</a>
       <a href="#details">Details</a>
       <a href="#gallery">Gallery</a>
@@ -401,8 +413,15 @@
     </div>
     <div class="scroll-ind">Scroll to begin</div>
   </section>
+
+  <!-- SLIDESHOW SECTION -->
+  <section class="sec" id="slideshow">
+    <div class="sec-head reveal"><div class="eyebrow">Captured Moments</div><h2>A Cinematic <em>Journey</em></h2><div class="ornament">✦</div></div>
+    <div class="slideshow reveal" id="slideshowEl"></div>
+  </section>
+
   <section class="sec" id="story">
-    <div class="sec-head reveal"><div class="eyebrow">Chapter One</div><h2>Our <em>Love Story</em></h2><div class="ornament">✦</div></div>
+    <div class="sec-head reveal"><div class="eyebrow">Chapter One</div><h2>Our <em>Story</em></h2><div class="ornament">✦</div></div>
     <div class="timeline" id="timeline"></div>
   </section>
   <section class="sec" id="details">
@@ -412,7 +431,7 @@
     <div id="videoSection"></div>
   </section>
   <section class="sec" id="gallery">
-    <div class="sec-head reveal"><div class="eyebrow">Moments</div><h2>A Glimpse of <em>Us</em></h2><div class="ornament">✦</div></div>
+    <div class="sec-head reveal"><div class="eyebrow">Moments</div><h2>Photo <em>Gallery</em></h2><div class="ornament">✦</div></div>
     <div class="gallery reveal" id="galleryGrid"></div>
   </section>
   <section class="sec" id="rsvp">
@@ -431,7 +450,7 @@
         <div class="field"><label>Meal Preference</label>
           <select id="r-meal"><option value="regular">Regular</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option><option value="jain">Jain</option></select>
         </div>
-        <div class="field"><label>A Note for the Couple</label><textarea id="r-msg" placeholder="Share your wishes..."></textarea></div>
+        <div class="field"><label>A Note for the Hosts</label><textarea id="r-msg" placeholder="Share your wishes..."></textarea></div>
         <button type="submit" class="btn-gold">Send with Love</button>
       </form>
     </div>
@@ -440,11 +459,10 @@
     <div class="foot-names" id="footNames">—</div>
     <div class="foot-date" id="footDate">—</div>
     <button class="share-btn" id="publicShareBtn">✦ Share this Invitation</button>
-    <div class="foot-copy" id="secretTrigger">CRAFTED WITH LOVE · MMXXVI</div>
+    <div class="foot-copy">CRAFTED WITH LOVE · MMXXVI</div>
   </footer>
 </div>
 
-<!-- ADMIN DASHBOARD -->
 <div id="admin">
   <nav class="top">
     <div class="nav-logo">Invitation Studio</div>
@@ -460,13 +478,11 @@
       </div>
       <button class="btn-gold small" id="newInvBtn">+ New Invitation</button>
     </div>
-
     <div class="tabs">
       <button class="tab active" data-tab="overview">Overview</button>
       <button class="tab" data-tab="invitations">Invitations</button>
       <button class="tab" data-tab="rsvps">All RSVPs</button>
     </div>
-
     <div class="tab-panel active" id="tab-overview">
       <div class="stats">
         <div class="stat-card"><div class="stat-lbl">Total Invitations</div><div class="stat-val" id="s-inv">0</div><div class="stat-sub">Created events</div></div>
@@ -477,12 +493,10 @@
       <h2 style="font-size:1.5rem;margin-bottom:20px;color:var(--text)">Recent <em style="font-family:var(--script);color:var(--gold);font-style:normal">Invitations</em></h2>
       <div class="inv-grid" id="recentInvGrid"></div>
     </div>
-
     <div class="tab-panel" id="tab-invitations">
       <div class="inv-header"><h2>All <em>Invitations</em></h2></div>
       <div class="inv-grid" id="allInvGrid"></div>
     </div>
-
     <div class="tab-panel" id="tab-rsvps">
       <div class="inv-header"><h2>All <em>RSVPs</em></h2></div>
       <div class="rsvp-tools">
@@ -498,7 +512,6 @@
   </div>
 </div>
 
-<!-- INVITATION MODAL -->
 <div class="modal" id="invModal">
   <div class="modal-card">
     <button class="modal-close" id="modalClose">×</button>
@@ -508,7 +521,34 @@
       <input type="hidden" id="inv-id">
       <div class="form-row">
         <div class="field"><label>Event Type</label>
-          <select id="inv-type"><option value="Wedding">Wedding</option><option value="Birthday">Birthday</option><option value="Anniversary">Anniversary</option><option value="Engagement">Engagement</option><option value="Gala">Gala</option><option value="Corporate">Corporate</option><option value="Other">Other</option></select>
+          <select id="inv-type">
+            <option value="Wedding">💍 Wedding</option>
+            <option value="Engagement">💎 Engagement</option>
+            <option value="Anniversary">🥂 Anniversary</option>
+            <option value="Birthday">🎂 Birthday</option>
+            <option value="Baby Shower">👶 Baby Shower</option>
+            <option value="Bridal Shower">👰 Bridal Shower</option>
+            <option value="Naming Ceremony">🕊️ Naming Ceremony</option>
+            <option value="Religious Ceremony">🙏 Religious Ceremony</option>
+            <option value="Graduation">🎓 Graduation</option>
+            <option value="Retirement">🌅 Retirement</option>
+            <option value="Housewarming">🏡 Housewarming</option>
+            <option value="Reunion">🤝 Reunion</option>
+            <option value="Farewell">👋 Farewell</option>
+            <option value="Welcome Party">🎉 Welcome Party</option>
+            <option value="Dinner Party">🍽️ Dinner Party</option>
+            <option value="Theme Party">🎭 Theme Party</option>
+            <option value="Pool Party">🏊 Pool Party</option>
+            <option value="Corporate Event">💼 Corporate Event</option>
+            <option value="Conference">🎤 Conference</option>
+            <option value="Workshop">📚 Workshop</option>
+            <option value="Product Launch">🚀 Product Launch</option>
+            <option value="Award Ceremony">🏆 Award Ceremony</option>
+            <option value="Concert">🎵 Concert / Performance</option>
+            <option value="Charity Gala">🎗️ Charity / Fundraiser</option>
+            <option value="Memorial">🕯️ Memorial / Funeral</option>
+            <option value="Custom">✨ Custom Event</option>
+          </select>
         </div>
         <div class="field"><label>Event Title</label><input type="text" id="inv-title" placeholder="e.g. The Grand Celebration" required></div>
       </div>
@@ -521,6 +561,7 @@
       <div class="field"><label>Venue Location</label><input type="text" id="inv-location" placeholder="e.g. Udaipur, Rajasthan"></div>
       <div class="field"><label>Map Link (Google Maps URL)</label><input type="url" id="inv-map" placeholder="https://maps.google.com/..."></div>
       <div class="field"><label>Dress Code</label><input type="text" id="inv-dress" placeholder="e.g. Black Tie & Traditional Elegance"></div>
+      <div class="field"><label>Host / Organizer Name</label><input type="text" id="inv-host" placeholder="e.g. The Sharma Family"></div>
       
       <div class="field">
         <label>Hero Background (Google Drive ID/Link or URL)</label>
@@ -531,7 +572,7 @@
         <input type="text" id="inv-video" placeholder="https://files.catbox.moe/xxxxxx.mp4">
       </div>
       <div class="field">
-        <label>Gallery Images (Comma-separated Google Drive IDs/Links or URLs)</label>
+        <label>Slideshow & Gallery Images (Comma-separated Google Drive IDs/Links or URLs)</label>
         <textarea id="inv-gallery" placeholder="url1, https://drive.google.com/file/d/xxx, ..."></textarea>
       </div>
       
@@ -557,13 +598,11 @@
   </div>
 </div>
 
-<!-- SHARE MODAL -->
 <div class="modal" id="shareModal">
   <div class="modal-card" style="max-width:500px">
     <button class="modal-close" onclick="document.getElementById('shareModal').classList.remove('open')">×</button>
     <h2 style="font-size:1.8rem">Share <em>Invitation</em></h2>
     <p class="sub">Send this exclusive link and code to your guest.</p>
-    
     <div class="share-instructions">
       <div style="font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px">Invitation Code</div>
       <div class="code-display" id="shareCode"></div>
@@ -573,7 +612,6 @@
         2. Enter the code above to access the invitation.
       </div>
     </div>
-
     <div class="share-grid">
       <button class="share-btn-modal share-wa" onclick="shareWhatsApp()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
@@ -588,10 +626,8 @@
   </div>
 </div>
 
-<!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox"><button class="lb-close" id="lbClose">×</button><img id="lbImg" src="" alt=""></div>
 
-<!-- CONFIRMATION OVERLAY -->
 <div class="confirm-overlay" id="confirmOverlay">
   <canvas id="confetti"></canvas>
   <div class="confirm-card">
@@ -603,7 +639,6 @@
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
@@ -616,11 +651,11 @@ let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
 function animRing(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
 animRing();
-document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload'))ring.classList.add('hover')});
-document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload'))ring.classList.remove('hover')});
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.slide-dot,.slide-fullscreen'))ring.classList.add('hover')});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.slide-dot,.slide-fullscreen'))ring.classList.remove('hover')});
 
 /* ============ DATA STORE ============ */
-const STORAGE_KEY='invitation_studio_v4';
+const STORAGE_KEY='invitation_studio_v5';
 let store=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
 if(!store){
   store={
@@ -630,13 +665,16 @@ if(!store){
         date:'2026-01-31',time:'17:00',venue:'The Grand Palace Estate',location:'Udaipur, Rajasthan',
         mapLink:'https://maps.google.com/?q=City+Palace+Udaipur',
         dress:'Black Tie & Traditional Elegance',
+        host:'The Sharma & Verma Families',
         hero:'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=2000&q=80',
         videoUrl:'',
         gallery:[
           'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
           'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80',
           'https://images.unsplash.com/photo-1529634806980-85c4a9833469?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80'
+          'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80'
         ],
         story:[
           {year:'2021',title:'Where It Began',text:'A chance meeting, a shared laugh, and the quiet certainty that something extraordinary had just begun.',img:'https://images.unsplash.com/photo-1529634806980-85c4a9833469?auto=format&fit=crop&w=900&q=80'},
@@ -659,7 +697,7 @@ if(!store){
 }
 function saveStore(){localStorage.setItem(STORAGE_KEY,JSON.stringify(store))}
 function genCode(type){
-  const prefix={Wedding:'WED',Birthday:'BDAY',Anniversary:'ANN',Engagement:'ENG',Gala:'GALA',Corporate:'CORP',Other:'EVT'}[type]||'EVT';
+  const prefix={Wedding:'WED',Birthday:'BDAY',Anniversary:'ANN',Engagement:'ENG','Baby Shower':'BABY','Bridal Shower':'BRIDE',Graduation:'GRAD',Retirement:'RET','Housewarming':'HOME',Reunion:'REU',Farewell:'FARE','Welcome Party':'WELC','Dinner Party':'DINE','Theme Party':'PART','Pool Party':'POOL','Corporate Event':'CORP',Conference:'CONF',Workshop:'WORK','Product Launch':'LAUNCH','Award Ceremony':'AWRD',Concert:'LIVE','Charity Gala':'CHAR',Memorial:'MEM',Custom:'EVT'}[type]||'EVT';
   return prefix+'-'+Math.random().toString(36).substring(2,7).toUpperCase();
 }
 
@@ -668,12 +706,8 @@ function parseDriveUrl(url){
   if(!url) return '';
   url = url.trim();
   const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/) || url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if(match){
-    return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
-  }
-  if(url.length > 20 && !url.includes('http') && !url.includes('.')){
-    return `https://drive.google.com/thumbnail?id=${url}&sz=w1000`;
-  }
+  if(match) return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+  if(url.length > 20 && !url.includes('http') && !url.includes('.')) return `https://drive.google.com/thumbnail?id=${url}&sz=w1000`;
   return url;
 }
 
@@ -710,6 +744,152 @@ function updateCD(){
 }
 setInterval(updateCD,1000);
 
+/* ============ SLIDESHOW ============ */
+let slideIndex=0,slideInterval=null,slideImages=[];
+function initSlideshow(images){
+  slideImages = images;
+  slideIndex = 0;
+  const el = document.getElementById('slideshowEl');
+  if(!images || images.length===0){
+    el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-dim);font-style:italic">No images yet</div>';
+    return;
+  }
+  el.innerHTML = images.map((url,i)=>`
+    <div class="slide ${i===0?'active':''}" style="background-image:url('${parseDriveUrl(url)}')">
+      <div class="slide-caption">Memory ${i+1} of ${images.length}</div>
+    </div>
+  `).join('') + `
+    <button class="slide-arrow prev" onclick="changeSlide(-1)">‹</button>
+    <button class="slide-arrow next" onclick="changeSlide(1)">›</button>
+    <div class="slide-dots">${images.map((_,i)=>`<div class="slide-dot ${i===0?'active':''}" onclick="goToSlide(${i})"></div>`).join('')}</div>
+    <button class="slide-fullscreen" onclick="toggleFullscreen()">⛶</button>
+  `;
+  startSlideshow();
+  el.addEventListener('mouseenter',stopSlideshow);
+  el.addEventListener('mouseleave',startSlideshow);
+}
+function changeSlide(dir){
+  slideIndex = (slideIndex + dir + slideImages.length) % slideImages.length;
+  updateSlides();
+}
+function goToSlide(i){
+  slideIndex = i;
+  updateSlides();
+}
+function updateSlides(){
+  document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===slideIndex));
+  document.querySelectorAll('.slide-dot').forEach((d,i)=>d.classList.toggle('active',i===slideIndex));
+}
+function startSlideshow(){
+  stopSlideshow();
+  if(slideImages.length>1) slideInterval = setInterval(()=>changeSlide(1),5000);
+}
+function stopSlideshow(){
+  if(slideInterval){clearInterval(slideInterval);slideInterval=null}
+}
+function toggleFullscreen(){
+  document.getElementById('slideshowEl').classList.toggle('fullscreen');
+}
+
+/* ============ EVENT-SPECIFIC MESSAGE TEMPLATES ============ */
+function getEventMessage(inv, format='whatsapp'){
+  const d = new Date(inv.date + 'T' + inv.time);
+  const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  
+  let baseUrl = window.location.origin + window.location.pathname;
+  if (window.location.protocol === 'file:') baseUrl = '[Your Deployed Website Link]';
+  
+  // Event-specific tone & emoji
+  const eventStyles = {
+    'Wedding': { emoji:'💍', tone:'romantic', opener:'Together with their families, we joyfully invite you to celebrate the union of', closing:'Your presence would mean the world to us as we begin our forever.' },
+    'Engagement': { emoji:'💎', tone:'excited', opener:'With thrilled hearts, we invite you to celebrate our engagement —', closing:'Join us as we take this beautiful step towards forever.' },
+    'Anniversary': { emoji:'🥂', tone:'heartfelt', opener:'Celebrating years of love, laughter, and togetherness. Please join us for the', closing:'Come share in the joy of our journey together.' },
+    'Birthday': { emoji:'🎂', tone:'celebratory', opener:'It\'s time to celebrate! You\'re invited to a special birthday gathering for', closing:'Let\'s make this day unforgettable with cake, laughter, and great company!' },
+    'Baby Shower': { emoji:'👶', tone:'warm', opener:'A little one is on the way! Please join us for a baby shower celebrating', closing:'Your blessings and presence would make this day even more special.' },
+    'Bridal Shower': { emoji:'👰', tone:'elegant', opener:'Join us in showering the bride-to-be with love before her big day.', closing:'Let\'s celebrate the beautiful journey ahead!' },
+    'Naming Ceremony': { emoji:'🕊️', tone:'blessed', opener:'With hearts full of gratitude, we invite you to the naming ceremony of our little one,', closing:'Your blessings would mean the world to our growing family.' },
+    'Religious Ceremony': { emoji:'🙏', tone:'sacred', opener:'With devotion and reverence, we invite you to join us for a sacred ceremony.', closing:'Your presence and prayers would be deeply cherished.' },
+    'Graduation': { emoji:'🎓', tone:'proud', opener:'With immense pride, we invite you to celebrate the graduation of', closing:'Join us as we honor years of hard work and new beginnings!' },
+    'Retirement': { emoji:'🌅', tone:'warm', opener:'After years of dedicated service, it\'s time to celebrate a well-earned retirement. Please join us in honoring', closing:'Let\'s toast to new adventures and well-deserved relaxation!' },
+    'Housewarming': { emoji:'🏡', tone:'welcoming', opener:'We\'ve found our home — and we\'d love for you to be the first to see it! Join us for a housewarming celebration.', closing:'Come make new memories with us in our new space!' },
+    'Reunion': { emoji:'🤝', tone:'nostalgic', opener:'It\'s been too long! Join us for a heartfelt reunion to reconnect, reminisce, and celebrate.', closing:'Let\'s pick up where we left off and make new memories together.' },
+    'Farewell': { emoji:'👋', tone:'bittersweet', opener:'As one chapter closes and another begins, we invite you to bid farewell and bless', closing:'Your presence would make this goodbye truly special.' },
+    'Welcome Party': { emoji:'🎉', tone:'joyful', opener:'New beginnings deserve a warm welcome! Join us as we welcome', closing:'Let\'s kick off this exciting new chapter together!' },
+    'Dinner Party': { emoji:'🍽️', tone:'intimate', opener:'Join us for an intimate evening of fine food, great conversation, and wonderful company.', closing:'We look forward to sharing a memorable evening with you.' },
+    'Theme Party': { emoji:'🎭', tone:'fun', opener:'Get ready for a night of fun, costumes, and unforgettable moments! You\'re invited to our themed celebration.', closing:'Bring your energy and let\'s make it a night to remember!' },
+    'Pool Party': { emoji:'🏊', tone:'playful', opener:'Sun, splashes, and good vibes! Dive into our pool party celebration.', closing:'Don\'t forget your swimsuit and sunscreen!' },
+    'Corporate Event': { emoji:'💼', tone:'professional', opener:'You are cordially invited to an exclusive corporate gathering hosted by', closing:'We look forward to your esteemed presence.' },
+    'Conference': { emoji:'🎤', tone:'professional', opener:'Join industry leaders and innovators at our upcoming conference.', closing:'An opportunity to learn, network, and grow together.' },
+    'Workshop': { emoji:'📚', tone:'educational', opener:'Expand your skills and connect with like-minded individuals at our upcoming workshop.', closing:'Limited seats available — reserve yours today!' },
+    'Product Launch': { emoji:'🚀', tone:'exciting', opener:'Be among the first to experience our latest innovation. You\'re invited to an exclusive product launch.', closing:'Join us as we unveil something extraordinary.' },
+    'Award Ceremony': { emoji:'🏆', tone:'prestigious', opener:'Honor excellence and celebrate achievement at our prestigious awards ceremony.', closing:'Your presence would add great distinction to the evening.' },
+    'Concert': { emoji:'🎵', tone:'vibrant', opener:'Feel the rhythm, live the music! You\'re invited to an unforgettable live performance.', closing:'Get ready for an evening of pure musical magic.' },
+    'Charity Gala': { emoji:'🎗️', tone:'noble', opener:'Join us for an elegant evening dedicated to a cause close to our hearts.', closing:'Together, we can make a difference.' },
+    'Memorial': { emoji:'🕯️', tone:'respectful', opener:'In loving memory of a cherished soul, we gather to celebrate a life beautifully lived.', closing:'Your presence would bring comfort as we honor their memory together.' },
+    'Custom': { emoji:'✨', tone:'warm', opener:'You are warmly invited to a special celebration hosted by', closing:'We would be honored by your presence.' }
+  };
+  
+  const style = eventStyles[inv.type] || eventStyles['Custom'];
+  
+  // Format helpers
+  const bold = (t) => format === 'whatsapp' ? `*${t}*` : (format === 'email' ? `<b>${t}</b>` : t);
+  const italic = (t) => format === 'whatsapp' ? `_${t}_` : (format === 'email' ? `<i>${t}</i>` : t);
+  const nl = format === 'email' ? '<br>' : '\n';
+  const sep = format === 'email' ? '<hr style="border:none;border-top:1px solid #D4AF37;margin:15px 0">' : '──────────────';
+  
+  let msg = '';
+  
+  if (format === 'email') {
+    msg = `<div style="font-family:Georgia,serif;color:#333;max-width:600px;margin:0 auto;padding:30px;background:#0B0B0F;color:#EDE8DD;border-radius:15px">`;
+    msg += `<div style="text-align:center;margin-bottom:25px"><div style="font-size:2.5rem">${style.emoji}</div><div style="font-size:.75rem;letter-spacing:.3em;color:#D4AF37;text-transform:uppercase;margin-top:10px">${inv.type}</div></div>`;
+    msg += `<div style="text-align:center;margin-bottom:25px"><div style="font-size:1.1rem;color:#F5E6C8">${style.opener}</div><div style="font-size:2rem;color:#D4AF37;font-family:Dancing Script,cursive;margin:15px 0">${inv.names}</div></div>`;
+    msg += `<div style="background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:20px;margin:20px 0">`;
+    msg += `<div style="margin-bottom:12px"><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">📅 DATE</span><br><b style="color:#D4AF37">${dateStr}</b></div>`;
+    msg += `<div style="margin-bottom:12px"><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">🕐 TIME</span><br><b style="color:#D4AF37">${timeStr}</b></div>`;
+    msg += `<div style="margin-bottom:12px"><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">📍 VENUE</span><br><b style="color:#D4AF37">${inv.venue}</b><br><span style="color:#EDE8DD">${inv.location||''}</span></div>`;
+    if(inv.dress) msg += `<div style="margin-bottom:12px"><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">👔 DRESS CODE</span><br><b style="color:#D4AF37">${inv.dress}</b></div>`;
+    if(inv.host) msg += `<div><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">🎩 HOSTED BY</span><br><b style="color:#D4AF37">${inv.host}</b></div>`;
+    msg += `</div>`;
+    if(inv.mapLink) msg += `<div style="text-align:center;margin:20px 0"><a href="${inv.mapLink}" style="color:#D4AF37;text-decoration:none;border-bottom:1px solid #D4AF37;padding-bottom:2px">📍 Get Directions on Google Maps ↗</a></div>`;
+    msg += `<div style="background:rgba(212,175,55,.08);border:1px dashed rgba(212,175,55,.3);border-radius:10px;padding:20px;text-align:center;margin:20px 0">`;
+    msg += `<div style="font-size:.75rem;letter-spacing:.2em;color:#9A958A;margin-bottom:8px">YOUR INVITATION CODE</div>`;
+    msg += `<div style="font-size:2rem;color:#D4AF37;font-family:monospace;letter-spacing:.15em;margin:10px 0">${inv.code}</div>`;
+    msg += `<div style="font-size:.85rem;color:#EDE8DD">Visit: <a href="${baseUrl}" style="color:#D4AF37">${baseUrl}</a></div>`;
+    msg += `<div style="font-size:.8rem;color:#9A958A;margin-top:10px">1. Open the link above<br>2. Enter your code to view the invitation</div>`;
+    msg += `</div>`;
+    msg += `<div style="text-align:center;font-style:italic;color:#F5E6C8;margin:25px 0">${style.closing}</div>`;
+    msg += `<div style="text-align:center;font-size:.75rem;color:#9A958A;letter-spacing:.2em;margin-top:30px">CRAFTED WITH LOVE · MMXXVI</div>`;
+    msg += `</div>`;
+    return msg;
+  }
+  
+  // WhatsApp / Plain text
+  msg += `${style.emoji} ${bold(inv.type.toUpperCase())} ${style.emoji}${nl}${nl}`;
+  msg += `${italic(style.opener)}${nl}`;
+  msg += `${bold(inv.names)}${nl}${nl}`;
+  msg += `${sep}${nl}${nl}`;
+  msg += `📅 ${bold('Date:')} ${dateStr}${nl}`;
+  msg += `🕐 ${bold('Time:')} ${timeStr}${nl}`;
+  msg += `📍 ${bold('Venue:')} ${inv.venue}${nl}`;
+  if(inv.location) msg += `   ${inv.location}${nl}`;
+  if(inv.dress) msg += `👔 ${bold('Dress Code:')} ${inv.dress}${nl}`;
+  if(inv.host) msg += `🎩 ${bold('Hosted by:')} ${inv.host}${nl}`;
+  msg += `${nl}${sep}${nl}${nl}`;
+  if(inv.mapLink) msg += `📍 ${bold('Location:')} ${inv.mapLink}${nl}${nl}`;
+  msg += `${bold('🔑 YOUR INVITATION CODE:')}${nl}`;
+  msg += `${bold(inv.code)}${nl}${nl}`;
+  msg += `${bold('🔗 View Invitation:')}${nl}${baseUrl}${nl}${nl}`;
+  msg += `${italic('How to access:')}${nl}`;
+  msg += `1. Open the link above${nl}`;
+  msg += `2. Enter your invitation code${nl}`;
+  msg += `3. View your exclusive invitation${nl}${nl}`;
+  msg += `${italic(style.closing)}${nl}${nl}`;
+  msg += `✨ ✨ ✨`;
+  
+  return msg;
+}
+
 /* ============ RENDER SITE ============ */
 let currentInv=null;
 function renderSite(inv){
@@ -732,6 +912,9 @@ function renderSite(inv){
   document.getElementById('heroDate').innerHTML=`<span class="bar"></span>${dateStr}<span class="bar"></span>`;
   updateCD();
 
+  // Slideshow
+  initSlideshow(inv.gallery || []);
+
   document.getElementById('timeline').innerHTML=(inv.story||[]).map(s=>`
     <div class="tl-item reveal">
       <div class="tl-content"><div class="tl-year">${s.year}</div><h3>${s.title}</h3><p>${s.text}</p></div>
@@ -747,6 +930,7 @@ function renderSite(inv){
       ${inv.mapLink ? `<a href="${inv.mapLink}" target="_blank" class="map-link">Get Directions ↗</a>` : ''}
     </div>
     <div class="detail-card reveal"><div class="detail-icon">✧</div><h3>Dress Code</h3><p>${inv.dress||'As you wish'}</p></div>
+    ${inv.host ? `<div class="detail-card reveal"><div class="detail-icon">🎩</div><h3>Hosted By</h3><p>${inv.host}</p></div>` : ''}
   `;
 
   const sch=document.getElementById('schedule');
@@ -759,9 +943,7 @@ function renderSite(inv){
   const vidSec=document.getElementById('videoSection');
   if(inv.videoUrl && inv.videoUrl.includes('catbox.moe')){
     vidSec.innerHTML=`<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.videoUrl}" type="video/mp4">Your browser does not support the video tag.</video></div>`;
-  } else {
-    vidSec.innerHTML='';
-  }
+  } else vidSec.innerHTML='';
 
   document.getElementById('galleryGrid').innerHTML=(inv.gallery||[]).map(url=>`<div class="gal-item"><img src="${parseDriveUrl(url)}" alt=""></div>`).join('');
   document.querySelectorAll('.gal-item img').forEach(img=>{
@@ -822,6 +1004,7 @@ document.getElementById('loginForm').addEventListener('submit',e=>{
 });
 
 function logout(){
+  stopSlideshow();
   site.classList.remove('visible');admin.classList.remove('visible');gate.classList.remove('hidden');
   document.getElementById('loginForm').reset();
   document.getElementById('previewBackBtn')?.remove();
@@ -840,13 +1023,13 @@ function previewInvite(id) {
   site.classList.add('visible');
   renderSite(inv);
   window.scrollTo(0, 0);
-  
   const backBtn = document.createElement('button');
   backBtn.className = 'nav-logout';
   backBtn.id = 'previewBackBtn';
   backBtn.textContent = '← Back to Admin';
   backBtn.style.marginRight = '15px';
   backBtn.onclick = () => {
+    stopSlideshow();
     site.classList.remove('visible');
     admin.classList.add('visible');
     document.getElementById('previewBackBtn')?.remove();
@@ -858,7 +1041,7 @@ function previewInvite(id) {
 const lb=document.getElementById('lightbox');
 document.getElementById('lbClose').addEventListener('click',()=>lb.classList.remove('open'));
 lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');if(document.getElementById('slideshowEl').classList.contains('fullscreen'))toggleFullscreen()}});
 
 /* ============ RSVP ============ */
 document.getElementById('rsvpForm').addEventListener('submit',e=>{
@@ -914,32 +1097,20 @@ function openShareModal(inv) {
   document.getElementById('shareCode').textContent = inv.code;
   document.getElementById('shareModal').classList.add('open');
 }
-function getShareMessage() {
-  if(!currentShareInv) return '';
-  const d = new Date(currentShareInv.date + 'T' + currentShareInv.time);
-  const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-  
-  // Smart URL detection: if running locally, prompt user to deploy. Otherwise, use live URL.
-  let baseUrl = window.location.origin + window.location.pathname;
-  if (window.location.protocol === 'file:') {
-    baseUrl = '[Your Deployed Website Link Here]';
-  }
-  
-  return `You are cordially invited to ${currentShareInv.title} by ${currentShareInv.names}! ✨\n\n📅 Date: ${dateStr}\n📍 Venue: ${currentShareInv.venue}, ${currentShareInv.location || ''}\n\nTo view your exclusive invitation, please visit:\n${baseUrl}\n\n🔑 Your Invitation Code: ${currentShareInv.code}\n\nWe can't wait to celebrate with you!`;
-}
 function shareWhatsApp() {
-  if (window.location.protocol === 'file:') {
-    toast('⚠️ Deploy this site first for WhatsApp sharing to work perfectly!');
-  }
-  // Using the modern, reliable wa.me API
-  window.open('https://wa.me/?text=' + encodeURIComponent(getShareMessage()), '_blank');
+  if (window.location.protocol === 'file:') toast('⚠️ Deploy this site first for WhatsApp sharing to work!');
+  const msg = getEventMessage(currentShareInv, 'whatsapp');
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 }
 function shareEmail() {
-  window.location.href = `mailto:?subject=${encodeURIComponent(`Invitation: ${currentShareInv.title}`)}&body=${encodeURIComponent(getShareMessage())}`;
+  const subject = `${currentShareInv.type} Invitation: ${currentShareInv.names}`;
+  const body = getEventMessage(currentShareInv, 'email');
+  window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 function copyShareLink() {
-  navigator.clipboard.writeText(getShareMessage());
-  toast('Link and instructions copied to clipboard ✦');
+  const msg = getEventMessage(currentShareInv, 'plain');
+  navigator.clipboard.writeText(msg);
+  toast('Invitation details copied ✦');
   document.getElementById('shareModal').classList.remove('open');
 }
 
@@ -1115,6 +1286,7 @@ function openModal(inv=null){
     document.getElementById('inv-location').value=inv.location||'';
     document.getElementById('inv-map').value=inv.mapLink||'';
     document.getElementById('inv-dress').value=inv.dress||'';
+    document.getElementById('inv-host').value=inv.host||'';
     document.getElementById('inv-hero').value=inv.hero||'';
     document.getElementById('inv-video').value=inv.videoUrl||'';
     document.getElementById('inv-gallery').value=(inv.gallery||[]).join(', ');
@@ -1145,6 +1317,7 @@ document.getElementById('invForm').addEventListener('submit',e=>{
     location:document.getElementById('inv-location').value,
     mapLink:document.getElementById('inv-map').value,
     dress:document.getElementById('inv-dress').value,
+    host:document.getElementById('inv-host').value,
     hero:document.getElementById('inv-hero').value,
     videoUrl:document.getElementById('inv-video').value,
     gallery:document.getElementById('inv-gallery').value.split(',').map(s=>s.trim()).filter(Boolean),
