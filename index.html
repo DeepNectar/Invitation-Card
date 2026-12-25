@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
   :root{
     --ink:#0B0B0F;--ink-2:#111118;--ink-3:#17171F;
@@ -65,6 +66,7 @@
   .field input,.field textarea,.field select{width:100%;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:var(--text);font-family:var(--sans);font-size:.95rem;transition:all .3s}
   .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold);background:rgba(212,175,55,.04);box-shadow:0 0 0 3px rgba(212,175,55,.08)}
   .field textarea{resize:vertical;min-height:80px}
+  .field .hint{font-size:.72rem;color:var(--text-dim);margin-top:6px;font-style:italic}
   .btn-gold{position:relative;width:100%;padding:16px;border:none;border-radius:50px;font-family:var(--sans);font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600;color:var(--ink);cursor:none;overflow:hidden;background:linear-gradient(135deg,#D4AF37 0%,#F5E6C8 50%,#D4AF37 100%);background-size:200% 200%;transition:transform .3s, box-shadow .3s;box-shadow:0 10px 30px rgba(212,175,55,.25)}
   .btn-gold:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(212,175,55,.4);background-position:100% 100%}
   .btn-gold::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:left .6s}
@@ -235,6 +237,7 @@
   .admin-head h1{font-size:2.8rem;color:var(--gold-soft)}
   .admin-head h1 em{font-family:var(--script);color:var(--gold);font-style:normal}
   .admin-head .sub{color:var(--text-dim);font-size:.9rem;margin-top:5px}
+  .admin-actions{display:flex;gap:10px;flex-wrap:wrap}
 
   .tabs{display:flex;gap:5px;margin-bottom:40px;border-bottom:1px solid var(--line);overflow-x:auto}
   .tab{padding:14px 24px;background:transparent;border:none;color:var(--text-dim);font-family:var(--sans);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;cursor:none;transition:all .3s;border-bottom:2px solid transparent;white-space:nowrap}
@@ -334,6 +337,16 @@
   
   .email-preview{margin-top:20px;padding:20px;background:#0B0B0F;border:1px solid var(--line);border-radius:12px;max-height:400px;overflow-y:auto}
   .email-preview-label{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px}
+  
+  .bulk-preview{margin-top:20px;padding:20px;background:rgba(212,175,55,.05);border:1px solid var(--line);border-radius:12px}
+  .bulk-preview h4{font-family:var(--serif);color:var(--gold);margin-bottom:15px;font-size:1.2rem}
+  .bulk-stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .bulk-stat:last-child{border-bottom:none}
+  .bulk-stat span:first-child{color:var(--text-dim)}
+  .bulk-stat span:last-child{color:var(--gold);font-weight:600}
+  
+  .sheet-info{background:rgba(212,175,55,.03);border:1px solid var(--line);border-radius:10px;padding:15px;margin-bottom:20px;font-size:.8rem;color:var(--text-dim);line-height:1.6}
+  .sheet-info strong{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -479,7 +492,11 @@
         <h1>Invitation <em>Studio</em></h1>
         <div class="sub">Create, manage, and publish your luxury invitations</div>
       </div>
-      <button class="btn-gold small" id="newInvBtn">+ New Invitation</button>
+      <div class="admin-actions">
+        <button class="btn-gold small" id="newInvBtn">+ New Invitation</button>
+        <button class="btn-gold small" id="bulkImportBtn" style="background:linear-gradient(135deg,#1a1a22 0%,#2a2a35 100%);color:var(--gold);border:1px solid var(--gold)">⬆ Bulk Import</button>
+        <button class="btn-gold small" id="exportAllBtn" style="background:transparent;color:var(--gold);border:1px solid var(--gold)">⬇ Export All</button>
+      </div>
     </div>
     <div class="tabs">
       <button class="tab active" data-tab="overview">Overview</button>
@@ -505,7 +522,7 @@
       <div class="rsvp-tools">
         <select id="rsvpInvFilter"><option value="all">All Invitations</option></select>
         <input type="text" id="rsvpSearch" placeholder="Search by name...">
-        <button class="btn-gold small" id="exportAllCsv">↓ Export to Excel (.csv)</button>
+        <button class="btn-gold small" id="exportAllCsv">↓ Export RSVPs (.csv)</button>
       </div>
       <table class="rsvp-table">
         <thead><tr><th>Invitation</th><th>Name</th><th>Status</th><th>Guests</th><th>Meal</th><th>Message</th></tr></thead>
@@ -515,6 +532,7 @@
   </div>
 </div>
 
+<!-- SINGLE INVITATION FORM -->
 <div class="modal" id="invModal">
   <div class="modal-card">
     <button class="modal-close" id="modalClose">×</button>
@@ -567,42 +585,22 @@
       <div class="field"><label>Host / Organizer Name</label><input type="text" id="inv-host" placeholder="e.g. The Sharma Family"></div>
       
       <div class="field">
-        <label>Hero Background (Google Drive ID/Link or URL)</label>
-        <input type="text" id="inv-hero" placeholder="https://drive.google.com/... or direct URL">
+        <label>Hero Background Image</label>
+        <input type="text" id="inv-hero" placeholder="Google Drive File ID or URL">
+        <div class="hint">💡 Paste just the Google Drive File ID (e.g., 1aBcDeFgHi...) or a full URL</div>
       </div>
       <div class="field">
         <label>Video URL (Catbox.moe .mp4 link)</label>
         <input type="text" id="inv-video" placeholder="https://files.catbox.moe/xxxxxx.mp4">
       </div>
       <div class="field">
-        <label>Slideshow & Gallery Images (Comma-separated Google Drive IDs/Links or URLs)</label>
-        <textarea id="inv-gallery" placeholder="url1, https://drive.google.com/file/d/xxx, ..."></textarea>
+        <label>Gallery Images (Comma-separated Drive IDs or URLs)</label>
+        <textarea id="inv-gallery" placeholder="1aBcDeFgHi..., 4eFgHiJkLm..., https://..."></textarea>
+        <div class="hint">💡 Each image can be a Google Drive File ID or full URL, separated by commas</div>
       </div>
       
-      <div class="field">
-        <label>Import Guest List from Excel/CSV</label>
-        <div class="file-upload">
-          <div class="icon">📁</div>
-          <p>Click to upload .csv or .xlsx (Name, Email, Relation)</p>
-          <input type="file" id="csvImport" accept=".csv,.xlsx,.xls">
-        </div>
-        <button type="button" class="btn-ghost small" onclick="downloadGuestTemplate()">↓ Download Guest List Template</button>
-        <div id="guestListPreview" style="margin-top:10px;font-size:.8rem;color:var(--gold)"></div>
-      </div>
-
-      <div class="field">
-        <label>Import Complete Invitation from Excel/CSV</label>
-        <div class="file-upload">
-          <div class="icon">📋</div>
-          <p>Click to upload invitation template (auto-fills all fields)</p>
-          <input type="file" id="invTemplateImport" accept=".csv">
-        </div>
-        <button type="button" class="btn-ghost small" onclick="downloadInvitationTemplate()">↓ Download Invitation Template</button>
-        <div id="invTemplatePreview" style="margin-top:10px;font-size:.8rem;color:var(--gold)"></div>
-      </div>
-
-      <div class="field"><label>Timeline Story (JSON - optional)</label><textarea id="inv-story" placeholder='[{"year":"2021","title":"Where It Began","text":"...","img":"url"}]' style="min-height:100px;font-family:monospace;font-size:.8rem"></textarea></div>
-      <div class="field"><label>Schedule (JSON - optional)</label><textarea id="inv-schedule" placeholder='[{"time":"5:00 PM","event":"Ceremony","loc":"Garden"}]' style="min-height:80px;font-family:monospace;font-size:.8rem"></textarea></div>
+      <div class="field"><label>Timeline Story (JSON)</label><textarea id="inv-story" placeholder='[{"year":"2021","title":"Where It Began","text":"...","img":"DriveID"}]' style="min-height:100px;font-family:monospace;font-size:.8rem"></textarea></div>
+      <div class="field"><label>Schedule (JSON)</label><textarea id="inv-schedule" placeholder='[{"time":"5:00 PM","event":"Ceremony","loc":"Garden"}]' style="min-height:80px;font-family:monospace;font-size:.8rem"></textarea></div>
       
       <div class="modal-actions">
         <button type="button" class="btn-cancel" id="modalCancel">Cancel</button>
@@ -612,6 +610,46 @@
   </div>
 </div>
 
+<!-- BULK IMPORT MODAL -->
+<div class="modal" id="bulkModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="document.getElementById('bulkModal').classList.remove('open')">×</button>
+    <h2>Bulk <em>Import</em></h2>
+    <p class="sub">Upload a multi-sheet Excel file to create multiple invitations at once.</p>
+    
+    <div class="sheet-info">
+      <strong>📋 Excel Template Structure (6 Sheets):</strong><br>
+      • <strong>Invitations</strong> — One row per event (core details)<br>
+      • <strong>Gallery Images</strong> — Multiple rows per invitation (Drive File IDs)<br>
+      • <strong>Videos</strong> — Multiple rows per invitation (full catbox.moe URLs)<br>
+      • <strong>Timeline</strong> — Multiple rows per invitation (story entries)<br>
+      • <strong>Schedule</strong> — Multiple rows per invitation (event timeline)<br>
+      • <strong>Guest List</strong> — Multiple rows per invitation (guest details)<br><br>
+      <strong>💡 Images:</strong> Use Google Drive File IDs only (e.g., <code>1aBcDeFgHiJk...</code>)<br>
+      <strong>💡 Videos:</strong> Use full URLs (e.g., <code>https://files.catbox.moe/xxx.mp4</code>)
+    </div>
+    
+    <div class="file-upload">
+      <div class="icon">📊</div>
+      <p>Click to upload .xlsx file</p>
+      <input type="file" id="bulkFileInput" accept=".xlsx,.xls">
+    </div>
+    <button type="button" class="btn-ghost small" onclick="downloadBulkTemplate()">↓ Download Multi-Sheet Template</button>
+    
+    <div id="bulkPreview" style="display:none">
+      <div class="bulk-preview">
+        <h4>📊 Import Preview</h4>
+        <div id="bulkStats"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="cancelBulkImport()">Cancel</button>
+        <button type="button" class="btn-save" onclick="confirmBulkImport()">✓ Import All</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
 <div class="modal" id="shareModal">
   <div class="modal-card" style="max-width:550px">
     <button class="modal-close" onclick="document.getElementById('shareModal').classList.remove('open')">×</button>
@@ -678,7 +716,7 @@ document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,input,se
 document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.slide-dot,.slide-fullscreen'))ring.classList.remove('hover')});
 
 /* ============ DATA STORE ============ */
-const STORAGE_KEY='invitation_studio_v6';
+const STORAGE_KEY='invitation_studio_v7';
 let store=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
 if(!store){
   store={
@@ -689,19 +727,17 @@ if(!store){
         mapLink:'https://maps.google.com/?q=City+Palace+Udaipur',
         dress:'Black Tie & Traditional Elegance',
         host:'The Sharma & Verma Families',
-        hero:'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=2000&q=80',
+        hero:'1aBcDeFgHiJkLmNoPqRsTuVwXyZ', // Google Drive File ID
         videoUrl:'',
         gallery:[
-          'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1529634806980-85c4a9833469?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80'
+          '1aBcDeFgHiJkLmNoPqRsTuVwXyZ',
+          '4eFgHiJkLmNoPqRsTuVwXyZ12',
+          '7hIjKlMnOpQrStUvWxYz12345',
+          '0aBcDeFgHiJkLmNoPqRsTuVwXy'
         ],
         story:[
-          {year:'2021',title:'Where It Began',text:'A chance meeting, a shared laugh, and the quiet certainty that something extraordinary had just begun.',img:'https://images.unsplash.com/photo-1529634806980-85c4a9833469?auto=format&fit=crop&w=900&q=80'},
-          {year:'2025',title:'The Question',text:'Under a sky full of stars, with a ring and a promise — she said yes. We said always.',img:'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80'}
+          {year:'2021',title:'Where It Began',text:'A chance meeting, a shared laugh, and the quiet certainty that something extraordinary had just begun.',img:'1aBcDeFgHiJkLmNoPqRsTuVwXyZ'},
+          {year:'2025',title:'The Question',text:'Under a sky full of stars, with a ring and a promise — she said yes. We said always.',img:'4eFgHiJkLmNoPqRsTuVwXyZ12'}
         ],
         schedule:[
           {time:'4:00 PM',event:'Guest Arrival & Welcome Drinks',loc:'The Courtyard'},
@@ -724,14 +760,29 @@ function genCode(type){
   return prefix+'-'+Math.random().toString(36).substring(2,7).toUpperCase();
 }
 
-/* ============ GOOGLE DRIVE PARSER ============ */
-function parseDriveUrl(url){
-  if(!url) return '';
-  url = url.trim();
-  const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/) || url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if(match) return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
-  if(url.length > 20 && !url.includes('http') && !url.includes('.')) return `https://drive.google.com/thumbnail?id=${url}&sz=w1000`;
-  return url;
+/* ============ GOOGLE DRIVE ID PARSER ============ */
+function parseDriveUrl(input){
+  if(!input) return '';
+  input = String(input).trim();
+  
+  // Try to extract ID from various URL formats
+  const urlMatch = input.match(/\/d\/([a-zA-Z0-9_-]+)/) || 
+                   input.match(/id=([a-zA-Z0-9_-]+)/) || 
+                   input.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+                   input.match(/\/open\?id=([a-zA-Z0-9_-]+)/);
+  
+  let fileId = null;
+  if(urlMatch){
+    fileId = urlMatch[1];
+  } else if(input.length >= 20 && !input.includes('http') && !input.includes('.') && !input.includes('/') && !input.includes(' ')){
+    // Treat as bare Drive File ID
+    fileId = input;
+  } else {
+    // Return as-is (regular URL like Unsplash, catbox, etc.)
+    return input;
+  }
+  
+  return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
 }
 
 /* ============ PARTICLES ============ */
@@ -824,32 +875,32 @@ function getEventMessage(inv, format='whatsapp'){
   if (window.location.protocol === 'file:') baseUrl = '[Your Deployed Website Link]';
   
   const eventStyles = {
-    'Wedding': { emoji:'💍', tone:'romantic', opener:'Together with their families, we joyfully invite you to celebrate the union of', closing:'Your presence would mean the world to us as we begin our forever.' },
-    'Engagement': { emoji:'💎', tone:'excited', opener:'With thrilled hearts, we invite you to celebrate our engagement —', closing:'Join us as we take this beautiful step towards forever.' },
-    'Anniversary': { emoji:'🥂', tone:'heartfelt', opener:'Celebrating years of love, laughter, and togetherness. Please join us for the', closing:'Come share in the joy of our journey together.' },
-    'Birthday': { emoji:'🎂', tone:'celebratory', opener:'It\'s time to celebrate! You\'re invited to a special birthday gathering for', closing:'Let\'s make this day unforgettable with cake, laughter, and great company!' },
-    'Baby Shower': { emoji:'👶', tone:'warm', opener:'A little one is on the way! Please join us for a baby shower celebrating', closing:'Your blessings and presence would make this day even more special.' },
-    'Bridal Shower': { emoji:'👰', tone:'elegant', opener:'Join us in showering the bride-to-be with love before her big day.', closing:'Let\'s celebrate the beautiful journey ahead!' },
-    'Naming Ceremony': { emoji:'🕊️', tone:'blessed', opener:'With hearts full of gratitude, we invite you to the naming ceremony of our little one,', closing:'Your blessings would mean the world to our growing family.' },
-    'Religious Ceremony': { emoji:'🙏', tone:'sacred', opener:'With devotion and reverence, we invite you to join us for a sacred ceremony.', closing:'Your presence and prayers would be deeply cherished.' },
-    'Graduation': { emoji:'🎓', tone:'proud', opener:'With immense pride, we invite you to celebrate the graduation of', closing:'Join us as we honor years of hard work and new beginnings!' },
-    'Retirement': { emoji:'🌅', tone:'warm', opener:'After years of dedicated service, it\'s time to celebrate a well-earned retirement. Please join us in honoring', closing:'Let\'s toast to new adventures and well-deserved relaxation!' },
-    'Housewarming': { emoji:'🏡', tone:'welcoming', opener:'We\'ve found our home — and we\'d love for you to be the first to see it! Join us for a housewarming celebration.', closing:'Come make new memories with us in our new space!' },
-    'Reunion': { emoji:'🤝', tone:'nostalgic', opener:'It\'s been too long! Join us for a heartfelt reunion to reconnect, reminisce, and celebrate.', closing:'Let\'s pick up where we left off and make new memories together.' },
-    'Farewell': { emoji:'👋', tone:'bittersweet', opener:'As one chapter closes and another begins, we invite you to bid farewell and bless', closing:'Your presence would make this goodbye truly special.' },
-    'Welcome Party': { emoji:'🎉', tone:'joyful', opener:'New beginnings deserve a warm welcome! Join us as we welcome', closing:'Let\'s kick off this exciting new chapter together!' },
-    'Dinner Party': { emoji:'🍽️', tone:'intimate', opener:'Join us for an intimate evening of fine food, great conversation, and wonderful company.', closing:'We look forward to sharing a memorable evening with you.' },
-    'Theme Party': { emoji:'🎭', tone:'fun', opener:'Get ready for a night of fun, costumes, and unforgettable moments! You\'re invited to our themed celebration.', closing:'Bring your energy and let\'s make it a night to remember!' },
-    'Pool Party': { emoji:'🏊', tone:'playful', opener:'Sun, splashes, and good vibes! Dive into our pool party celebration.', closing:'Don\'t forget your swimsuit and sunscreen!' },
-    'Corporate Event': { emoji:'💼', tone:'professional', opener:'You are cordially invited to an exclusive corporate gathering hosted by', closing:'We look forward to your esteemed presence.' },
-    'Conference': { emoji:'🎤', tone:'professional', opener:'Join industry leaders and innovators at our upcoming conference.', closing:'An opportunity to learn, network, and grow together.' },
-    'Workshop': { emoji:'📚', tone:'educational', opener:'Expand your skills and connect with like-minded individuals at our upcoming workshop.', closing:'Limited seats available — reserve yours today!' },
-    'Product Launch': { emoji:'🚀', tone:'exciting', opener:'Be among the first to experience our latest innovation. You\'re invited to an exclusive product launch.', closing:'Join us as we unveil something extraordinary.' },
-    'Award Ceremony': { emoji:'🏆', tone:'prestigious', opener:'Honor excellence and celebrate achievement at our prestigious awards ceremony.', closing:'Your presence would add great distinction to the evening.' },
-    'Concert': { emoji:'🎵', tone:'vibrant', opener:'Feel the rhythm, live the music! You\'re invited to an unforgettable live performance.', closing:'Get ready for an evening of pure musical magic.' },
-    'Charity Gala': { emoji:'🎗️', tone:'noble', opener:'Join us for an elegant evening dedicated to a cause close to our hearts.', closing:'Together, we can make a difference.' },
-    'Memorial': { emoji:'🕯️', tone:'respectful', opener:'In loving memory of a cherished soul, we gather to celebrate a life beautifully lived.', closing:'Your presence would bring comfort as we honor their memory together.' },
-    'Custom': { emoji:'✨', tone:'warm', opener:'You are warmly invited to a special celebration hosted by', closing:'We would be honored by your presence.' }
+    'Wedding': { emoji:'💍', opener:'Together with their families, we joyfully invite you to celebrate the union of', closing:'Your presence would mean the world to us as we begin our forever.' },
+    'Engagement': { emoji:'💎', opener:'With thrilled hearts, we invite you to celebrate our engagement —', closing:'Join us as we take this beautiful step towards forever.' },
+    'Anniversary': { emoji:'🥂', opener:'Celebrating years of love, laughter, and togetherness. Please join us for the', closing:'Come share in the joy of our journey together.' },
+    'Birthday': { emoji:'🎂', opener:'It\'s time to celebrate! You\'re invited to a special birthday gathering for', closing:'Let\'s make this day unforgettable with cake, laughter, and great company!' },
+    'Baby Shower': { emoji:'👶', opener:'A little one is on the way! Please join us for a baby shower celebrating', closing:'Your blessings and presence would make this day even more special.' },
+    'Bridal Shower': { emoji:'👰', opener:'Join us in showering the bride-to-be with love before her big day.', closing:'Let\'s celebrate the beautiful journey ahead!' },
+    'Naming Ceremony': { emoji:'🕊️', opener:'With hearts full of gratitude, we invite you to the naming ceremony of our little one,', closing:'Your blessings would mean the world to our growing family.' },
+    'Religious Ceremony': { emoji:'🙏', opener:'With devotion and reverence, we invite you to join us for a sacred ceremony.', closing:'Your presence and prayers would be deeply cherished.' },
+    'Graduation': { emoji:'🎓', opener:'With immense pride, we invite you to celebrate the graduation of', closing:'Join us as we honor years of hard work and new beginnings!' },
+    'Retirement': { emoji:'🌅', opener:'After years of dedicated service, it\'s time to celebrate a well-earned retirement. Please join us in honoring', closing:'Let\'s toast to new adventures and well-deserved relaxation!' },
+    'Housewarming': { emoji:'🏡', opener:'We\'ve found our home — and we\'d love for you to be the first to see it! Join us for a housewarming celebration.', closing:'Come make new memories with us in our new space!' },
+    'Reunion': { emoji:'🤝', opener:'It\'s been too long! Join us for a heartfelt reunion to reconnect, reminisce, and celebrate.', closing:'Let\'s pick up where we left off and make new memories together.' },
+    'Farewell': { emoji:'👋', opener:'As one chapter closes and another begins, we invite you to bid farewell and bless', closing:'Your presence would make this goodbye truly special.' },
+    'Welcome Party': { emoji:'🎉', opener:'New beginnings deserve a warm welcome! Join us as we welcome', closing:'Let\'s kick off this exciting new chapter together!' },
+    'Dinner Party': { emoji:'🍽️', opener:'Join us for an intimate evening of fine food, great conversation, and wonderful company.', closing:'We look forward to sharing a memorable evening with you.' },
+    'Theme Party': { emoji:'🎭', opener:'Get ready for a night of fun, costumes, and unforgettable moments! You\'re invited to our themed celebration.', closing:'Bring your energy and let\'s make it a night to remember!' },
+    'Pool Party': { emoji:'🏊', opener:'Sun, splashes, and good vibes! Dive into our pool party celebration.', closing:'Don\'t forget your swimsuit and sunscreen!' },
+    'Corporate Event': { emoji:'💼', opener:'You are cordially invited to an exclusive corporate gathering hosted by', closing:'We look forward to your esteemed presence.' },
+    'Conference': { emoji:'🎤', opener:'Join industry leaders and innovators at our upcoming conference.', closing:'An opportunity to learn, network, and grow together.' },
+    'Workshop': { emoji:'📚', opener:'Expand your skills and connect with like-minded individuals at our upcoming workshop.', closing:'Limited seats available — reserve yours today!' },
+    'Product Launch': { emoji:'🚀', opener:'Be among the first to experience our latest innovation. You\'re invited to an exclusive product launch.', closing:'Join us as we unveil something extraordinary.' },
+    'Award Ceremony': { emoji:'🏆', opener:'Honor excellence and celebrate achievement at our prestigious awards ceremony.', closing:'Your presence would add great distinction to the evening.' },
+    'Concert': { emoji:'🎵', opener:'Feel the rhythm, live the music! You\'re invited to an unforgettable live performance.', closing:'Get ready for an evening of pure musical magic.' },
+    'Charity Gala': { emoji:'🎗️', opener:'Join us for an elegant evening dedicated to a cause close to our hearts.', closing:'Together, we can make a difference.' },
+    'Memorial': { emoji:'🕯️', opener:'In loving memory of a cherished soul, we gather to celebrate a life beautifully lived.', closing:'Your presence would bring comfort as we honor their memory together.' },
+    'Custom': { emoji:'✨', opener:'You are warmly invited to a special celebration hosted by', closing:'We would be honored by your presence.' }
   };
   
   const style = eventStyles[inv.type] || eventStyles['Custom'];
@@ -1249,122 +1300,18 @@ document.getElementById('exportAllCsv').addEventListener('click',()=>{
   const header='Invitation,Code,Name,Status,Guests,Meal,Message,Date\n';
   const rows=list.map(r=>`"${r.invTitle}","${r.invCode}","${r.name}","${r.attend}","${r.guests}","${r.meal}","${(r.msg||'').replace(/"/g,'""')}","${r.date}"`).join('\n');
   const blob=new Blob([header+rows],{type:'text/csv;charset=utf-8;'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='all-rsvps-excel-compatible.csv';a.click();
-  toast('Exported to Excel (.csv) ✦');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='all-rsvps.csv';a.click();
+  toast('RSVPs exported ✦');
 });
 
-/* ============ MODAL & IMPORT ============ */
+/* ============ SINGLE INVITATION MODAL ============ */
 const modal=document.getElementById('invModal');
-let tempGuestList = [];
-
 document.getElementById('newInvBtn').addEventListener('click',()=>openModal());
 document.getElementById('modalClose').addEventListener('click',()=>modal.classList.remove('open'));
 document.getElementById('modalCancel').addEventListener('click',()=>modal.classList.remove('open'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 
-function downloadGuestTemplate() {
-  const csvContent = "Name,Email,Relation\nJohn Doe,john@example.com,Friend\nJane Smith,jane@example.com,Family\nAlex Johnson,alex@example.com,Colleague";
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'Guest_List_Template.csv';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  toast('Guest list template downloaded ✦');
-}
-
-function downloadInvitationTemplate() {
-  const csvContent = `Event Type,Event Title,Names,Date,Time,Venue,Location,Map Link,Dress Code,Host,Hero Image URL,Video URL,Gallery Images (comma-separated),Timeline Story (JSON),Schedule (JSON)
-Wedding,The Grand Celebration,Deep & Chota Don,2026-01-31,17:00,The Grand Palace Estate,"Udaipur, Rajasthan",https://maps.google.com/?q=City+Palace+Udaipur,Black Tie & Traditional Elegance,The Sharma Family,https://images.unsplash.com/photo-1519225421980-715cb0215aed,,https://images.unsplash.com/photo-1519741497674-611481863552,"[{""year"":""2021"",""title"":""Where It Began"",""text"":""A chance meeting..."",""img"":""https://images.unsplash.com/photo-1529634806980-85c4a9833469""}]","[{""time"":""5:00 PM"",""event"":""Ceremony"",""loc"":""Garden""}]"`;
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'Invitation_Template.csv';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  toast('Invitation template downloaded ✦');
-}
-
-document.getElementById('csvImport').addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (event) => {
-    const text = event.target.result;
-    const rows = text.split('\n').map(row => row.split(',').map(cell => cell.trim().replace(/^"|"$/g, '')));
-    const guests = rows.slice(1).filter(r => r.length >= 1 && r[0]).map(r => ({ 
-      name: r[0], 
-      email: r[1] || '', 
-      relation: r[2] || 'Guest' 
-    }));
-    tempGuestList = guests;
-    document.getElementById('guestListPreview').textContent = `✓ Successfully imported ${guests.length} guests from Excel/CSV`;
-    toast(`Imported ${guests.length} guests`);
-  };
-  reader.readAsText(file);
-});
-
-document.getElementById('invTemplateImport').addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (event) => {
-    const text = event.target.result;
-    const rows = text.split('\n').map(row => {
-      const result = [];
-      let current = '';
-      let inQuotes = false;
-      for (let i = 0; i < row.length; i++) {
-        const char = row[i];
-        if (char === '"') {
-          inQuotes = !inQuotes;
-        } else if (char === ',' && !inQuotes) {
-          result.push(current.trim());
-          current = '';
-        } else {
-          current += char;
-        }
-      }
-      result.push(current.trim());
-      return result;
-    });
-    
-    if (rows.length < 2) {
-      toast('Invalid template file');
-      return;
-    }
-    
-    const data = rows[1];
-    document.getElementById('inv-type').value = data[0] || 'Wedding';
-    document.getElementById('inv-title').value = data[1] || '';
-    document.getElementById('inv-names').value = data[2] || '';
-    document.getElementById('inv-date').value = data[3] || '';
-    document.getElementById('inv-time').value = data[4] || '';
-    document.getElementById('inv-venue').value = data[5] || '';
-    document.getElementById('inv-location').value = data[6] || '';
-    document.getElementById('inv-map').value = data[7] || '';
-    document.getElementById('inv-dress').value = data[8] || '';
-    document.getElementById('inv-host').value = data[9] || '';
-    document.getElementById('inv-hero').value = data[10] || '';
-    document.getElementById('inv-video').value = data[11] || '';
-    document.getElementById('inv-gallery').value = data[12] || '';
-    document.getElementById('inv-story').value = data[13] || '';
-    document.getElementById('inv-schedule').value = data[14] || '';
-    
-    document.getElementById('invTemplatePreview').textContent = `✓ Invitation template loaded successfully`;
-    toast('Invitation template imported ✦');
-  };
-  reader.readAsText(file);
-});
-
 function openModal(inv=null){
-  tempGuestList = [];
-  document.getElementById('guestListPreview').textContent = '';
-  document.getElementById('invTemplatePreview').textContent = '';
   document.getElementById('invForm').reset();
   document.getElementById('inv-id').value=inv?inv.id:'';
   document.getElementById('modalTitle').innerHTML=inv?'Edit <em>Invitation</em>':'New <em>Invitation</em>';
@@ -1384,10 +1331,6 @@ function openModal(inv=null){
     document.getElementById('inv-gallery').value=(inv.gallery||[]).join(', ');
     document.getElementById('inv-story').value=JSON.stringify(inv.story||[],null,2);
     document.getElementById('inv-schedule').value=JSON.stringify(inv.schedule||[],null,2);
-    if(inv.guestList && inv.guestList.length){
-      tempGuestList = inv.guestList;
-      document.getElementById('guestListPreview').textContent = `✓ ${inv.guestList.length} guests already saved`;
-    }
   } else {
     document.getElementById('inv-date').value=new Date(Date.now()+30*86400000).toISOString().split('T')[0];
     document.getElementById('inv-time').value='17:00';
@@ -1415,7 +1358,7 @@ document.getElementById('invForm').addEventListener('submit',e=>{
     gallery:document.getElementById('inv-gallery').value.split(',').map(s=>s.trim()).filter(Boolean),
     story:safeJsonParse(document.getElementById('inv-story').value,[]),
     schedule:safeJsonParse(document.getElementById('inv-schedule').value,[]),
-    guestList: tempGuestList
+    guestList: []
   };
 
   if(id){
@@ -1431,6 +1374,337 @@ document.getElementById('invForm').addEventListener('submit',e=>{
 });
 
 function safeJsonParse(str,fallback){try{return JSON.parse(str)}catch{return fallback}}
+
+/* ============ BULK IMPORT / EXPORT (MULTI-SHEET EXCEL) ============ */
+let pendingBulkData = null;
+
+document.getElementById('bulkImportBtn').addEventListener('click',()=>{
+  document.getElementById('bulkPreview').style.display='none';
+  document.getElementById('bulkFileInput').value='';
+  document.getElementById('bulkModal').classList.add('open');
+});
+
+document.getElementById('exportAllBtn').addEventListener('click',()=>{
+  downloadAllAsExcel();
+});
+
+document.getElementById('bulkFileInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    try {
+      const data = new Uint8Array(event.target.result);
+      const workbook = XLSX.read(data, { type: 'array' });
+      
+      // Parse each sheet
+      const invitations = parseSheet(workbook, 'Invitations');
+      const galleryImages = parseSheet(workbook, 'Gallery Images');
+      const videos = parseSheet(workbook, 'Videos');
+      const timeline = parseSheet(workbook, 'Timeline');
+      const schedule = parseSheet(workbook, 'Schedule');
+      const guestList = parseSheet(workbook, 'Guest List');
+      
+      if(!invitations || invitations.length === 0){
+        toast('⚠️ No invitations found in the file');
+        return;
+      }
+      
+      // Group relational data by invitation code
+      const groupedImages = groupByCode(galleryImages, 'Invitation Code');
+      const groupedVideos = groupByCode(videos, 'Invitation Code');
+      const groupedTimeline = groupByCode(timeline, 'Invitation Code');
+      const groupedSchedule = groupByCode(schedule, 'Invitation Code');
+      const groupedGuests = groupByCode(guestList, 'Invitation Code');
+      
+      // Build invitation objects
+      const newInvitations = invitations.map(row => {
+        const code = (row['Code'] || '').trim() || genCode(row['Event Type'] || 'Custom');
+        return {
+          id: 'inv_' + Date.now() + '_' + Math.random().toString(36).substring(2,7),
+          type: row['Event Type'] || 'Custom',
+          title: row['Event Title'] || '',
+          names: row['Names'] || '',
+          date: formatDate(row['Date']),
+          time: formatTime(row['Time']),
+          venue: row['Venue'] || '',
+          location: row['Location'] || '',
+          mapLink: row['Map Link'] || '',
+          dress: row['Dress Code'] || '',
+          host: row['Host'] || '',
+          hero: row['Hero Image ID'] || '',
+          videoUrl: (groupedVideos[code] || []).map(v => v['Video URL']).filter(Boolean)[0] || '',
+          gallery: (groupedImages[code] || []).map(g => g['Google Drive File ID']).filter(Boolean),
+          story: (groupedTimeline[code] || []).map(t => ({
+            year: String(t['Year'] || ''),
+            title: t['Title'] || '',
+            text: t['Text'] || '',
+            img: t['Image ID'] || ''
+          })).filter(t => t.title || t.text),
+          schedule: (groupedSchedule[code] || []).map(s => ({
+            time: s['Time'] || '',
+            event: s['Event'] || '',
+            loc: s['Location'] || ''
+          })).filter(s => s.event),
+          guestList: (groupedGuests[code] || []).map(g => ({
+            name: g['Name'] || '',
+            email: g['Email'] || '',
+            relation: g['Relation'] || 'Guest'
+          })).filter(g => g.name),
+          code: code,
+          published: false,
+          createdAt: Date.now(),
+          rsvps: []
+        };
+      }).filter(inv => inv.names);
+      
+      pendingBulkData = newInvitations;
+      
+      // Show preview
+      const totalImages = newInvitations.reduce((s,i) => s + (i.gallery?.length || 0), 0);
+      const totalVideos = newInvitations.filter(i => i.videoUrl).length;
+      const totalTimeline = newInvitations.reduce((s,i) => s + (i.story?.length || 0), 0);
+      const totalSchedule = newInvitations.reduce((s,i) => s + (i.schedule?.length || 0), 0);
+      const totalGuests = newInvitations.reduce((s,i) => s + (i.guestList?.length || 0), 0);
+      
+      document.getElementById('bulkStats').innerHTML = `
+        <div class="bulk-stat"><span>Invitations to create</span><span>${newInvitations.length}</span></div>
+        <div class="bulk-stat"><span>Gallery images</span><span>${totalImages}</span></div>
+        <div class="bulk-stat"><span>Videos</span><span>${totalVideos}</span></div>
+        <div class="bulk-stat"><span>Timeline entries</span><span>${totalTimeline}</span></div>
+        <div class="bulk-stat"><span>Schedule items</span><span>${totalSchedule}</span></div>
+        <div class="bulk-stat"><span>Guest list entries</span><span>${totalGuests}</span></div>
+      `;
+      document.getElementById('bulkPreview').style.display='block';
+      
+    } catch(err) {
+      console.error(err);
+      toast('⚠️ Error reading file: ' + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+});
+
+function parseSheet(workbook, sheetName) {
+  if (!workbook.SheetNames.includes(sheetName)) return [];
+  const sheet = workbook.Sheets[sheetName];
+  return XLSX.utils.sheet_to_json(sheet, { defval: '' });
+}
+
+function groupByCode(rows, codeField) {
+  const grouped = {};
+  rows.forEach(row => {
+    const code = String(row[codeField] || '').trim().toUpperCase();
+    if (!code) return;
+    if (!grouped[code]) grouped[code] = [];
+    grouped[code].push(row);
+  });
+  return grouped;
+}
+
+function formatDate(val) {
+  if (!val) return '';
+  if (typeof val === 'number') {
+    // Excel serial date
+    const date = XLSX.SSF.parse_date_code(val);
+    if (date) {
+      return `${date.y}-${String(date.m).padStart(2,'0')}-${String(date.d).padStart(2,'0')}`;
+    }
+  }
+  const str = String(val).trim();
+  // Try ISO format
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  // Try DD/MM/YYYY or MM/DD/YYYY
+  const parts = str.split(/[\/\-]/);
+  if (parts.length === 3) {
+    // Assume DD/MM/YYYY if first part > 12, else MM/DD/YYYY
+    if (parseInt(parts[0]) > 12) {
+      return `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
+    }
+    return `${parts[2]}-${parts[0].padStart(2,'0')}-${parts[1].padStart(2,'0')}`;
+  }
+  return str;
+}
+
+function formatTime(val) {
+  if (!val) return '';
+  if (typeof val === 'number') {
+    // Excel time (fraction of day)
+    const totalMinutes = Math.round(val * 24 * 60);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    return `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}`;
+  }
+  const str = String(val).trim();
+  // Try HH:MM format
+  if (/^\d{1,2}:\d{2}/.test(str)) {
+    const parts = str.match(/(\d{1,2}):(\d{2})/);
+    if (parts) {
+      return `${parts[1].padStart(2,'0')}:${parts[2]}`;
+    }
+  }
+  return str;
+}
+
+function cancelBulkImport() {
+  pendingBulkData = null;
+  document.getElementById('bulkModal').classList.remove('open');
+}
+
+function confirmBulkImport() {
+  if (!pendingBulkData || pendingBulkData.length === 0) {
+    toast('⚠️ Nothing to import');
+    return;
+  }
+  store.invitations = store.invitations.concat(pendingBulkData);
+  saveStore();
+  toast(`✓ Imported ${pendingBulkData.length} invitation(s) ✦`);
+  pendingBulkData = null;
+  document.getElementById('bulkModal').classList.remove('open');
+  renderAdmin();
+}
+
+function downloadBulkTemplate() {
+  const wb = XLSX.utils.book_new();
+  
+  // Sheet 1: Invitations
+  const invData = [
+    ['Event Type', 'Event Title', 'Names', 'Date', 'Time', 'Venue', 'Location', 'Map Link', 'Dress Code', 'Host', 'Hero Image ID', 'Code (optional)'],
+    ['Wedding', 'The Grand Celebration', 'Deep & Chota Don', '2026-01-31', '17:00', 'The Grand Palace Estate', 'Udaipur, Rajasthan', 'https://maps.google.com/?q=City+Palace', 'Black Tie', 'The Sharma Family', '1aBcDeFgHiJkLmNoPqRs', 'DEEP2026'],
+    ['Birthday', 'Golden Jubilee', 'A Celebration of Life', '2026-03-15', '19:00', 'The Skyline Lounge', 'Mumbai, India', 'https://maps.google.com/?q=Mumbai', 'Cocktail Chic', 'The Verma Family', '4eFgHiJkLmNoPqRsTuVw', '']
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(invData), 'Invitations');
+  
+  // Sheet 2: Gallery Images (multiple rows per invitation)
+  const imgData = [
+    ['Invitation Code', 'Google Drive File ID'],
+    ['DEEP2026', '1aBcDeFgHiJkLmNoPqRs'],
+    ['DEEP2026', '4eFgHiJkLmNoPqRsTuVw'],
+    ['DEEP2026', '7hIjKlMnOpQrStUvWxYz'],
+    ['DEEP2026', '0aBcDeFgHiJkLmNoPqRs'],
+    ['BDAY-XXXXX', '9zYxWvUtSrQpOnMlKjIh'],
+    ['BDAY-XXXXX', '8gFeDcBaZyXwVuTsRqPo']
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(imgData), 'Gallery Images');
+  
+  // Sheet 3: Videos (multiple rows per invitation, full URLs)
+  const vidData = [
+    ['Invitation Code', 'Video URL (catbox.moe)'],
+    ['DEEP2026', 'https://files.catbox.moe/example1.mp4'],
+    ['DEEP2026', 'https://files.catbox.moe/example2.mp4']
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(vidData), 'Videos');
+  
+  // Sheet 4: Timeline Story (multiple rows per invitation)
+  const tlData = [
+    ['Invitation Code', 'Year', 'Title', 'Text', 'Image ID (Google Drive)'],
+    ['DEEP2026', '2021', 'Where It Began', 'A chance meeting, a shared laugh...', '1aBcDeFgHiJkLmNoPqRs'],
+    ['DEEP2026', '2023', 'The First Journey', 'Mountains, midnight conversations...', '4eFgHiJkLmNoPqRsTuVw'],
+    ['DEEP2026', '2025', 'The Question', 'Under a sky full of stars...', '7hIjKlMnOpQrStUvWxYz']
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tlData), 'Timeline');
+  
+  // Sheet 5: Schedule (multiple rows per invitation)
+  const schData = [
+    ['Invitation Code', 'Time', 'Event', 'Location'],
+    ['DEEP2026', '4:00 PM', 'Guest Arrival & Welcome Drinks', 'The Courtyard'],
+    ['DEEP2026', '5:00 PM', 'The Wedding Ceremony', 'The Garden Pavilion'],
+    ['DEEP2026', '8:00 PM', 'Grand Dinner & Toasts', 'The Ballroom'],
+    ['DEEP2026', '10:00 PM', 'Dance & Celebration', 'The Ballroom']
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(schData), 'Schedule');
+  
+  // Sheet 6: Guest List (multiple rows per invitation)
+  const guestData = [
+    ['Invitation Code', 'Name', 'Email', 'Relation'],
+    ['DEEP2026', 'Arya Sharma', 'arya@example.com', 'Friend'],
+    ['DEEP2026', 'Kesha Verma', 'kesha@example.com', 'Family'],
+    ['DEEP2026', 'Rohan Mehta', 'rohan@example.com', 'Colleague'],
+    ['BDAY-XXXXX', 'Priya Kapoor', 'priya@example.com', 'Friend']
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(guestData), 'Guest List');
+  
+  XLSX.writeFile(wb, 'Invitation_Bulk_Template.xlsx');
+  toast('Multi-sheet template downloaded ✦');
+}
+
+function downloadAllAsExcel() {
+  if (!store.invitations.length) {
+    toast('⚠️ No invitations to export');
+    return;
+  }
+  
+  const wb = XLSX.utils.book_new();
+  
+  // Sheet 1: Invitations
+  const invRows = [['Event Type', 'Event Title', 'Names', 'Date', 'Time', 'Venue', 'Location', 'Map Link', 'Dress Code', 'Host', 'Hero Image ID', 'Code']];
+  store.invitations.forEach(inv => {
+    invRows.push([
+      inv.type, inv.title, inv.names, inv.date, inv.time,
+      inv.venue, inv.location, inv.mapLink, inv.dress, inv.host,
+      inv.hero, inv.code
+    ]);
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(invRows), 'Invitations');
+  
+  // Sheet 2: Gallery Images
+  const imgRows = [['Invitation Code', 'Google Drive File ID']];
+  store.invitations.forEach(inv => {
+    (inv.gallery || []).forEach(img => {
+      imgRows.push([inv.code, img]);
+    });
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(imgRows), 'Gallery Images');
+  
+  // Sheet 3: Videos
+  const vidRows = [['Invitation Code', 'Video URL (catbox.moe)']];
+  store.invitations.forEach(inv => {
+    if (inv.videoUrl) {
+      vidRows.push([inv.code, inv.videoUrl]);
+    }
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(vidRows), 'Videos');
+  
+  // Sheet 4: Timeline
+  const tlRows = [['Invitation Code', 'Year', 'Title', 'Text', 'Image ID (Google Drive)']];
+  store.invitations.forEach(inv => {
+    (inv.story || []).forEach(s => {
+      tlRows.push([inv.code, s.year, s.title, s.text, s.img]);
+    });
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tlRows), 'Timeline');
+  
+  // Sheet 5: Schedule
+  const schRows = [['Invitation Code', 'Time', 'Event', 'Location']];
+  store.invitations.forEach(inv => {
+    (inv.schedule || []).forEach(s => {
+      schRows.push([inv.code, s.time, s.event, s.loc]);
+    });
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(schRows), 'Schedule');
+  
+  // Sheet 6: Guest List
+  const guestRows = [['Invitation Code', 'Name', 'Email', 'Relation']];
+  store.invitations.forEach(inv => {
+    (inv.guestList || []).forEach(g => {
+      guestRows.push([inv.code, g.name, g.email, g.relation]);
+    });
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(guestRows), 'Guest List');
+  
+  // Sheet 7: RSVPs
+  const rsvpRows = [['Invitation Code', 'Invitation Name', 'Guest Name', 'Status', 'Guests', 'Meal', 'Message', 'Date']];
+  store.invitations.forEach(inv => {
+    (inv.rsvps || []).forEach(r => {
+      rsvpRows.push([inv.code, inv.names, r.name, r.attend, r.guests, r.meal, r.msg, r.date]);
+    });
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rsvpRows), 'RSVPs');
+  
+  XLSX.writeFile(wb, `All_Invitations_Export_${new Date().toISOString().split('T')[0]}.xlsx`);
+  toast('All invitations exported ✦');
+}
 
 /* ============ TOAST ============ */
 let toastTimer;
