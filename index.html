@@ -351,6 +351,11 @@
   .code-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(212,175,55,.95);color:var(--ink);padding:16px 24px;border-radius:12px;font-family:monospace;font-size:1.3rem;letter-spacing:.2em;z-index:50;opacity:0;animation:popIn .6s forwards,fadeOut .6s 3.5s forwards;pointer-events:none}
   @keyframes popIn{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
   @keyframes fadeOut{to{opacity:0}}
+  
+  .pricing-row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(212,175,55,.04);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;transition:all .3s}
+  .pricing-row:hover{background:rgba(212,175,55,.08);border-color:var(--gold)}
+  .pricing-row .devices{font-size:.9rem;color:var(--text)}
+  .pricing-row .price{font-family:var(--serif);font-size:1.2rem;color:var(--gold);font-weight:600}
 </style>
 </head>
 <body>
@@ -397,7 +402,27 @@
       <button type="button" class="btn-ghost" onclick="openSampleModal()">🎬 Watch a Sample Invitation</button>
       <div class="gate-foot">
         <span>By entering, you agree to keep this celebration a private affair.</span>
+        <button class="admin-link" onclick="document.getElementById('pricingModal').classList.add('open')">View Pricing Chart</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING MODAL -->
+<div class="modal" id="pricingModal">
+  <div class="modal-card" style="max-width:500px">
+    <button class="modal-close" onclick="document.getElementById('pricingModal').classList.remove('open')">×</button>
+    <h2 style="font-size:1.8rem">Invitation <em>Pricing</em></h2>
+    <p class="sub">Transparent pricing based on unique device accesses. Same device can view multiple times without consuming a new slot.</p>
+    <div style="margin-top:25px">
+      <div class="pricing-row"><span class="devices">200 Unique Devices</span><span class="price">₹2,000</span></div>
+      <div class="pricing-row"><span class="devices">400 Unique Devices</span><span class="price">₹4,000</span></div>
+      <div class="pricing-row"><span class="devices">600 Unique Devices</span><span class="price">₹6,000</span></div>
+      <div class="pricing-row"><span class="devices">800 Unique Devices</span><span class="price">₹8,000</span></div>
+      <div class="pricing-row"><span class="devices">1000 Unique Devices</span><span class="price">₹10,000</span></div>
+      <div class="pricing-row"><span class="devices">1500 Unique Devices</span><span class="price">₹15,000</span></div>
+      <div class="pricing-row"><span class="devices">2000 Unique Devices</span><span class="price">₹20,000</span></div>
+    <p style="margin-top:20px;font-size:.85rem;color:var(--text-dim);text-align:center;line-height:1.5">Need more? Contact us for custom enterprise plans.<br>Once the limit is reached, new devices will be prompted to request an upgrade from the host.</p>
     </div>
   </div>
 </div>
@@ -607,6 +632,25 @@
       <div class="form-row">
         <div class="field"><label>Host Email</label><input type="email" id="inv-email" placeholder="host@example.com"></div>
         <div class="field"><label>Host WhatsApp Number</label><input type="text" id="inv-whatsapp" placeholder="+91 9876543210"></div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Device Limit</label>
+          <select id="inv-device-limit">
+            <option value="200">200 Devices (₹2,000)</option>
+            <option value="400">400 Devices (₹4,000)</option>
+            <option value="600">600 Devices (₹6,000)</option>
+            <option value="800">800 Devices (₹8,000)</option>
+            <option value="1000">1000 Devices (₹10,000)</option>
+            <option value="1500">1500 Devices (₹15,000)</option>
+            <option value="2000">2000 Devices (₹20,000)</option>
+          </select>
+          <div class="hint">Once reached, new devices will be blocked until upgraded.</div>
+        </div>
+        <div class="field">
+          <label>Current Unique Views</label>
+          <input type="text" id="inv-unique-views" readonly value="0" style="opacity:0.7;cursor:not-allowed">
+        </div>
       </div>
       <div class="field"><label>Venue Name</label><input type="text" id="inv-venue" required></div>
       <div class="field"><label>Venue Location</label><input type="text" id="inv-location"></div>
@@ -1337,21 +1381,56 @@ document.getElementById('adminAuthForm').addEventListener('submit', async (e) =>
 });
 
 /* ============================================================
-   PUBLIC AUTH
+   PUBLIC AUTH & DEVICE LIMIT LOGIC
    ============================================================ */
 const gate = document.getElementById('gate'), site = document.getElementById('site'), admin = document.getElementById('admin');
+
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const code = document.getElementById('inviteCode').value.trim().toUpperCase();
   const err = document.getElementById('errMsg');
   showLoading('Verifying invitation...');
+  
   const { data: inv, error } = await db.from('invitations').select('*').eq('code', code).eq('status', 'published').single();
-  hideLoading();
-  if (error || !inv) { err.classList.add('show'); return; }
+  
+  if (error || !inv) { 
+    hideLoading();
+    err.textContent = 'Invalid or unpublished invitation code.';
+    err.classList.add('show'); 
+    return; 
+  }
+
+  // Device Limit Logic
+  let deviceId = localStorage.getItem('invite_device_id');
+  if (!deviceId) {
+    deviceId = crypto.randomUUID();
+    localStorage.setItem('invite_device_id', deviceId);
+  }
+
+  const hasViewed = localStorage.getItem(`viewed_inv_${inv.id}`);
+  const limit = inv.device_limit || 200;
+  const currentViews = inv.unique_views || 0;
+
+  if (!hasViewed) {
+    if (currentViews >= limit) {
+      hideLoading();
+      err.textContent = `Device limit reached (${currentViews}/${limit}). Please contact the host to upgrade.`;
+      err.classList.add('show');
+      return;
+    }
+    // Increment view count safely
+    await db.from('invitations').update({ unique_views: currentViews + 1 }).eq('id', inv.id);
+    localStorage.setItem(`viewed_inv_${inv.id}`, 'true');
+  }
+
   err.classList.remove('show');
-  gate.classList.add('hidden'); site.classList.add('visible');
-  renderSite(inv); window.scrollTo(0, 0);
+  gate.classList.add('hidden'); 
+  site.classList.add('visible');
+  renderSite(inv); 
+  window.scrollTo(0, 0);
+  hideLoading();
 });
+
 function logout() {
   stopSlideshow();
   site.classList.remove('visible'); admin.classList.remove('visible'); gate.classList.remove('hidden');
@@ -1676,6 +1755,8 @@ function openModal(inv = null) {
     document.getElementById('inv-time').value = inv.event_time;
     document.getElementById('inv-email').value = inv.email || '';
     document.getElementById('inv-whatsapp').value = inv.whatsapp || '';
+    document.getElementById('inv-device-limit').value = inv.device_limit || 200;
+    document.getElementById('inv-unique-views').value = inv.unique_views || 0;
     document.getElementById('inv-venue').value = inv.venue;
     document.getElementById('inv-location').value = inv.location || '';
     document.getElementById('inv-map').value = inv.map_link || '';
@@ -1689,6 +1770,8 @@ function openModal(inv = null) {
   } else {
     document.getElementById('inv-date').value = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
     document.getElementById('inv-time').value = '17:00';
+    document.getElementById('inv-device-limit').value = 200;
+    document.getElementById('inv-unique-views').value = 0;
   }
   modal.classList.add('open');
 }
@@ -1704,6 +1787,7 @@ document.getElementById('invForm').addEventListener('submit', async (e) => {
     event_time: document.getElementById('inv-time').value,
     email: document.getElementById('inv-email').value,
     whatsapp: document.getElementById('inv-whatsapp').value,
+    device_limit: parseInt(document.getElementById('inv-device-limit').value) || 200,
     venue: document.getElementById('inv-venue').value,
     location: document.getElementById('inv-location').value,
     map_link: document.getElementById('inv-map').value,
@@ -1727,7 +1811,7 @@ document.getElementById('invForm').addEventListener('submit', async (e) => {
       db.from('event_schedules').delete().eq('invitation_id', id)
     ]);
   } else {
-    const { data, error } = await db.from('invitations').insert({ ...baseData, status: 'draft' }).select().single();
+    const { data, error } = await db.from('invitations').insert({ ...baseData, status: 'draft', unique_views: 0 }).select().single();
     if (error) { hideLoading(); toast('⚠️ ' + error.message); return; }
     invId = data.id;
   }
@@ -1766,10 +1850,10 @@ function downloadTailoredTemplate() {
   const sample = getSampleDataForType(eventType);
   const futureDate = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
   const wb = XLSX.utils.book_new();
-  const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)'];
-  const eventRow = [eventType, sample.title, sample.names, futureDate, '17:00', sample.venue, sample.location, sample.map_link, sample.dress_code, sample.host, sample.hero_image, sample.video_url, sample.gallery];
+  const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Device Limit (200/400/600/800/1000/1500/2000)', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)'];
+  const eventRow = [eventType, sample.title, sample.names, futureDate, '17:00', sample.venue, sample.location, sample.map_link, sample.dress_code, sample.host, 200, sample.hero_image, sample.video_url, sample.gallery];
   const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
-  wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 32 }, { wch: 48 }, { wch: 65 }];
+  wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 20 }, { wch: 32 }, { wch: 48 }, { wch: 65 }];
   XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
   const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
   let storyData = [storyHeaders];
@@ -1833,9 +1917,11 @@ async function handleImport(event) {
         map_link: getField(['Maps', 'Directions']) || '',
         dress_code: getField(['Attire', 'Dress']) || '',
         host: getField(['Host', 'Organizer']) || '',
+        device_limit: parseInt(getField(['Device Limit'])) || 200,
         hero_image: getField(['Hero', 'Background']) || '',
         video_url: getField(['Video', 'catbox']) || '',
-        status: 'draft'
+        status: 'draft',
+        unique_views: 0
       };
       const preview = document.getElementById('importPreview');
       preview.innerHTML = `
@@ -1846,6 +1932,7 @@ async function handleImport(event) {
           <div style="color:var(--text-dim)">Names:</div><div>${invData.names}</div>
           <div style="color:var(--text-dim)">Date:</div><div>${invData.event_date} at ${invData.event_time}</div>
           <div style="color:var(--text-dim)">Venue:</div><div>${invData.venue}</div>
+          <div style="color:var(--text-dim)">Device Limit:</div><div>${invData.device_limit}</div>
           <div style="color:var(--text-dim)">Gallery:</div><div>${gallery.length} images</div>
           <div style="color:var(--text-dim)">Timeline:</div><div>${story.length} entries</div>
           <div style="color:var(--text-dim)">Schedule:</div><div>${schedule.length} items</div>
@@ -1899,10 +1986,10 @@ async function exportSelectedInv() {
   ]);
   hideLoading();
   const wb = XLSX.utils.book_new();
-  const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)', 'Status', 'Invitation Code (auto-generated on publish)'];
-  const eventRow = [inv.type, inv.title, inv.names, inv.event_date, inv.event_time, inv.venue, inv.location, inv.map_link, inv.dress_code, inv.host, inv.hero_image, inv.video_url, (galleryRes.data || []).map(g => g.image_url).join(', '), inv.status, inv.code || '(Not yet published)'];
+  const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Device Limit', 'Current Unique Views', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)', 'Status', 'Invitation Code (auto-generated on publish)'];
+  const eventRow = [inv.type, inv.title, inv.names, inv.event_date, inv.event_time, inv.venue, inv.location, inv.map_link, inv.dress_code, inv.host, inv.device_limit || 200, inv.unique_views || 0, inv.hero_image, inv.video_url, (galleryRes.data || []).map(g => g.image_url).join(', '), inv.status, inv.code || '(Not yet published)'];
   const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
-  wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 32 }, { wch: 48 }, { wch: 65 }, { wch: 12 }, { wch: 20 }];
+  wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 15 }, { wch: 32 }, { wch: 48 }, { wch: 65 }, { wch: 12 }, { wch: 20 }];
   XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
   const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
   let storyData = [storyHeaders];
