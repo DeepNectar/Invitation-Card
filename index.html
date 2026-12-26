@@ -167,7 +167,6 @@
   .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease, transform 1s ease}
   .reveal.in{opacity:1;transform:translateY(0)}
 
-  /* ===== SLIDESHOW — NO DOTS, NO COUNTER ===== */
   .slideshow{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);background:#000}
   .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease;background-color:#000;background-size:contain;background-position:center;background-repeat:no-repeat}
   .slide.active{opacity:1}
@@ -189,9 +188,8 @@
   .tl-year{font-family:var(--script);color:var(--gold);font-size:1.8rem;margin-bottom:8px}
   .tl-content h3{font-size:1.6rem;margin-bottom:12px;color:var(--text)}
   .tl-content p{color:var(--text-dim);font-size:.95rem;line-height:1.7}
-  /* ===== TIMELINE IMAGE — NATURAL SIZE, NO STRETCH ===== */
-  .tl-img{width:45%;min-height:280px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;display:flex;align-items:center;justify-content:center;padding:16px}
-  .tl-img img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform 1s}
+  .tl-img{width:45%;min-height:280px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;display:flex;align-items:center;justify-content:center;padding:20px}
+  .tl-img img{max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain;display:block;transition:transform 1s;border-radius:8px}
   .tl-img:hover img{transform:scale(1.03)}
   .tl-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;background:var(--ink);border:2px solid var(--gold);border-radius:50%;z-index:2}
   @media (max-width:800px){.timeline::before{left:20px}.tl-item,.tl-item:nth-child(even){flex-direction:column;align-items:flex-start;padding-left:50px}.tl-content,.tl-img{width:100%}.tl-dot{left:20px;top:30px;transform:translate(-50%,0)}}
@@ -215,12 +213,16 @@
   .video-container{margin-top:60px;max-width:850px;margin-left:auto;margin-right:auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.6)}
   .video-container video{width:100%;display:block;background:#000}
 
-  /* ===== GALLERY — IMAGES VISIBLE, FILL CARD ===== */
+  /* ===== GALLERY - FIXED: Shows 10 images + "+X more" button ===== */
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px}
-  .gal-item{overflow:hidden;border-radius:12px;position:relative;cursor:none;border:1px solid var(--line);background:#000;aspect-ratio:4/3;display:block;transition:transform .4s}
+  .gal-item{overflow:hidden;border-radius:12px;position:relative;cursor:none;border:1px solid var(--line);background:#000;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;transition:transform .4s}
   .gal-item:hover{transform:translateY(-5px)}
   .gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s, filter .4s}
   .gal-item:hover img{transform:scale(1.05);filter:brightness(1.1)}
+  .gal-more{background:rgba(212,175,55,.1);border:2px dashed var(--gold);border-radius:12px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;color:var(--gold)}
+  .gal-more:hover{background:rgba(212,175,55,.2);transform:translateY(-5px)}
+  .gal-more .plus{font-size:3rem;font-weight:300;line-height:1}
+  .gal-more .count{font-size:.9rem;letter-spacing:.1em;margin-top:8px}
 
   .rsvp-wrap{max-width:640px;margin:0 auto}
   .rsvp-card{padding:55px 50px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px}
@@ -365,6 +367,8 @@
   .loading-spinner{width:50px;height:50px;border:3px solid rgba(212,175,55,.2);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .loading-text{color:var(--gold);font-family:var(--serif);font-size:1.2rem;letter-spacing:.1em}
+
+  .no-images-msg{text-align:center;padding:60px 20px;color:var(--text-dim);font-style:italic;font-size:1.1rem}
 </style>
 </head>
 <body>
@@ -895,17 +899,31 @@ document.addEventListener('mouseover', e => { if (e.target.closest('a,button,inp
 document.addEventListener('mouseout', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.sample-play-btn,.reel-controls button')) ring.classList.remove('hover') });
 
 /* ============================================================
-   GOOGLE DRIVE URL PARSER
+   GOOGLE DRIVE URL PARSER - ROBUST VERSION
    ============================================================ */
 function parseDriveUrl(input) {
-  if (!input) return '';
+  if (!input || input.trim() === '') return '';
   input = String(input).trim();
-  const urlMatch = input.match(/\/d\/([a-zA-Z0-9_-]+)/) || input.match(/id=([a-zA-Z0-9_-]+)/) || input.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  let fileId = null;
-  if (urlMatch) fileId = urlMatch[1];
-  else if (input.length >= 20 && !input.includes('http') && !input.includes('.') && !input.includes('/') && !input.includes(' ')) fileId = input;
-  else return input;
-  return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+  
+  // If it's already a full HTTP URL, return as-is
+  if (input.startsWith('http://') || input.startsWith('https://')) {
+    // Check if it's a Google Drive URL that needs conversion
+    const driveMatch = input.match(/\/d\/([a-zA-Z0-9_-]+)/) || 
+                       input.match(/[?&]id=([a-zA-Z0-9_-]+)/) || 
+                       input.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (driveMatch) {
+      return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+    }
+    return input;
+  }
+  
+  // If it looks like a Drive File ID (long alphanumeric, no dots/slashes/spaces)
+  if (input.length >= 20 && !input.includes('.') && !input.includes('/') && !input.includes(' ') && !input.includes('?')) {
+    return `https://drive.google.com/thumbnail?id=${input}&sz=w1000`;
+  }
+  
+  // Return as-is (might be a direct URL without http)
+  return input;
 }
 
 /* ============================================================
@@ -946,7 +964,7 @@ function updateCD() {
 setInterval(updateCD, 1000);
 
 /* ============================================================
-   SLIDESHOW — NO DOTS, NO COUNTER
+   SLIDESHOW
    ============================================================ */
 let slideIndex = 0, slideInterval = null, slideImages = [];
 function initSlideshow(images) {
@@ -1039,11 +1057,15 @@ function getEventMessage(inv, format = 'whatsapp') {
 }
 
 /* ============================================================
-   RENDER SITE
+   RENDER SITE - FIXED GALLERY WITH 10 PHOTOS + "+X MORE"
    ============================================================ */
 let currentInv = null;
+let allGalleryImages = []; // Store all images for "more" modal
+let showAllImages = false; // Track if showing all images
+
 async function renderSite(inv) {
   currentInv = inv;
+  showAllImages = false; // Reset to show only first 10
   document.getElementById('siteLogo').textContent = inv.names;
   document.getElementById('heroBg').style.backgroundImage = `url('${parseDriveUrl(inv.hero_image)}')`;
   document.getElementById('heroEyebrow').textContent = `A ${inv.type} Celebration`;
@@ -1065,23 +1087,33 @@ async function renderSite(inv) {
     db.from('timeline_stories').select('*').eq('invitation_id', inv.id).order('sort_order'),
     db.from('event_schedules').select('*').eq('invitation_id', inv.id).order('sort_order')
   ]);
-  const gallery = (galleryRes.data || []).map(g => g.image_url);
+  
+  allGalleryImages = (galleryRes.data || []).map(g => g.image_url);
   const story = storyRes.data || [];
   const schedule = schedRes.data || [];
 
+  console.log('=== GALLERY DEBUG ===');
+  console.log('Total images in database:', allGalleryImages.length);
+  console.log('Image URLs:', allGalleryImages);
+
   const slideshowSection = document.getElementById('slideshow');
-  if (gallery.length === 0) { slideshowSection.style.display = 'none'; }
-  else { slideshowSection.style.display = 'block'; initSlideshow(gallery); }
+  if (allGalleryImages.length === 0) { 
+    slideshowSection.innerHTML = '<div class="no-images-msg">No slideshow images available</div>';
+  } else { 
+    slideshowSection.style.display = 'block';
+    initSlideshow(allGalleryImages); 
+  }
 
   const storySection = document.getElementById('story');
-  if (story.length === 0) { storySection.style.display = 'none'; }
-  else {
+  if (story.length === 0) { 
+    storySection.innerHTML = '<div class="no-images-msg">No story entries yet</div>';
+  } else {
     storySection.style.display = 'block';
     document.getElementById('timeline').innerHTML = story.map(s => `
       <div class="tl-item reveal">
         <div class="tl-content"><div class="tl-year">${s.year}</div><h3>${s.title}</h3><p>${s.description}</p></div>
         <div class="tl-dot"></div>
-        <div class="tl-img"><img src="${parseDriveUrl(s.image_url)}" alt="${s.title}" onerror="this.style.display='none'"></div>
+        <div class="tl-img"><img src="${parseDriveUrl(s.image_url)}" alt="${s.title}" onerror="this.parentElement.innerHTML='<div style=\\'color:var(--text-dim);font-style:italic;padding:20px\\'>Image unavailable</div>'"></div>
       </div>
     `).join('');
   }
@@ -1108,19 +1140,63 @@ async function renderSite(inv) {
     vidSec.innerHTML = `<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div>`;
   } else vidSec.innerHTML = '';
 
+  // ===== GALLERY: Show first 10 images + "+X more" button =====
   const gallerySection = document.getElementById('gallery');
-  if (gallery.length === 0) { gallerySection.style.display = 'none'; }
-  else {
+  const galleryGrid = document.getElementById('galleryGrid');
+  
+  if (allGalleryImages.length === 0) { 
+    galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
+  } else {
     gallerySection.style.display = 'block';
-    document.getElementById('galleryGrid').innerHTML = gallery.map(url => `<div class="gal-item"><img src="${parseDriveUrl(url)}" alt="Gallery photo"></div>`).join('');
-    document.querySelectorAll('.gal-item img').forEach(img => {
-      img.parentElement.addEventListener('click', () => { document.getElementById('lbImg').src = img.src; document.getElementById('lightbox').classList.add('open') });
-    });
+    renderGallery(showAllImages);
   }
 
   document.getElementById('footNames').textContent = inv.names;
   document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()} — ${inv.location || inv.venue}`;
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+function renderGallery(showAll) {
+  const galleryGrid = document.getElementById('galleryGrid');
+  const MAX_VISIBLE = 10;
+  const imagesToShow = showAll ? allGalleryImages : allGalleryImages.slice(0, MAX_VISIBLE);
+  const remaining = allGalleryImages.length - MAX_VISIBLE;
+  
+  let html = imagesToShow.map((url, idx) => {
+    const parsedUrl = parseDriveUrl(url);
+    console.log(`Rendering gallery image ${idx}: ${parsedUrl}`);
+    return `<div class="gal-item">
+      <img src="${parsedUrl}" alt="Gallery photo ${idx + 1}" 
+           onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300/1a1a2e/D4AF37?text=Image+${idx+1}';this.style.opacity='0.7'"
+           onload="console.log('Image loaded successfully:', this.src)">
+    </div>`;
+  }).join('');
+  
+  // Add "+X more" button if there are more images
+  if (!showAll && remaining > 0) {
+    html += `<div class="gal-more" onclick="showAllGalleryImages()">
+      <div class="plus">+</div>
+      <div class="count">${remaining} more</div>
+    </div>`;
+  }
+  
+  galleryGrid.innerHTML = html;
+  
+  // Add click handlers for lightbox
+  document.querySelectorAll('.gal-item img').forEach(img => {
+    img.parentElement.addEventListener('click', () => { 
+      if (img.src && !img.src.includes('placeholder')) {
+        document.getElementById('lbImg').src = img.src; 
+        document.getElementById('lightbox').classList.add('open');
+      }
+    });
+  });
+}
+
+function showAllGalleryImages() {
+  showAllImages = true;
+  renderGallery(true);
+  toast(`Showing all ${allGalleryImages.length} photos ✦`);
 }
 
 const io = new IntersectionObserver(entries => {
@@ -1535,12 +1611,6 @@ function getSampleDataForType(type) {
   const samples = {
     'Wedding': { title: 'The Grand Celebration', names: 'Deep & Chota Don', venue: 'The Grand Palace Estate', location: 'Udaipur, Rajasthan', map_link: 'https://maps.google.com/?q=City+Palace+Udaipur', dress_code: 'Black Tie & Traditional Elegance', host: 'The Sharma & Verma Families', hero_image: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ', gallery: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ, 4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: 'https://files.catbox.moe/wedding-highlight.mp4', story: JSON.stringify([{ year: '2021', title: 'Where It Began', text: 'A chance meeting...', img: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ' }]), schedule: JSON.stringify([{ time: '4:00 PM', event: 'Guest Arrival', loc: 'Courtyard' }, { time: '5:00 PM', event: 'Wedding Ceremony', loc: 'Garden Pavilion' }]) },
     'Birthday': { title: 'A Celebration of Life', names: 'Rahul Verma', venue: 'The Skyline Lounge', location: 'Mumbai, India', map_link: 'https://maps.google.com/?q=Mumbai', dress_code: 'Cocktail Chic', host: 'The Verma Family', hero_image: '4eFgHiJkLmNoPqRsTuVwXyZ12', gallery: '4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: '', story: JSON.stringify([{ year: '1976', title: 'The Beginning', text: 'A star was born...', img: '4eFgHiJkLmNoPqRsTuVwXyZ12' }]), schedule: JSON.stringify([{ time: '7:00 PM', event: 'Welcome Reception', loc: 'Lounge' }]) },
-    'Anniversary': { title: '25 Years of Love', names: 'Raj & Priya Sharma', venue: 'The Royal Orchid', location: 'Jaipur, Rajasthan', map_link: 'https://maps.google.com/?q=Jaipur', dress_code: 'Formal Traditional', host: 'The Sharma Family', hero_image: '7hIjKlMnOpQrStUvWxYz12345', gallery: '7hIjKlMnOpQrStUvWxYz12345', video_url: '', story: JSON.stringify([{ year: '1999', title: 'The Wedding Day', text: 'Two hearts became one...', img: '7hIjKlMnOpQrStUvWxYz12345' }]), schedule: JSON.stringify([{ time: '6:00 PM', event: 'Welcome Drinks', loc: 'Terrace' }]) },
-    'Engagement': { title: 'She Said Yes!', names: 'Arjun & Meera', venue: 'The Lake Palace', location: 'Udaipur, Rajasthan', map_link: 'https://maps.google.com/?q=Lake+Palace', dress_code: 'Indo-Western', host: 'Both Families', hero_image: '0aBcDeFgHiJkLmNoPqRsTuVwXy', gallery: '0aBcDeFgHiJkLmNoPqRsTuVwXy', video_url: '', story: JSON.stringify([{ year: '2024', title: 'The Proposal', text: 'On a quiet evening...', img: '0aBcDeFgHiJkLmNoPqRsTuVwXy' }]), schedule: JSON.stringify([{ time: '5:00 PM', event: 'Ring Ceremony', loc: 'Garden' }]) },
-    'Baby Shower': { title: 'A Little One is Coming!', names: 'Anita & Vikram', venue: 'The Blossom Hall', location: 'Bangalore, India', map_link: 'https://maps.google.com/?q=Bangalore', dress_code: 'Pastel Elegance', host: 'The Kapoor Family', hero_image: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ', gallery: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ', video_url: '', story: JSON.stringify([{ year: '2026', title: 'The Journey', text: 'Nine months of joy...', img: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ' }]), schedule: JSON.stringify([{ time: '3:00 PM', event: 'Welcome & Games', loc: 'Main Hall' }]) },
-    'Graduation': { title: 'Class of 2026', names: 'Aryan Sharma', venue: 'The University Auditorium', location: 'Delhi, India', map_link: 'https://maps.google.com/?q=Delhi+University', dress_code: 'Formal / Academic Regalia', host: 'The Sharma Family', hero_image: '4eFgHiJkLmNoPqRsTuVwXyZ12', gallery: '4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: '', story: JSON.stringify([{ year: '2022', title: 'The Journey Begins', text: 'Four years of hard work...', img: '4eFgHiJkLmNoPqRsTuVwXyZ12' }]), schedule: JSON.stringify([{ time: '10:00 AM', event: 'Convocation', loc: 'Auditorium' }]) },
-    'Corporate Event': { title: 'Annual Leadership Summit', names: 'Nectar Technologies', venue: 'The Grand Hyatt', location: 'Mumbai, India', map_link: 'https://maps.google.com/?q=Grand+Hyatt+Mumbai', dress_code: 'Business Formal', host: 'Nectar Technologies Pvt. Ltd.', hero_image: '7hIjKlMnOpQrStUvWxYz12345', gallery: '7hIjKlMnOpQrStUvWxYz12345', video_url: '', story: JSON.stringify([{ year: '2026', title: 'Our Vision', text: 'Shaping the future...', img: '7hIjKlMnOpQrStUvWxYz12345' }]), schedule: JSON.stringify([{ time: '9:00 AM', event: 'Registration', loc: 'Lobby' }]) },
-    'Memorial': { title: 'In Loving Memory', names: 'Late Shri Ramesh Kumar', venue: 'The Peaceful Gardens', location: 'Delhi, India', map_link: 'https://maps.google.com/?q=Delhi', dress_code: 'White / Subtle Traditional', host: 'The Kumar Family', hero_image: '0aBcDeFgHiJkLmNoPqRsTuVwXy', gallery: '0aBcDeFgHiJkLmNoPqRsTuVwXy', video_url: '', story: JSON.stringify([{ year: '1950', title: 'A Life Well Lived', text: 'A legacy of love...', img: '0aBcDeFgHiJkLmNoPqRsTuVwXy' }]), schedule: JSON.stringify([{ time: '4:00 PM', event: 'Prayer Service', loc: 'Main Hall' }]) },
     'Custom': { title: 'A Special Celebration', names: 'Your Name Here', venue: 'Your Venue', location: 'Your City', map_link: '', dress_code: '', host: '', hero_image: '', gallery: '', video_url: '', story: JSON.stringify([]), schedule: JSON.stringify([]) }
   };
   return samples[type] || samples['Custom'];
@@ -1567,39 +1637,6 @@ function downloadTailoredTemplate() {
   const wsSched = XLSX.utils.aoa_to_sheet(schedData);
   wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
   XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
-  const guideData = [
-    ['📋 FIELD GUIDE — HOW TO FILL THIS TEMPLATE'], [''],
-    ['💡 IMPORTANT: The invitation code is NOT in this template.'],
-    ['   It will be auto-generated when you PUBLISH the invitation in the admin panel.'],
-    ['   Format: [NAMES]-[RANDOM] (e.g., DCD-A3B9)'], [''],
-    ['═══════════════════════════════════════════════════════════'], ['SHEET 1: EVENT DETAILS'],
-    ['═══════════════════════════════════════════════════════════'],
-    ['Column Name', 'What to Enter', 'Example'],
-    ['Event Category', 'Type of event', 'Wedding, Birthday, etc.'],
-    ['Celebration Title', 'Name of the event', 'The Grand Celebration'],
-    ['Honoree(s) / Main Names', 'Couple / guest of honor', 'Deep & Chota Don'],
-    ['Event Date (YYYY-MM-DD)', 'Date in ISO format', '2026-01-31'],
-    ['Event Time (HH:MM)', '24-hour time format', '17:00'],
-    ['Venue Name', 'Name of the venue', 'The Grand Palace Estate'],
-    ['City / Region', 'City and state/country', 'Udaipur, Rajasthan'],
-    ['Google Maps Directions URL', 'Full Google Maps link', 'https://maps.google.com/?q=...'],
-    ['Attire / Dress Code', 'What guests should wear', 'Black Tie'],
-    ['Host / Organizer', 'Family or organization', 'The Sharma Family'],
-    ['Hero Image (Drive File ID)', 'Google Drive FILE ID only', '1aBcDeFgHiJkLmNoPqRsTuVwXyZ'],
-    ['Featured Video URL (catbox.moe)', 'Full catbox.moe video link', 'https://files.catbox.moe/xxx.mp4'],
-    ['Gallery Image IDs', 'Comma-separated Drive File IDs', 'id1, id2, id3'], [''],
-    ['💡 CRITICAL NOTES:'],
-    ['• IMAGES: Use ONLY Google Drive File IDs (the long string from Drive URLs)'],
-    ['• VIDEOS: Use FULL catbox.moe URLs (not just IDs)'],
-    ['• MULTIPLE IMAGES: Separate with commas in the same cell'],
-    ['• DATE FORMAT: Must be YYYY-MM-DD (e.g., 2026-01-31)'],
-    ['• TIME FORMAT: Must be HH:MM in 24-hour format (e.g., 17:00)'], [''],
-    ['After filling, use "Upload & Import" to create the invitation as a DRAFT.'],
-    ['Then click "🔑 Publish" in the admin panel to generate the unique code.']
-  ];
-  const wsGuide = XLSX.utils.aoa_to_sheet(guideData);
-  wsGuide['!cols'] = [{ wch: 35 }, { wch: 50 }, { wch: 50 }];
-  XLSX.utils.book_append_sheet(wb, wsGuide, 'Field Guide');
   XLSX.writeFile(wb, `${eventType.replace(/\s+/g, '_')}_Template.xlsx`);
   toast(`${eventType} template downloaded ✦`);
 }
@@ -1740,17 +1777,6 @@ async function exportSelectedInv() {
     wsRsvp['!cols'] = [{ wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 45 }, { wch: 28 }];
     XLSX.utils.book_append_sheet(wb, wsRsvp, 'Guest Responses');
   }
-  const guideData = [
-    ['📋 FIELD GUIDE — YOUR EXPORTED INVITATION'], [''],
-    [`Exported: ${new Date().toLocaleString()}`], [`Status: ${inv.status}`],
-    [`Invitation Code: ${inv.code || '(Not yet published — click Publish in admin to generate)'}`], [''],
-    ['💡 The invitation code is auto-generated when you publish.'],
-    ['   It is based on the names + event type and never changes.'], [''],
-    ['To re-import: Use "Upload & Import" — it will be created as a draft.']
-  ];
-  const wsGuide = XLSX.utils.aoa_to_sheet(guideData);
-  wsGuide['!cols'] = [{ wch: 70 }];
-  XLSX.utils.book_append_sheet(wb, wsGuide, 'Field Guide');
   XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAFT'}_Export.xlsx`);
   toast(`${inv.names} exported ✦`);
 }
