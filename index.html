@@ -6,7 +6,7 @@
 <title>Invitation Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Satisfy&family=Parisienne&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -145,10 +145,9 @@ section.sec{padding:120px 5%;max-width:1200px;margin:0 auto;position:relative;di
 .tl-year{font-family:var(--script);color:var(--gold);font-size:1.8rem;margin-bottom:8px}
 .tl-content h3{font-size:1.6rem;margin-bottom:12px;color:var(--text)}
 .tl-content p{color:var(--text-dim);font-size:.95rem;line-height:1.7}
-.tl-img{width:45%;min-height:280px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;display:flex;align-items:center;justify-content:center;padding:20px;position:relative}
+.tl-img{width:45%;min-height:280px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;display:flex;align-items:center;justify-content:center;padding:20px}
 .tl-img img{max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain;display:block;transition:transform 1s;border-radius:8px}
 .tl-img:hover img{transform:scale(1.03)}
-.tl-img .no-img{color:var(--text-dim);font-style:italic;font-size:.9rem;text-align:center;padding:20px}
 .tl-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;background:var(--ink);border:2px solid var(--gold);border-radius:50%;z-index:2}
 @media (max-width:800px){.timeline::before{left:20px}.tl-item,.tl-item:nth-child(even){flex-direction:column;align-items:flex-start;padding-left:50px}.tl-content,.tl-img{width:100%}.tl-dot{left:20px;top:30px;transform:translate(-50%,0)}}
 .details-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
@@ -305,32 +304,36 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-text{color:var(--gold);font-family:var(--serif);font-size:1.2rem;letter-spacing:.1em}
 .no-images-msg{text-align:center;padding:60px 20px;color:var(--text-dim);font-style:italic;font-size:1.1rem}
-/* ===== DESIGN SELECTOR ===== */
-.design-grid,.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:15px;max-height:400px;overflow-y:auto;padding:5px}
-.design-card,.theme-card{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;cursor:none;border:2px solid transparent;transition:all .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
-.design-card:hover,.theme-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.design-card.selected,.theme-card.selected{border-color:var(--gold);box-shadow:0 0 20px rgba(212,175,55,.4)}
-.design-card.selected::after,.theme-card.selected::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;background:var(--gold);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.9rem}
-.design-name,.theme-name{font-family:var(--serif);font-size:.85rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);font-weight:600}
-.design-preview,.theme-preview{position:absolute;inset:0;z-index:0}
-.design-card>*:not(.design-preview),.theme-card>*:not(.theme-preview){position:relative;z-index:1}
-/* ===== DYNAMIC ENTRY STYLES ===== */
-.dynamic-entries{display:flex;flex-direction:column;gap:12px;margin-top:10px}
-.entry-row{display:grid;grid-template-columns:80px 1fr 1fr 1fr auto;gap:8px;padding:12px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;align-items:start}
-.entry-row.story-entry{grid-template-columns:80px 1fr 1fr 1fr auto}
-.entry-row.schedule-entry{grid-template-columns:100px 1fr 1fr auto}
-.entry-row input,.entry-row textarea{padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.85rem;width:100%}
-.entry-row input:focus,.entry-row textarea:focus{outline:none;border-color:var(--gold)}
-.entry-row textarea{min-height:40px;resize:vertical}
-.entry-remove{background:rgba(200,80,80,.15);border:1px solid rgba(200,80,80,.3);color:var(--danger);width:32px;height:32px;border-radius:50%;cursor:none;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0}
-.entry-remove:hover{background:rgba(200,80,80,.3);color:#fff}
-.add-entry-btn{padding:10px 20px;background:rgba(212,175,55,.08);border:1px dashed var(--gold);border-radius:10px;color:var(--gold);font-family:var(--sans);font-size:.8rem;letter-spacing:.1em;cursor:none;transition:all .3s;margin-top:10px}
-.add-entry-btn:hover{background:rgba(212,175,55,.15);border-style:solid}
-.entry-label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;display:block}
-@media (max-width:700px){
-.entry-row,.entry-row.story-entry,.entry-row.schedule-entry{grid-template-columns:1fr;gap:8px}
-.entry-remove{width:100%;height:36px}
-}
+
+/* ===== DESIGN SELECTOR (ENHANCED WITH MINI PREVIEWS) ===== */
+.design-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:15px;margin-top:15px;max-height:500px;overflow-y:auto;padding:5px}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:15px;max-height:400px;overflow-y:auto;padding:5px}
+
+.design-card{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;cursor:none;border:2px solid transparent;transition:all .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:0;background:#000}
+.design-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 30px rgba(212,175,55,.2)}
+.design-card.selected{border-color:var(--gold);box-shadow:0 0 25px rgba(212,175,55,.5)}
+.design-card.selected::after{content:"✓";position:absolute;top:10px;right:10px;width:28px;height:28px;background:var(--gold);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1rem;z-index:3}
+
+/* Mini preview mockup inside each design card */
+.design-mockup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;transition:all .3s}
+.design-card:hover .design-mockup{transform:scale(1.03)}
+.mockup-hero{width:100%;height:40%;border-radius:6px;margin-bottom:8px;position:relative;overflow:hidden}
+.mockup-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
+.mockup-title{font-size:.75rem;text-align:center;margin-bottom:4px;font-weight:600}
+.mockup-sub{font-size:.55rem;text-align:center;opacity:.7;letter-spacing:.1em;text-transform:uppercase}
+.mockup-cards{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;margin-top:8px}
+.mockup-card{height:20px;border-radius:3px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+
+.design-info{position:relative;z-index:2;padding:12px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));width:100%}
+.design-name{font-family:var(--serif);font-size:.95rem;color:#fff;font-weight:600;margin-bottom:2px}
+.design-desc{font-size:.65rem;color:rgba(255,255,255,.7);letter-spacing:.05em}
+
+.theme-card{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;cursor:none;border:2px solid transparent;transition:all .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.theme-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.theme-card.selected{border-color:var(--gold);box-shadow:0 0 20px rgba(212,175,55,.4)}
+.theme-card.selected::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;background:var(--gold);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.9rem}
+.theme-name{font-family:var(--serif);font-size:.85rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);font-weight:600}
+
 /* ===== UPGRADE MODAL ===== */
 .upgrade-box{background:rgba(212,175,55,.05);border:1px solid var(--line);border-radius:12px;padding:25px;margin:20px 0}
 .upgrade-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -341,6 +344,7 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .upgrade-qty input{width:80px;text-align:center;padding:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;color:var(--gold);font-family:var(--serif);font-size:1.2rem}
 .upgrade-qty .x{color:var(--text-dim);font-size:1.2rem}
 .upgrade-qty .base{color:var(--text);font-size:1rem}
+
 /* ===== HOST VIEW ===== */
 #hostView{display:none;min-height:100vh;padding:40px 20px;background:var(--ink)}
 #hostView.visible{display:block}
@@ -358,14 +362,226 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .host-info h4{font-family:var(--serif);color:var(--gold-soft);margin-bottom:8px}
 .host-info p{color:var(--text-dim);font-size:.9rem;line-height:1.6}
 .host-full-preview{background:var(--ink);min-height:600px;border-radius:12px;overflow:hidden}
-/* ===== DESIGN-SPECIFIC ===== */
+
+/* ============================================================
+🎨 12 DISTINCT CARD TEMPLATE DESIGNS
+Each design fundamentally changes the look of the invitation
+============================================================ */
+
+/* 1. CLASSIC ELEGANT - Traditional centered, ornamental */
+body.design-classic{font-family:var(--sans)}
+body.design-classic h1,body.design-classic h2,body.design-classic h3{font-family:var(--serif)}
+body.design-classic .hero-names{font-family:var(--script);font-weight:600}
+body.design-classic .sec-head .ornament::before,body.design-classic .sec-head .ornament::after{content:""}
+body.design-classic .sec-head .ornament{font-size:1.2rem}
+body.design-classic .detail-card{border-radius:18px}
+body.design-classic .cd-box{border-radius:15px}
+
+/* 2. EDITORIAL - Magazine style, asymmetric, bold */
+body.design-editorial{font-family:var(--sans)}
 body.design-editorial h1,body.design-editorial h2,body.design-editorial h3{font-family:'Playfair Display',serif}
-body.design-editorial .hero-names{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.05em}
-body.design-minimal .hero-names{font-family:'Montserrat',sans-serif;font-weight:300;letter-spacing:.1em;text-transform:uppercase}
-body.design-royal .hero-names{font-family:var(--script);font-size:clamp(3.5rem,10vw,8rem)}
-body.design-modern .hero-names{font-family:'Montserrat',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.15em}
+body.design-editorial .hero{text-align:left;align-items:flex-end;padding-bottom:100px}
+body.design-editorial .hero-content{margin-left:0;margin-right:auto;text-align:left;max-width:700px}
+body.design-editorial .hero-names{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.02em;font-size:clamp(3rem,10vw,8rem);line-height:.95}
+body.design-editorial .hero-date{text-align:left;margin-left:0}
+body.design-editorial .hero-date .bar:first-child{display:none}
+body.design-editorial .sec-head{text-align:left}
+body.design-editorial .sec-head .ornament{justify-content:flex-start;margin-left:0}
+body.design-editorial .sec-head .ornament::before{display:none}
+body.design-editorial .detail-card{border-radius:0;border-left:3px solid var(--gold);text-align:left}
+body.design-editorial .detail-icon{margin:0 0 20px 0;border-radius:0}
+body.design-editorial .cd-box{border-radius:0}
+body.design-editorial .tl-content{border-radius:0}
+body.design-editorial .tl-img{border-radius:0}
+
+/* 3. MINIMAL - Ultra clean, thin lines, lots of whitespace */
+body.design-minimal{font-family:var(--sans)}
+body.design-minimal h1,body.design-minimal h2,body.design-minimal h3{font-family:'Montserrat',sans-serif;font-weight:300;letter-spacing:.05em}
+body.design-minimal .hero-names{font-family:'Montserrat',sans-serif;font-weight:200;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(2rem,6vw,4.5rem)}
+body.design-minimal .hero-date{font-weight:300;letter-spacing:.4em;font-size:1rem}
+body.design-minimal .hero-date .bar{width:60px;height:1px}
+body.design-minimal .sec-head h2{font-size:clamp(1.5rem,3vw,2.5rem);font-weight:300;letter-spacing:.15em;text-transform:uppercase}
+body.design-minimal .sec-head h2 em{font-family:'Montserrat',sans-serif;font-weight:300;font-style:normal;letter-spacing:.15em;text-transform:uppercase}
+body.design-minimal .sec-head .ornament::before,body.design-minimal .sec-head .ornament::after{width:100px;height:1px}
+body.design-minimal .sec-head .ornament{font-size:.8rem;letter-spacing:.3em}
+body.design-minimal .detail-card{border-radius:0;background:transparent;border:1px solid var(--line);backdrop-filter:none}
+body.design-minimal .detail-card:hover{background:rgba(212,175,55,.03)}
+body.design-minimal .detail-icon{border-radius:0;background:transparent;border:1px solid var(--line)}
+body.design-minimal .cd-box{border-radius:0;background:transparent;border:1px solid var(--line);backdrop-filter:none}
+body.design-minimal .tl-content{border-radius:0;background:transparent;border:1px solid var(--line);backdrop-filter:none}
+body.design-minimal .tl-img{border-radius:0}
+
+/* 4. ROYAL INDIAN - Ornate, mandala corners, traditional */
+body.design-royal{font-family:var(--sans)}
+body.design-royal h1,body.design-royal h2,body.design-royal h3{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.05em}
+body.design-royal .hero-names{font-family:'Great Vibes',cursive;font-size:clamp(3.5rem,11vw,9rem);font-weight:400}
+body.design-royal .hero::before{background:linear-gradient(180deg,rgba(11,11,15,.5) 0%,rgba(11,11,15,.7) 50%,rgba(11,11,15,.95) 100%)}
+body.design-royal .hero::after{content:"";position:absolute;inset:30px;border:2px solid var(--gold);z-index:2;pointer-events:none;opacity:.4}
+body.design-royal .hero::after::before,body.design-royal .hero::after::after{content:"❖";position:absolute;color:var(--gold);font-size:1.5rem;background:var(--ink);padding:5px}
+body.design-royal .hero::after::before{top:-15px;left:50%;transform:translateX(-50%)}
+body.design-royal .hero::after::after{bottom:-15px;left:50%;transform:translateX(-50%)}
+body.design-royal .sec-head h2 em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400}
+body.design-royal .detail-card{border:2px solid var(--gold);border-radius:0;position:relative;background:rgba(212,175,55,.03)}
+body.design-royal .detail-card::before{content:"❖";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 12px;color:var(--gold);font-size:1.3rem}
+body.design-royal .detail-card::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none;border-radius:0}
+body.design-royal .cd-box{border:2px solid var(--gold);border-radius:0}
+body.design-royal .tl-content{border:2px solid var(--gold);border-radius:0}
+body.design-royal .tl-img{border:2px solid var(--gold);border-radius:0}
+
+/* 5. MODERN GEOMETRIC - Angular, bold blocks */
+body.design-modern{font-family:var(--sans)}
+body.design-modern h1,body.design-modern h2,body.design-modern h3{font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:-.02em}
+body.design-modern .hero-names{font-family:'Montserrat',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(2.5rem,8vw,6rem);line-height:.9}
+body.design-modern .hero-date{text-transform:uppercase;letter-spacing:.3em;font-size:.9rem;font-weight:500}
+body.design-modern .sec-head h2{text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+body.design-modern .sec-head h2 em{font-family:'Montserrat',sans-serif;font-style:normal;font-weight:700}
+body.design-modern .sec-head .ornament{display:none}
+body.design-modern .detail-card{background:var(--glass);border-left:5px solid var(--gold);border-radius:0;text-align:left;backdrop-filter:blur(15px)}
+body.design-modern .detail-card:hover{border-left-width:8px}
+body.design-modern .detail-icon{border-radius:0;background:var(--gold);color:var(--ink);border:none}
+body.design-modern .cd-box{border-radius:0;background:var(--glass);border-top:3px solid var(--gold);backdrop-filter:blur(15px)}
+body.design-modern .tl-content{border-radius:0;border-left:4px solid var(--gold)}
+body.design-modern .tl-img{border-radius:0}
+body.design-modern .tl-dot{border-radius:0;transform:translate(-50%,-50%) rotate(45deg);width:14px;height:14px}
+
+/* 6. CINEMATIC - Full-bleed, dramatic */
+body.design-cinematic{font-family:var(--sans)}
+body.design-cinematic h1,body.design-cinematic h2,body.design-cinematic h3{font-family:'Cinzel',serif;font-weight:400;letter-spacing:.1em}
 body.design-cinematic .hero{min-height:110vh}
-body.design-cinematic .hero-names{font-size:clamp(4rem,12vw,9rem);text-shadow:0 4px 20px rgba(0,0,0,.8)}
+body.design-cinematic .hero::before{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.6) 50%,rgba(0,0,0,.95) 100%)}
+body.design-cinematic .hero-names{font-family:'Cinzel',serif;font-weight:400;letter-spacing:.15em;text-transform:uppercase;font-size:clamp(2.5rem,8vw,6rem);text-shadow:0 4px 30px rgba(0,0,0,.8)}
+body.design-cinematic .hero-date{letter-spacing:.5em;font-size:1rem;text-transform:uppercase}
+body.design-cinematic .slideshow{border-radius:0;border:none;box-shadow:none}
+body.design-cinematic .detail-card{background:rgba(0,0,0,.5);border:1px solid var(--line);backdrop-filter:blur(20px);border-radius:0}
+body.design-cinematic .cd-box{background:rgba(0,0,0,.5);border-radius:0;backdrop-filter:blur(20px)}
+body.design-cinematic .tl-content{background:rgba(0,0,0,.5);border-radius:0;backdrop-filter:blur(20px)}
+body.design-cinematic .tl-img{border-radius:0}
+
+/* 7. FLORAL ROMANCE - Soft, romantic, floral accents */
+body.design-floral{font-family:var(--sans)}
+body.design-floral h1,body.design-floral h2,body.design-floral h3{font-family:'Parisienne',cursive;font-weight:400}
+body.design-floral .hero-names{font-family:'Parisienne',cursive;font-size:clamp(3.5rem,10vw,8rem);font-weight:400}
+body.design-floral .hero::before{background:linear-gradient(180deg,rgba(11,11,15,.5) 0%,rgba(11,11,15,.4) 50%,rgba(11,11,15,.9) 100%)}
+body.design-floral .sec-head h2 em{font-family:'Parisienne',cursive;font-style:normal;font-weight:400;font-size:1.2em}
+body.design-floral .sec-head .ornament::before{content:"❀";background:transparent;padding:0 10px;font-size:1rem}
+body.design-floral .sec-head .ornament::after{content:"❀";background:transparent;padding:0 10px;font-size:1rem}
+body.design-floral .sec-head .ornament{gap:0}
+body.design-floral .detail-card{border-radius:30px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25)}
+body.design-floral .detail-card::before{content:"✿";position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 8px;color:var(--gold);font-size:1.2rem}
+body.design-floral .detail-icon{border-radius:50%;background:rgba(212,175,55,.12)}
+body.design-floral .cd-box{border-radius:25px}
+body.design-floral .tl-content{border-radius:25px}
+body.design-floral .tl-img{border-radius:25px}
+
+/* 8. ART DECO - 1920s glamour, geometric patterns */
+body.design-artdeco{font-family:var(--sans)}
+body.design-artdeco h1,body.design-artdeco h2,body.design-artdeco h3{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+body.design-artdeco .hero-names{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(2rem,6vw,4.5rem)}
+body.design-artdeco .hero-date{letter-spacing:.4em;text-transform:uppercase;font-size:.9rem}
+body.design-artdeco .hero::before{background:linear-gradient(180deg,rgba(11,11,15,.6),rgba(11,11,15,.5),rgba(11,11,15,.95))}
+body.design-artdeco .hero::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;max-width:700px;height:70%;border:1px solid var(--gold);z-index:2;pointer-events:none;opacity:.3;clip-path:polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%)}
+body.design-artdeco .sec-head h2{text-transform:uppercase;letter-spacing:.2em;font-weight:700}
+body.design-artdeco .sec-head h2 em{font-family:'Cinzel',serif;font-style:normal;font-weight:700}
+body.design-artdeco .sec-head .ornament::before{content:"◆";background:transparent;padding:0 10px;font-size:.8rem}
+body.design-artdeco .sec-head .ornament::after{content:"◆";background:transparent;padding:0 10px;font-size:.8rem}
+body.design-artdeco .detail-card{border-radius:0;border:1px solid var(--gold);background:rgba(212,175,55,.03);position:relative}
+body.design-artdeco .detail-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+body.design-artdeco .detail-icon{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);width:55px;height:55px}
+body.design-artdeco .cd-box{border-radius:0;clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%)}
+body.design-artdeco .tl-content{border-radius:0;border:1px solid var(--gold)}
+body.design-artdeco .tl-img{border-radius:0;border:1px solid var(--gold)}
+
+/* 9. RUSTIC VINTAGE - Warm, textured, handwritten */
+body.design-rustic{font-family:var(--sans)}
+body.design-rustic h1,body.design-rustic h2,body.design-rustic h3{font-family:'Satisfy',cursive;font-weight:400}
+body.design-rustic .hero-names{font-family:'Satisfy',cursive;font-size:clamp(3rem,9vw,7rem);font-weight:400}
+body.design-rustic .hero::before{background:linear-gradient(180deg,rgba(30,20,10,.7),rgba(30,20,10,.5),rgba(30,20,10,.95))}
+body.design-rustic .sec-head h2 em{font-family:'Satisfy',cursive;font-style:normal;font-weight:400;font-size:1.1em}
+body.design-rustic .sec-head .ornament::before{content:"~";background:transparent;padding:0 5px;font-size:1.5rem}
+body.design-rustic .sec-head .ornament::after{content:"~";background:transparent;padding:0 5px;font-size:1.5rem}
+body.design-rustic .detail-card{background:rgba(139,115,85,.08);border:1px dashed var(--gold);border-radius:8px;backdrop-filter:none}
+body.design-rustic .detail-icon{background:rgba(212,175,55,.15);border:1px dashed var(--gold)}
+body.design-rustic .cd-box{background:rgba(139,115,85,.08);border:1px dashed var(--gold);border-radius:8px;backdrop-filter:none}
+body.design-rustic .tl-content{background:rgba(139,115,85,.08);border:1px dashed var(--gold);border-radius:8px;backdrop-filter:none}
+body.design-rustic .tl-img{border:1px dashed var(--gold);border-radius:8px}
+
+/* 10. LUXURY NOIR - Ultra premium black & gold */
+body.design-noir{font-family:var(--sans)}
+body.design-noir h1,body.design-noir h2,body.design-noir h3{font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:.05em}
+body.design-noir .hero-names{font-family:'Tangerine',cursive;font-weight:700;font-size:clamp(4rem,12vw,10rem);line-height:.8}
+body.design-noir .hero::before{background:radial-gradient(ellipse at center,rgba(0,0,0,.4) 0%,rgba(0,0,0,.9) 100%)}
+body.design-noir .hero-date{letter-spacing:.5em;font-size:1rem;text-transform:uppercase;font-weight:300}
+body.design-noir .sec-head h2{font-weight:300;letter-spacing:.1em}
+body.design-noir .sec-head h2 em{font-family:'Tangerine',cursive;font-style:normal;font-weight:700;font-size:1.5em}
+body.design-noir .detail-card{background:rgba(0,0,0,.6);border:1px solid var(--gold);border-radius:0;backdrop-filter:blur(20px);position:relative;overflow:hidden}
+body.design-noir .detail-card::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(212,175,55,.1),transparent);transition:left 1s}
+body.design-noir .detail-card:hover::before{left:100%}
+body.design-noir .detail-icon{border-radius:50%;background:var(--gold);color:var(--ink);border:none}
+body.design-noir .cd-box{background:rgba(0,0,0,.6);border:1px solid var(--gold);border-radius:0;backdrop-filter:blur(20px)}
+body.design-noir .tl-content{background:rgba(0,0,0,.6);border:1px solid var(--gold);border-radius:0;backdrop-filter:blur(20px)}
+body.design-noir .tl-img{border:1px solid var(--gold);border-radius:0}
+
+/* 11. PASTEL DREAM - Soft, rounded, gentle */
+body.design-pastel{font-family:var(--sans)}
+body.design-pastel h1,body.design-pastel h2,body.design-pastel h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-style:italic}
+body.design-pastel .hero-names{font-family:'Dancing Script',cursive;font-weight:600;font-style:normal;font-size:clamp(3rem,9vw,7rem)}
+body.design-pastel .hero::before{background:linear-gradient(180deg,rgba(30,20,40,.5),rgba(30,20,40,.4),rgba(30,20,40,.9))}
+body.design-pastel .sec-head h2 em{font-family:'Dancing Script',cursive;font-style:normal;font-weight:600}
+body.design-pastel .sec-head .ornament::before{content:"♡";background:transparent;padding:0 10px;font-size:1rem}
+body.design-pastel .sec-head .ornament::after{content:"♡";background:transparent;padding:0 10px;font-size:1rem}
+body.design-pastel .detail-card{border-radius:30px;background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.2)}
+body.design-pastel .detail-icon{border-radius:50%;background:rgba(212,175,55,.1)}
+body.design-pastel .cd-box{border-radius:25px;background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.2);backdrop-filter:none}
+body.design-pastel .tl-content{border-radius:25px;background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.2);backdrop-filter:none}
+body.design-pastel .tl-img{border-radius:25px;border:1px solid rgba(212,175,55,.2)}
+
+/* 12. TRADITIONAL MANDALA - Indian traditional */
+body.design-mandala{font-family:var(--sans)}
+body.design-mandala h1,body.design-mandala h2,body.design-mandala h3{font-family:'Cinzel',serif;font-weight:600}
+body.design-mandala .hero-names{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3.5rem,11vw,9rem)}
+body.design-mandala .hero::before{background:linear-gradient(180deg,rgba(20,10,5,.6),rgba(20,10,5,.5),rgba(20,10,5,.95))}
+body.design-mandala .hero::after{content:"🕉";position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:2rem;color:var(--gold);opacity:.5;z-index:2}
+body.design-mandala .sec-head h2 em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;font-size:1.3em}
+body.design-mandala .sec-head .ornament::before{content:"☙";background:transparent;padding:0 10px;font-size:1.2rem}
+body.design-mandala .sec-head .ornament::after{content:"❧";background:transparent;padding:0 10px;font-size:1.2rem}
+body.design-mandala .detail-card{border-radius:0;border:2px double var(--gold);background:rgba(212,175,55,.04);position:relative}
+body.design-mandala .detail-card::before{content:"❖";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 10px;color:var(--gold)}
+body.design-mandala .detail-icon{border-radius:50%;border:2px double var(--gold);background:rgba(212,175,55,.1)}
+body.design-mandala .cd-box{border-radius:0;border:2px double var(--gold)}
+body.design-mandala .tl-content{border-radius:0;border:2px double var(--gold)}
+body.design-mandala .tl-img{border-radius:0;border:2px double var(--gold)}
+
+/* ===== HOST FULL PREVIEW - inherits design styles ===== */
+.host-full-preview .hero{min-height:400px;padding:60px 20px 40px}
+.host-full-preview .hero-bg{position:absolute;inset:-10%;z-index:0;background-size:cover;background-position:center}
+.host-full-preview .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,11,15,.7) 0%,rgba(11,11,15,.5) 50%,rgba(11,11,15,.95) 100%)}
+.host-full-preview .hero-content{position:relative;z-index:3;max-width:900px;margin:0 auto}
+.host-full-preview .hero-names{font-family:var(--script);font-size:clamp(2rem,6vw,4rem);line-height:1;color:var(--gold-soft);margin-bottom:15px;font-weight:600}
+.host-full-preview .hero-date{font-family:var(--serif);font-size:1rem;letter-spacing:.2em;color:var(--text);margin:20px 0 30px}
+.host-full-preview .countdown{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.host-full-preview .cd-box{min-width:80px;padding:15px 10px;background:var(--glass);backdrop-filter:blur(15px);border:1px solid var(--line);border-radius:12px}
+.host-full-preview .cd-num{font-family:var(--serif);font-size:2rem;color:var(--gold);line-height:1}
+.host-full-preview .cd-lbl{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-top:5px}
+.host-full-preview section.sec{padding:40px 20px;max-width:1200px;margin:0 auto}
+.host-full-preview .sec-head{margin-bottom:40px}
+.host-full-preview .sec-head h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+.host-full-preview .timeline{max-width:800px}
+.host-full-preview .tl-item{margin-bottom:40px}
+.host-full-preview .tl-content{padding:20px}
+.host-full-preview .tl-content h3{font-size:1.2rem}
+.host-full-preview .tl-content p{font-size:.85rem}
+.host-full-preview .tl-img{min-height:180px;padding:10px}
+.host-full-preview .tl-img img{max-height:160px}
+.host-full-preview .details-grid{gap:15px}
+.host-full-preview .detail-card{padding:25px 20px}
+.host-full-preview .detail-card h3{font-size:1.1rem;margin-bottom:8px}
+.host-full-preview .detail-card p{font-size:.85rem}
+.host-full-preview .schedule{margin-top:30px}
+.host-full-preview .sch-row{padding:15px 0;gap:15px}
+.host-full-preview .sch-time{font-size:1rem}
+.host-full-preview .sch-event{font-size:.9rem}
+.host-full-preview .gallery{gap:10px}
+.host-full-preview .gal-item{aspect-ratio:4/3}
 </style>
 </head>
 <body>
@@ -415,21 +631,20 @@ body.design-cinematic .hero-names{font-size:clamp(4rem,12vw,9rem);text-shadow:0 
 </div>
 </div>
 
-<!-- ✅ SAMPLE DEMO MODAL WITH WORKING VIDEO -->
+<!-- SAMPLE DEMO MODAL -->
 <div class="modal" id="sampleModal">
 <div class="modal-card" style="max-width:900px;padding:20px">
 <button class="modal-close" onclick="closeSampleModal()">×</button>
 <h2 style="font-size:1.8rem;margin-bottom:15px">Sample <em>Invitation</em></h2>
 <p class="sub" style="margin-bottom:20px">Watch how your premium invitation will look and feel</p>
-<div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative">
-<video id="sampleVideo" controls autoplay muted playsinline style="width:100%;height:100%;object-fit:contain" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80">
+<div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)">
+<video id="sampleVideo" controls playsinline style="width:100%;height:100%;object-fit:contain" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80">
 <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 </div>
 <div style="margin-top:20px;padding:15px;background:rgba(212,175,55,.05);border-radius:10px;text-align:center">
 <p style="color:var(--text-dim);font-size:.9rem">This is a sample demonstration of our premium invitation designs and features.</p>
-<p style="color:var(--text-dim);font-size:.8rem;margin-top:8px">Your actual invitation will feature your photos, names, and event details.</p>
 </div>
 </div>
 </div>
@@ -576,7 +791,7 @@ Your browser does not support the video tag.
 <div class="host-view-wrap">
 <div class="host-view-head">
 <h1>Design Your <em style="font-family:var(--script);color:var(--gold);font-style:normal">Invitation</em></h1>
-<p>Choose the perfect design and theme for your celebration. See the FULL preview in real-time.</p>
+<p>Choose the perfect design template and color theme for your celebration. See the FULL preview in real-time.</p>
 </div>
 <div class="host-info">
 <h4 id="hostInvTitle">—</h4>
@@ -585,11 +800,11 @@ Your browser does not support the video tag.
 </div>
 <div class="host-content">
 <div class="host-selection-panel">
-<h3>Step 1: Choose Your Design Layout</h3>
-<p style="color:var(--text-dim);font-size:.85rem;margin-bottom:15px">Select the overall layout style</p>
+<h3>Step 1: Choose Your Card Template</h3>
+<p style="color:var(--text-dim);font-size:.85rem;margin-bottom:15px">12 distinct invitation styles — each looks completely different</p>
 <div class="design-grid" id="hostDesignGrid"></div>
 <h3 style="margin-top:30px">Step 2: Choose Your Color Theme</h3>
-<p style="color:var(--text-dim);font-size:.85rem;margin-bottom:15px">Select the color palette</p>
+<p style="color:var(--text-dim);font-size:.85rem;margin-bottom:15px">30 premium color palettes</p>
 <div class="theme-grid" id="hostThemeGrid"></div>
 <button class="btn-gold" style="margin-top:30px" id="hostConfirmBtn">✓ Submit Selection to Admin</button>
 </div>
@@ -728,34 +943,27 @@ Your browser does not support the video tag.
 <label>Gallery Images (Comma-separated Drive IDs or URLs)</label>
 <textarea id="inv-gallery" placeholder="id1, id2, id3, ..."></textarea>
 </div>
-
-<!-- ✅ NEW: DYNAMIC TIMELINE STORY ENTRIES -->
 <div class="field">
-<label>Love Story Timeline</label>
-<div class="hint" style="margin-bottom:10px">Add each chapter of your story with year, title, description, and image</div>
-<div class="dynamic-entries" id="storyEntries"></div>
-<button type="button" class="add-entry-btn" onclick="addStoryEntry()">+ Add Story Entry</button>
-</div>
-
-<!-- ✅ NEW: DYNAMIC SCHEDULE ENTRIES -->
-<div class="field">
-<label>Event Schedule</label>
-<div class="hint" style="margin-bottom:10px">Add each event with time, activity name, and location</div>
-<div class="dynamic-entries" id="scheduleEntries"></div>
-<button type="button" class="add-entry-btn" onclick="addScheduleEntry()">+ Add Schedule Entry</button>
-</div>
-
-<div class="field">
-<label>Design Layout</label>
-<div class="hint" style="margin-bottom:10px">Select from 6 premium layout designs</div>
+<label>Card Template Design</label>
+<div class="hint" style="margin-bottom:10px">12 distinct invitation card templates — each looks completely different</div>
 <div class="design-grid" id="designGrid"></div>
 <input type="hidden" id="inv-design-layout" value="classic">
 </div>
 <div class="field">
 <label>Color Theme</label>
-<div class="hint" style="margin-bottom:10px">Select from 25 premium color themes</div>
+<div class="hint" style="margin-bottom:10px">30 premium color palettes</div>
 <div class="theme-grid" id="themeGrid"></div>
 <input type="hidden" id="inv-design-theme" value="classic-gold">
+</div>
+<div class="field"><label>Love Story Timeline</label>
+<div class="hint" style="margin-bottom:10px">Add each chapter with year, title, description, and image</div>
+<div id="storyEntries" style="display:flex;flex-direction:column;gap:10px"></div>
+<button type="button" class="btn-ghost small" onclick="addStoryEntry()" style="margin-top:10px">+ Add Story Entry</button>
+</div>
+<div class="field"><label>Event Schedule</label>
+<div class="hint" style="margin-bottom:10px">Add each event with time, activity, and location</div>
+<div id="scheduleEntries" style="display:flex;flex-direction:column;gap:10px"></div>
+<button type="button" class="btn-ghost small" onclick="addScheduleEntry()" style="margin-top:10px">+ Add Schedule Entry</button>
 </div>
 <div class="modal-actions">
 <button type="button" class="btn-cancel" id="modalCancel">Cancel</button>
@@ -772,28 +980,17 @@ Your browser does not support the video tag.
 <h2>Upgrade <em>Devices</em></h2>
 <p class="sub">Increase your device limit at ₹150 per device.</p>
 <div class="upgrade-box">
-<div class="upgrade-row">
-<span class="lbl">Current Limit</span>
-<span class="val" id="upCurrentLimit">10</span>
-</div>
-<div class="upgrade-row">
-<span class="lbl">Already Used</span>
-<span class="val" id="upUsedViews">0</span>
-</div>
+<div class="upgrade-row"><span class="lbl">Current Limit</span><span class="val" id="upCurrentLimit">10</span></div>
+<div class="upgrade-row"><span class="lbl">Already Used</span><span class="val" id="upUsedViews">0</span></div>
 <div style="margin-top:20px">
 <label style="display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px">Add Devices (in multiples of 10)</label>
 <div class="upgrade-qty">
-<span class="base">10</span>
-<span class="x">×</span>
+<span class="base">10</span><span class="x">×</span>
 <input type="number" id="upQty" min="1" value="1" onchange="updateUpgradeTotal()">
-<span class="x">=</span>
-<span class="val" id="upTotalDevices">10</span>
+<span class="x">=</span><span class="val" id="upTotalDevices">10</span>
 <span style="color:var(--text-dim);font-size:.85rem;margin-left:5px">devices</span>
 </div>
-<div class="upgrade-row" style="margin-top:15px">
-<span class="lbl">Total Cost</span>
-<span class="val" id="upTotalCost">₹1,500</span>
-</div>
+<div class="upgrade-row" style="margin-top:15px"><span class="lbl">Total Cost</span><span class="val" id="upTotalCost">₹1,500</span></div>
 </div>
 </div>
 <button class="btn-gold" id="confirmUpgradeBtn" style="margin-top:20px">Confirm Upgrade</button>
@@ -812,8 +1009,8 @@ Your browser does not support the video tag.
 <div class="instr-text">
 <strong>How it works:</strong><br>
 1. Send this link to the host<br>
-2. Host sees FULL invitation preview with live design/theme changes<br>
-3. Host selects preferred design+theme<br>
+2. Host sees 12 different card templates + 30 color themes<br>
+3. Host selects preferred combination with LIVE preview<br>
 4. You review and publish after payment
 </div>
 </div>
@@ -970,16 +1167,51 @@ const { createClient } = window.supabase;
 const db = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
 
 /* ============================================================
-DESIGNS & THEMES
+🎨 12 DISTINCT CARD TEMPLATE DESIGNS
+Each has its own visual identity and mini-preview mockup
 ============================================================ */
 const DESIGNS = [
-{ id: 'classic', name: 'Classic', emoji: '✨', description: 'Elegant and timeless', preview: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)' },
-{ id: 'editorial', name: 'Editorial', emoji: '📰', description: 'Magazine-style layout', preview: 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)' },
-{ id: 'minimal', name: 'Minimal', emoji: '◯', description: 'Clean and simple', preview: 'linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%)' },
-{ id: 'royal', name: 'Royal', emoji: '👑', description: 'Ornate and traditional', preview: 'linear-gradient(135deg, #2D0A0A 0%, #4A1010 100%)' },
-{ id: 'modern', name: 'Modern', emoji: '◼️', description: 'Bold and contemporary', preview: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)' },
-{ id: 'cinematic', name: 'Cinematic', emoji: '🎬', description: 'Dramatic and immersive', preview: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)' }
+{ id: 'classic', name: 'Classic Elegant', emoji: '✨', description: 'Traditional centered with ornamental dividers',
+  preview: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#1a1a22,#2a2a35)', nameFont: 'cursive', titleStyle: 'centered', cardShape: 'rounded', accent: '#D4AF37' }},
+{ id: 'editorial', name: 'Editorial', emoji: '📰', description: 'Magazine-style asymmetric layout',
+  preview: 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#2a2a2a,#1a1a1a)', nameFont: 'serif-bold', titleStyle: 'left', cardShape: 'square', accent: '#D4AF37' }},
+{ id: 'minimal', name: 'Minimal', emoji: '◯', description: 'Ultra-clean with thin lines',
+  preview: 'linear-gradient(135deg, #1a1a1f 0%, #2a2a30 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#1a1a1f,#2a2a30)', nameFont: 'sans-thin', titleStyle: 'centered', cardShape: 'square', accent: '#C0C0C0' }},
+{ id: 'royal', name: 'Royal Indian', emoji: '👑', description: 'Ornate borders with mandala corners',
+  preview: 'linear-gradient(135deg, #2D0A0A 0%, #4A1010 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#2D0A0A,#4A1010)', nameFont: 'script-large', titleStyle: 'centered-framed', cardShape: 'ornate', accent: '#C9A25C' }},
+{ id: 'modern', name: 'Modern Geometric', emoji: '◼️', description: 'Angular blocks, bold sans-serif',
+  preview: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#0a0a0a,#1a1a1a)', nameFont: 'sans-bold', titleStyle: 'left', cardShape: 'angular', accent: '#D4AF37' }},
+{ id: 'cinematic', name: 'Cinematic', emoji: '🎬', description: 'Full-bleed dramatic hero',
+  preview: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+  mockup: { heroBg: 'linear-gradient(180deg,#000,#1a1a1a)', nameFont: 'serif-caps', titleStyle: 'centered', cardShape: 'square', accent: '#D4AF37' }},
+{ id: 'floral', name: 'Floral Romance', emoji: '🌸', description: 'Soft romantic with floral accents',
+  preview: 'linear-gradient(135deg, #2D1520 0%, #4A2030 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#2D1520,#4A2030)', nameFont: 'script-soft', titleStyle: 'centered', cardShape: 'rounded-lg', accent: '#E8A5C5' }},
+{ id: 'artdeco', name: 'Art Deco', emoji: '🏛️', description: '1920s glamour with geometric patterns',
+  preview: 'linear-gradient(135deg, #1a1510 0%, #2a2015 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#1a1510,#2a2015)', nameFont: 'serif-caps', titleStyle: 'centered-diamond', cardShape: 'diamond', accent: '#D4AF37' }},
+{ id: 'rustic', name: 'Rustic Vintage', emoji: '📜', description: 'Warm textured handwritten feel',
+  preview: 'linear-gradient(135deg, #2a2015 0%, #3a2a1a 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#2a2015,#3a2a1a)', nameFont: 'handwritten', titleStyle: 'centered', cardShape: 'dashed', accent: '#D2B48C' }},
+{ id: 'noir', name: 'Luxury Noir', emoji: '🖤', description: 'Ultra-premium black & gold',
+  preview: 'linear-gradient(135deg, #000000 0%, #0a0a0a 100%)',
+  mockup: { heroBg: 'radial-gradient(ellipse at center,#1a1a1a,#000)', nameFont: 'script-huge', titleStyle: 'centered', cardShape: 'square-border', accent: '#D4AF37' }},
+{ id: 'pastel', name: 'Pastel Dream', emoji: '💭', description: 'Soft gradients, rounded, gentle',
+  preview: 'linear-gradient(135deg, #2a2035 0%, #3a2a45 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#2a2035,#3a2a45)', nameFont: 'script-soft', titleStyle: 'centered', cardShape: 'rounded-xl', accent: '#B19CD9' }},
+{ id: 'mandala', name: 'Traditional Mandala', emoji: '🕉️', description: 'Indian traditional with mandala art',
+  preview: 'linear-gradient(135deg, #2D1510 0%, #4A2520 100%)',
+  mockup: { heroBg: 'linear-gradient(135deg,#2D1510,#4A2520)', nameFont: 'script-large', titleStyle: 'centered-om', cardShape: 'double-border', accent: '#FF7F50' }}
 ];
+
+/* ============================================================
+🎨 30 COLOR THEMES
+============================================================ */
 const THEMES = [
 { id: 'classic-gold', name: 'Classic Gold', emoji: '✨', bg: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', primary: '#D4AF37', secondary: '#F5E6C8', text: '#EDE8DD' },
 { id: 'royal-maroon', name: 'Royal Maroon', emoji: '👑', bg: 'linear-gradient(135deg, #2D0A0A 0%, #4A1010 100%)', primary: '#C9A25C', secondary: '#E8D4A0', text: '#F5E6D0' },
@@ -1005,7 +1237,12 @@ const THEMES = [
 { id: 'arctic-white', name: 'Arctic', emoji: '❄️', bg: 'linear-gradient(135deg, #E8F0F5 0%, #D0E0E8 100%)', primary: '#4682B4', secondary: '#87CEEB', text: '#1A2A3A' },
 { id: 'golden-hour', name: 'Golden Hour', emoji: '🌇', bg: 'linear-gradient(135deg, #2D1F08 0%, #4A3010 100%)', primary: '#FFD700', secondary: '#FFE878', text: '#FFF5D0' },
 { id: 'vintage-sepia', name: 'Vintage Sepia', emoji: '📜', bg: 'linear-gradient(135deg, #1F1810 0%, #302518 100%)', primary: '#D2B48C', secondary: '#E8D4B0', text: '#F5E8D0' },
-{ id: 'modern-minimal', name: 'Modern', emoji: '◼️', bg: 'linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 100%)', primary: '#000000', secondary: '#333333', text: '#1A1A1A' }
+{ id: 'modern-minimal', name: 'Modern Mono', emoji: '◼️', bg: 'linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 100%)', primary: '#000000', secondary: '#333333', text: '#1A1A1A' },
+{ id: 'burgundy-wine', name: 'Burgundy', emoji: '🍷', bg: 'linear-gradient(135deg, #1F0A15 0%, #3A1025 100%)', primary: '#800020', secondary: '#C85A7C', text: '#F5E0E8' },
+{ id: 'sage-green', name: 'Sage', emoji: '🌿', bg: 'linear-gradient(135deg, #1A2018 0%, #253020 100%)', primary: '#9CAF88', secondary: '#C5D4B5', text: '#F0F5E8' },
+{ id: 'dusty-rose', name: 'Dusty Rose', emoji: '🌷', bg: 'linear-gradient(135deg, #201518 0%, #302025 100%)', primary: '#DCAE96', secondary: '#E8C8B8', text: '#F5E8E0' },
+{ id: 'navy-gold', name: 'Navy Gold', emoji: '⚓', bg: 'linear-gradient(135deg, #0A1020 0%, #15203A 100%)', primary: '#D4AF37', secondary: '#F5E6C8', text: '#E8EEF5' },
+{ id: 'plum-regal', name: 'Plum Regal', emoji: '🍇', bg: 'linear-gradient(135deg, #1A0A20 0%, #2D1535 100%)', primary: '#8E4585', secondary: '#C89BC0', text: '#F5E8F0' }
 ];
 
 /* ============================================================
@@ -1028,9 +1265,6 @@ document.getElementById('adminSecretModal').classList.add('open');
 setTimeout(() => document.getElementById('masterKey').focus(), 300);
 }
 
-/* ============================================================
-LOADER
-============================================================ */
 window.addEventListener('load', () => {
 setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1200);
 const hash = window.location.hash.toLowerCase();
@@ -1042,9 +1276,6 @@ const hostToken = params.get('host-view');
 if (hostToken) loadHostView(hostToken);
 });
 
-/* ============================================================
-CURSOR
-============================================================ */
 const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
 let mx = 0, my = 0, rx = 0, ry = 0;
 document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px' });
@@ -1053,28 +1284,21 @@ animRing();
 document.addEventListener('mouseover', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.slide-arrow,.design-card,.theme-card,.sample-play-btn')) ring.classList.add('hover') });
 document.addEventListener('mouseout', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.slide-arrow,.design-card,.theme-card,.sample-play-btn')) ring.classList.remove('hover') });
 
-/* ============================================================
-✅ ROBUST DRIVE URL PARSER
-============================================================ */
 function parseDriveUrl(input) {
-if (!input || String(input).trim() === '') return '';
+if (!input || input.trim() === '') return '';
 input = String(input).trim();
 if (input.startsWith('http://') || input.startsWith('https://')) {
-if (input.includes('drive.google.com')) {
-const match = input.match(/\/d\/([a-zA-Z0-9_-]+)/) || input.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-if (match) return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
-}
+const driveMatch = input.match(/\/d\/([a-zA-Z0-9_-]+)/) || input.match(/[?&]id=([a-zA-Z0-9_-]+)/) || input.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+if (driveMatch) return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+if (input.includes('drive.google.com/thumbnail')) return input;
 return input;
 }
-if (/^[a-zA-Z0-9_-]{20,}$/.test(input)) {
+if (input.length >= 20 && !input.includes('.') && !input.includes('/') && !input.includes(' ') && !input.includes('?')) {
 return `https://drive.google.com/thumbnail?id=${input}&sz=w1000`;
 }
 return input;
 }
 
-/* ============================================================
-PARTICLES
-============================================================ */
 const pCanvas = document.getElementById('particles'), pCtx = pCanvas.getContext('2d');
 let particles = [];
 function resizeP() { pCanvas.width = pCanvas.offsetWidth; pCanvas.height = pCanvas.offsetHeight }
@@ -1094,9 +1318,6 @@ requestAnimationFrame(drawP);
 }
 drawP();
 
-/* ============================================================
-COUNTDOWN
-============================================================ */
 let currentEventDate = null;
 function updateCD() {
 if (!currentEventDate) return;
@@ -1109,9 +1330,6 @@ document.getElementById('cd-s').textContent = String(Math.floor(d % 60000 / 1000
 }
 setInterval(updateCD, 1000);
 
-/* ============================================================
-SLIDESHOW
-============================================================ */
 let slideIndex = 0, slideInterval = null, slideImages = [];
 function initSlideshow(images) {
 slideImages = images || []; slideIndex = 0;
@@ -1132,87 +1350,6 @@ function updateSlides() { document.querySelectorAll('.slide').forEach((s, i) => 
 function startSlideshow() { stopSlideshow(); if (slideImages.length > 1) slideInterval = setInterval(() => changeSlide(1), 5000); }
 function stopSlideshow() { if (slideInterval) { clearInterval(slideInterval); slideInterval = null } }
 
-/* ============================================================
-✅ DYNAMIC STORY ENTRIES (Text Box Inputs)
-============================================================ */
-function addStoryEntry(data = {}) {
-const container = document.getElementById('storyEntries');
-const entry = document.createElement('div');
-entry.className = 'entry-row story-entry';
-entry.innerHTML = `
-<div>
-<label class="entry-label">Year</label>
-<input type="text" class="story-year" placeholder="2021" value="${data.year || ''}">
-</div>
-<div>
-<label class="entry-label">Title</label>
-<input type="text" class="story-title" placeholder="First Meeting" value="${data.title || ''}">
-</div>
-<div>
-<label class="entry-label">Description</label>
-<textarea class="story-desc" placeholder="How you met...">${data.description || data.text || ''}</textarea>
-</div>
-<div>
-<label class="entry-label">Image (Drive ID/URL)</label>
-<input type="text" class="story-img" placeholder="Drive File ID or URL" value="${data.image_url || data.img || ''}">
-</div>
-<button type="button" class="entry-remove" onclick="this.parentElement.remove()">×</button>
-`;
-container.appendChild(entry);
-}
-
-function addScheduleEntry(data = {}) {
-const container = document.getElementById('scheduleEntries');
-const entry = document.createElement('div');
-entry.className = 'entry-row schedule-entry';
-entry.innerHTML = `
-<div>
-<label class="entry-label">Time</label>
-<input type="text" class="sch-time" placeholder="5:00 PM" value="${data.time_slot || data.time || ''}">
-</div>
-<div>
-<label class="entry-label">Event/Activity</label>
-<input type="text" class="sch-event" placeholder="Wedding Ceremony" value="${data.activity || data.event || ''}">
-</div>
-<div>
-<label class="entry-label">Location</label>
-<input type="text" class="sch-loc" placeholder="Garden Pavilion" value="${data.location || data.loc || ''}">
-</div>
-<button type="button" class="entry-remove" onclick="this.parentElement.remove()">×</button>
-`;
-container.appendChild(entry);
-}
-
-function getStoryEntries() {
-const entries = [];
-document.querySelectorAll('#storyEntries .entry-row').forEach(row => {
-const year = row.querySelector('.story-year').value.trim();
-const title = row.querySelector('.story-title').value.trim();
-const desc = row.querySelector('.story-desc').value.trim();
-const img = row.querySelector('.story-img').value.trim();
-if (year || title || desc || img) {
-entries.push({ year, title, text: desc, img });
-}
-});
-return entries;
-}
-
-function getScheduleEntries() {
-const entries = [];
-document.querySelectorAll('#scheduleEntries .entry-row').forEach(row => {
-const time = row.querySelector('.sch-time').value.trim();
-const event = row.querySelector('.sch-event').value.trim();
-const loc = row.querySelector('.sch-loc').value.trim();
-if (time || event || loc) {
-entries.push({ time, event, loc });
-}
-});
-return entries;
-}
-
-/* ============================================================
-EVENT MESSAGE TEMPLATES
-============================================================ */
 function getEventMessage(inv, format = 'plain') {
 const d = new Date(inv.event_date + 'T' + inv.event_time);
 const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -1280,20 +1417,71 @@ return '';
 }
 
 /* ============================================================
-DESIGN & THEME SELECTOR
+🎨 DESIGN & THEME SELECTOR WITH MINI PREVIEWS
 ============================================================ */
+function buildDesignMockup(design, theme) {
+const m = design.mockup;
+const fontMap = {
+'cursive': 'font-family:cursive;font-size:14px;font-weight:600',
+'serif-bold': 'font-family:serif;font-size:16px;font-weight:700;letter-spacing:-.5px',
+'sans-thin': 'font-family:sans-serif;font-size:10px;font-weight:200;letter-spacing:2px;text-transform:uppercase',
+'script-large': 'font-family:cursive;font-size:18px;font-weight:400',
+'sans-bold': 'font-family:sans-serif;font-size:12px;font-weight:800;letter-spacing:-.5px;text-transform:uppercase',
+'serif-caps': 'font-family:serif;font-size:11px;font-weight:400;letter-spacing:2px;text-transform:uppercase',
+'script-soft': 'font-family:cursive;font-size:16px;font-weight:500',
+'handwritten': 'font-family:cursive;font-size:15px;font-weight:400',
+'script-huge': 'font-family:cursive;font-size:22px;font-weight:700'
+};
+const nameStyle = fontMap[m.nameFont] || fontMap['cursive'];
+
+let frameStyle = '';
+if (m.titleStyle === 'centered-framed') frameStyle = `border:1px solid ${m.accent};padding:8px;margin:4px;`;
+else if (m.titleStyle === 'centered-diamond') frameStyle = `border:1px solid ${m.accent};padding:8px;margin:4px;clip-path:polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%);`;
+else if (m.titleStyle === 'centered-om') frameStyle = `border-top:2px double ${m.accent};padding-top:8px;margin-top:4px;`;
+else if (m.titleStyle === 'left') frameStyle = `border-left:3px solid ${m.accent};padding-left:8px;text-align:left;`;
+
+let cardStyle = '';
+if (m.cardShape === 'rounded') cardStyle = 'border-radius:6px;';
+else if (m.cardShape === 'rounded-lg') cardStyle = 'border-radius:12px;';
+else if (m.cardShape === 'rounded-xl') cardStyle = 'border-radius:16px;';
+else if (m.cardShape === 'square') cardStyle = 'border-radius:0;';
+else if (m.cardShape === 'angular') cardStyle = 'border-radius:0;clip-path:polygon(0 0,100% 0,100% 85%,95% 100%,0 100%);';
+else if (m.cardShape === 'ornate') cardStyle = 'border-radius:0;border:1px solid ' + m.accent + ';';
+else if (m.cardShape === 'diamond') cardStyle = 'border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);';
+else if (m.cardShape === 'dashed') cardStyle = 'border-radius:6px;border:1px dashed ' + m.accent + ';';
+else if (m.cardShape === 'square-border') cardStyle = 'border-radius:0;border:1px solid ' + m.accent + ';';
+else if (m.cardShape === 'double-border') cardStyle = 'border-radius:0;border:2px double ' + m.accent + ';';
+
+return `
+<div class="design-mockup" style="background:${m.heroBg}">
+<div class="mockup-hero" style="background:${m.heroBg};${frameStyle}display:flex;flex-direction:column;align-items:center;justify-content:center">
+<div style="${nameStyle};color:${theme.secondary};text-align:center;line-height:1">A & B</div>
+<div style="font-size:.5rem;color:${theme.primary};letter-spacing:2px;margin-top:4px;text-transform:uppercase">Save the Date</div>
+</div>
+<div class="mockup-title" style="color:${theme.text};${m.titleStyle==='left'?'text-align:left;':''}">${design.emoji} ${design.name}</div>
+<div class="mockup-cards">
+<div class="mockup-card" style="${cardStyle}border-color:${m.accent}40"></div>
+<div class="mockup-card" style="${cardStyle}border-color:${m.accent}40"></div>
+</div>
+</div>
+<div class="design-info">
+<div class="design-name">${design.emoji} ${design.name}</div>
+<div class="design-desc">${design.description}</div>
+</div>
+`;
+}
+
 function renderDesignGrid(containerId, selectedDesign, isHostView = false) {
 const container = document.getElementById(containerId);
 if (!container) return;
+// Use a neutral theme for the mockup preview
+const previewTheme = { primary: '#D4AF37', secondary: '#F5E6C8', text: '#EDE8DD' };
 container.innerHTML = DESIGNS.map(design => `
 <div class="design-card ${design.id === selectedDesign ? 'selected' : ''}"
 data-design-id="${design.id}"
 onclick="selectDesign('${containerId}', '${design.id}', ${isHostView})"
 style="background:${design.preview}">
-<div class="design-preview" style="background:${design.preview}"></div>
-<div style="font-size:1.5rem;margin-bottom:5px">${design.emoji}</div>
-<div class="design-name">${design.name}</div>
-<div style="font-size:.7rem;opacity:.8;margin-top:3px">${design.description}</div>
+${buildDesignMockup(design, previewTheme)}
 </div>
 `).join('');
 }
@@ -1305,7 +1493,6 @@ container.innerHTML = THEMES.map(theme => `
 data-theme-id="${theme.id}"
 onclick="selectTheme('${containerId}', '${theme.id}', ${isHostView})"
 style="background:${theme.bg}">
-<div class="theme-preview" style="background:${theme.bg}"></div>
 <div style="font-size:1.5rem;margin-bottom:5px">${theme.emoji}</div>
 <div class="theme-name" style="color:${theme.secondary}">${theme.name}</div>
 </div>
@@ -1315,27 +1502,19 @@ function selectDesign(containerId, designId, isHostView = false) {
 const container = document.getElementById(containerId);
 container.querySelectorAll('.design-card').forEach(c => c.classList.remove('selected'));
 container.querySelector(`[data-design-id="${designId}"]`).classList.add('selected');
-if (isHostView) {
-window.hostSelectedDesign = designId;
-updateHostFullPreview();
-} else {
-document.getElementById('inv-design-layout').value = designId;
-}
+if (isHostView) { window.hostSelectedDesign = designId; updateHostFullPreview(); }
+else document.getElementById('inv-design-layout').value = designId;
 }
 function selectTheme(containerId, themeId, isHostView = false) {
 const container = document.getElementById(containerId);
 container.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
 container.querySelector(`[data-theme-id="${themeId}"]`).classList.add('selected');
-if (isHostView) {
-window.hostSelectedTheme = themeId;
-updateHostFullPreview();
-} else {
-document.getElementById('inv-design-theme').value = themeId;
-}
+if (isHostView) { window.hostSelectedTheme = themeId; updateHostFullPreview(); }
+else document.getElementById('inv-design-theme').value = themeId;
 }
 
 /* ============================================================
-✅ RENDER SITE - FIXED TIMELINE & SCHEDULE
+RENDER SITE
 ============================================================ */
 let currentInv = null;
 let allGalleryImages = [];
@@ -1374,28 +1553,16 @@ allGalleryImages = (galleryRes.data || []).map(g => g.image_url);
 const story = storyRes.data || [];
 const schedule = schedRes.data || [];
 const slideshowSection = document.getElementById('slideshow');
-if (allGalleryImages.length === 0) {
-slideshowSection.innerHTML = '<div class="no-images-msg">No slideshow images available</div>';
-} else {
-slideshowSection.style.display = 'block';
-initSlideshow(allGalleryImages);
-}
-
-// ✅ FIXED: Story Timeline with robust image handling
+if (allGalleryImages.length === 0) slideshowSection.innerHTML = '<div class="no-images-msg">No slideshow images available</div>';
+else { slideshowSection.style.display = 'block'; initSlideshow(allGalleryImages); }
 const storySection = document.getElementById('story');
 const timelineEl = document.getElementById('timeline');
-if (story.length === 0) {
-storySection.style.display = 'none';
-} else {
+if (story.length === 0) storySection.style.display = 'none';
+else {
 storySection.style.display = 'block';
 timelineEl.innerHTML = story.map((s, idx) => {
-const rawImg = s.image_url || s.img || '';
-const imgUrl = parseDriveUrl(rawImg);
+const imgUrl = parseDriveUrl(s.image_url);
 const hasImage = imgUrl && imgUrl.trim() !== '';
-const imgHtml = hasImage
-? `<img src="${imgUrl}" alt="${s.title || ''}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-<div class="no-img" style="display:none">Image unavailable</div>`
-: `<div class="no-img">No image</div>`;
 return `
 <div class="tl-item reveal">
 <div class="tl-content">
@@ -1404,13 +1571,13 @@ return `
 <p>${s.description || ''}</p>
 </div>
 <div class="tl-dot"></div>
-<div class="tl-img">${imgHtml}</div>
+<div class="tl-img">
+${hasImage ? `<img src="${imgUrl}" alt="${s.title || ''}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div style="display:none;color:var(--text-dim);font-style:italic;padding:20px;text-align:center">Image unavailable</div>` : '<div style="color:var(--text-dim);font-style:italic;padding:20px;text-align:center">No image</div>'}
 </div>
-`;
+</div>`;
 }).join('');
 }
-
-// ✅ FIXED: Schedule with robust key mapping
 const sch = document.getElementById('schedule');
 if (schedule.length > 0) {
 sch.innerHTML = `
@@ -1424,13 +1591,9 @@ sch.innerHTML = `
 <div class="sch-time">${s.time_slot || s.time || ''}</div>
 <div class="sch-event">${s.activity || s.event || ''}</div>
 <div class="sch-loc">${s.location || s.loc || ''}</div>
-</div>
-`).join('');
+</div>`).join('');
 sch.style.display = 'block';
-} else {
-sch.style.display = 'none';
-}
-
+} else sch.style.display = 'none';
 document.getElementById('detailsGrid').innerHTML = `
 <div class="detail-card reveal"><div class="detail-icon">✦</div><h3>The Date</h3><p>${dateStr}</p><span class="hl">${inv.event_time}</span></div>
 <div class="detail-card reveal">
@@ -1446,12 +1609,8 @@ vidSec.innerHTML = `<div class="video-container reveal"><video controls preload=
 } else vidSec.innerHTML = '';
 const gallerySection = document.getElementById('gallery');
 const galleryGrid = document.getElementById('galleryGrid');
-if (allGalleryImages.length === 0) {
-galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
-} else {
-gallerySection.style.display = 'block';
-renderGallery(showAllImages);
-}
+if (allGalleryImages.length === 0) galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
+else { gallerySection.style.display = 'block'; renderGallery(showAllImages); }
 document.getElementById('footNames').textContent = inv.names;
 document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()} — ${inv.location || inv.venue}`;
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
@@ -1467,12 +1626,7 @@ return `<div class="gal-item">
 <img src="${parsedUrl}" alt="Gallery photo ${idx + 1}" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300/1a1a2e/D4AF37?text=Image+${idx+1}';this.style.opacity='0.7'">
 </div>`;
 }).join('');
-if (!showAll && remaining > 0) {
-html += `<div class="gal-more" onclick="showAllGalleryImages()">
-<div class="plus">+</div>
-<div class="count">${remaining} more</div>
-</div>`;
-}
+if (!showAll && remaining > 0) html += `<div class="gal-more" onclick="showAllGalleryImages()"><div class="plus">+</div><div class="count">${remaining} more</div></div>`;
 galleryGrid.innerHTML = html;
 document.querySelectorAll('.gal-item img').forEach(img => {
 img.parentElement.addEventListener('click', () => {
@@ -1492,17 +1646,11 @@ const io = new IntersectionObserver(entries => {
 entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } });
 }, { threshold: .15 });
 
-/* ============================================================
-NAV
-============================================================ */
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
 document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
 document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
 
-/* ============================================================
-SECRET ADMIN ACCESS
-============================================================ */
 document.addEventListener('keydown', (e) => {
 if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) { e.preventDefault(); openAdminModal(); }
 });
@@ -1514,9 +1662,6 @@ footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1500);
 if (footerTapCount >= 5) { footerTapCount = 0; openAdminModal(); toast('🔐 Admin access unlocked'); }
 });
 
-/* ============================================================
-ADMIN AUTH
-============================================================ */
 document.getElementById('adminAuthForm').addEventListener('submit', async (e) => {
 e.preventDefault();
 const key = document.getElementById('masterKey').value;
@@ -1532,9 +1677,6 @@ document.getElementById('masterKey').value = '';
 renderAdmin();
 });
 
-/* ============================================================
-PUBLIC AUTH
-============================================================ */
 const gate = document.getElementById('gate'), site = document.getElementById('site'), admin = document.getElementById('admin');
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
 e.preventDefault();
@@ -1549,10 +1691,7 @@ err.classList.add('show');
 return;
 }
 let deviceId = localStorage.getItem('invite_device_id');
-if (!deviceId) {
-deviceId = crypto.randomUUID();
-localStorage.setItem('invite_device_id', deviceId);
-}
+if (!deviceId) { deviceId = crypto.randomUUID(); localStorage.setItem('invite_device_id', deviceId); }
 const hasViewed = localStorage.getItem(`viewed_inv_${inv.id}`);
 const limit = inv.device_limit || 10;
 const currentViews = inv.unique_views || 0;
@@ -1586,9 +1725,6 @@ document.body.className = document.body.className.replace(/design-\w+/g, '').tri
 document.getElementById('logoutBtn').addEventListener('click', logout);
 document.getElementById('adminLogout').addEventListener('click', logout);
 
-/* ============================================================
-PREVIEW INVITE
-============================================================ */
 async function previewInvite(id) {
 showLoading('Loading invitation...');
 const { data: inv, error } = await db.from('invitations').select('*').eq('id', id).single();
@@ -1603,16 +1739,10 @@ backBtn.onclick = () => { stopSlideshow(); site.classList.remove('visible'); adm
 document.querySelector('.nav-links').prepend(backBtn);
 }
 
-/* ============================================================
-LIGHTBOX
-============================================================ */
 const lb = document.getElementById('lightbox');
 document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
 lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open') });
 
-/* ============================================================
-RSVP
-============================================================ */
 function toggleGuestFields() {
 const attend = document.getElementById('r-attend').value;
 const guestDetails = document.getElementById('guestDetails');
@@ -1651,11 +1781,8 @@ const attend = document.getElementById('r-attend').value;
 let guestsCount = 0;
 if (attend === 'yes') {
 const guestsSelect = document.getElementById('r-guests');
-if (guestsSelect.value === 'manual') {
-guestsCount = parseInt(document.getElementById('r-guests-manual').value) || 0;
-} else {
-guestsCount = parseInt(guestsSelect.value) || 0;
-}
+if (guestsSelect.value === 'manual') guestsCount = parseInt(document.getElementById('r-guests-manual').value) || 0;
+else guestsCount = parseInt(guestsSelect.value) || 0;
 }
 const baseMsg = document.getElementById('r-msg').value;
 const { error } = await db.from('rsvps').insert({
@@ -1688,9 +1815,6 @@ startConfetti();
 }
 document.getElementById('closeConfirm').addEventListener('click', () => { document.getElementById('confirmOverlay').classList.remove('open'); stopConfetti() });
 
-/* ============================================================
-CONFETTI
-============================================================ */
 const cCanvas = document.getElementById('confetti'), cCtx = cCanvas.getContext('2d');
 let confetti = [], cAnim = null;
 function resizeC() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight }
@@ -1708,9 +1832,6 @@ draw();
 function stopConfetti() { if (cAnim) cancelAnimationFrame(cAnim); cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height) }
 window.addEventListener('resize', resizeC);
 
-/* ============================================================
-SHARE
-============================================================ */
 let currentShareInv = null;
 function openShareModal(inv) {
 currentShareInv = inv;
@@ -1736,9 +1857,6 @@ function copyHtmlEmail() { navigator.clipboard.writeText(getEventMessage(current
 function copyShareLink() { navigator.clipboard.writeText(getEventMessage(currentShareInv, 'plain')); toast('Plain text copied ✦'); }
 document.getElementById('publicShareBtn').addEventListener('click', () => { if (currentInv) openShareModal(currentInv) });
 
-/* ============================================================
-HOST VIEW LINK
-============================================================ */
 let currentHostViewInv = null;
 async function generateHostViewLink(id) {
 showLoading('Generating link...');
@@ -1761,19 +1879,19 @@ function sendHostViewWhatsApp() {
 if (!currentHostViewInv.whatsapp) { toast('⚠️ No WhatsApp set'); return; }
 const phone = currentHostViewInv.whatsapp.replace(/[^0-9]/g, '');
 const link = document.getElementById('hostViewLinkDisplay').textContent;
-const msg = `Hi! Please select your preferred design+theme for your invitation. You'll see a FULL preview:\n${link}\nThis is a one-time link.`;
+const msg = `Hi! Please select your preferred design+theme for your invitation. You'll see 12 different card templates + 30 color themes with LIVE preview:\n${link}\nThis is a one-time link.`;
 window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 function sendHostViewEmail() {
 if (!currentHostViewInv.email) { toast('⚠️ No email set'); return; }
 const link = document.getElementById('hostViewLinkDisplay').textContent;
 const subject = `Select Your Design - ${currentHostViewInv.names}`;
-const body = `Hello,\nPlease select your preferred design+theme for your invitation by visiting this link:\n${link}\nYou will see a FULL preview of how your invitation will look with each design and theme combination.\nThis is a one-time link.\nThank you!`;
+const body = `Hello,\nPlease select your preferred card template + color theme for your invitation:\n${link}\n\nYou'll see 12 different card templates and 30 color themes with a FULL LIVE preview of how your invitation will look.\nThis is a one-time link.\nThank you!`;
 window.location.href = `mailto:${currentHostViewInv.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 /* ============================================================
-HOST VIEW PAGE
+🎨 HOST VIEW PAGE - FULL PREVIEW WITH DESIGN CLASS
 ============================================================ */
 window.hostSelectedTheme = null;
 window.hostSelectedDesign = null;
@@ -1838,18 +1956,30 @@ document.getElementById('hostSuccessMsg').style.display = 'block';
 toast('✓ Selection sent to admin ✦');
 };
 }
+
 function updateHostFullPreview() {
 const design = DESIGNS.find(d => d.id === window.hostSelectedDesign) || DESIGNS[0];
 const theme = THEMES.find(t => t.id === window.hostSelectedTheme) || THEMES[0];
 const inv = hostViewInv;
 const d = new Date(inv.event_date + 'T' + inv.event_time);
 const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+// Apply design class to preview container so design-specific CSS applies
+const preview = document.getElementById('hostFullPreview');
+preview.className = 'host-full-preview design-' + design.id;
+
+// Apply theme colors as CSS variables on the preview
+preview.style.setProperty('--gold', theme.primary);
+preview.style.setProperty('--gold-soft', theme.secondary);
+preview.style.setProperty('--text', theme.text);
+preview.style.setProperty('--line', theme.primary + '30');
+
 let previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%">`;
 previewHtml += `
-<div style="position:relative;min-height:350px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px 40px;overflow:hidden">
+<div class="hero" style="position:relative;min-height:350px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px 40px;overflow:hidden">
 <div style="position:absolute;inset:-10%;background-image:url('${parseDriveUrl(inv.hero_image)}');background-size:cover;background-position:center;filter:brightness(0.6)"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.5) 0%,rgba(0,0,0,0.7) 100%)"></div>
-<div style="position:relative;z-index:2;max-width:600px">
+<div style="position:relative;z-index:3;max-width:600px">
 <div style="font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px">A ${inv.type} Celebration</div>
 <h1 style="font-family:var(--script);font-size:clamp(2rem,5vw,3.5rem);color:${theme.secondary};margin-bottom:15px;font-weight:600">${inv.names}</h1>
 <div style="font-family:var(--serif);font-size:1rem;letter-spacing:.2em;color:${theme.text};margin:20px 0">
@@ -1864,8 +1994,7 @@ if (hostViewData.story.length > 0) {
 previewHtml += `<div style="padding:40px 20px;max-width:800px;margin:0 auto">`;
 previewHtml += `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:${theme.primary};margin-bottom:10px">Chapter One</div><h2 style="font-size:1.8rem;color:${theme.text}">Our <em style="font-family:var(--script);color:${theme.primary};font-style:normal">Story</em></h2></div>`;
 hostViewData.story.forEach(s => {
-const rawImg = s.image_url || s.img || '';
-const imgUrl = parseDriveUrl(rawImg);
+const imgUrl = parseDriveUrl(s.image_url);
 previewHtml += `
 <div style="display:flex;align-items:center;margin-bottom:30px;gap:20px;flex-wrap:wrap">
 <div style="flex:1;min-width:200px;padding:20px;background:rgba(255,255,255,0.03);border:1px solid ${theme.primary}30;border-radius:12px">
@@ -1874,10 +2003,9 @@ previewHtml += `
 <p style="color:${theme.text}cc;font-size:.85rem;line-height:1.6">${s.description || ''}</p>
 </div>
 <div style="flex:1;min-width:200px;min-height:150px;border-radius:12px;overflow:hidden;border:1px solid ${theme.primary}30;background:#000;display:flex;align-items:center;justify-content:center">
-${imgUrl ? `<img src="${imgUrl}" style="max-width:100%;max-height:150px;object-fit:cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;color:${theme.text}80;font-style:italic;padding:20px;text-align:center">Image unavailable</div>` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:${theme.text}80;font-style:italic;padding:20px;text-align:center">No image</div>`}
+${imgUrl ? `<img src="${imgUrl}" style="max-width:100%;max-height:150px;object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;color:${theme.text}80;font-style:italic;padding:20px;text-align:center">Image unavailable</div>` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:${theme.text}80;font-style:italic;padding:20px;text-align:center">No image</div>`}
 </div>
-</div>
-`;
+</div>`;
 });
 previewHtml += `</div>`;
 }
@@ -1901,16 +2029,14 @@ previewHtml += `
 <div style="width:50px;height:50px;margin:0 auto 15px;border-radius:50%;background:${theme.primary}15;border:1px solid ${theme.primary}30;display:flex;align-items:center;justify-content:center;color:${theme.primary};font-size:1.2rem">✧</div>
 <h3 style="font-size:1.1rem;margin-bottom:10px;color:${theme.text}">Dress Code</h3>
 <p style="color:${theme.text}cc;font-size:.85rem">${inv.dress_code || 'As you wish'}</p>
-</div>
-`;
+</div>`;
 if (inv.host) {
 previewHtml += `
 <div style="padding:25px 20px;text-align:center;background:rgba(255,255,255,0.03);border:1px solid ${theme.primary}30;border-radius:12px">
 <div style="width:50px;height:50px;margin:0 auto 15px;border-radius:50%;background:${theme.primary}15;border:1px solid ${theme.primary}30;display:flex;align-items:center;justify-content:center;color:${theme.primary};font-size:1.2rem">🎩</div>
 <h3 style="font-size:1.1rem;margin-bottom:10px;color:${theme.text}">Hosted By</h3>
 <p style="color:${theme.text}cc;font-size:.85rem">${inv.host}</p>
-</div>
-`;
+</div>`;
 }
 previewHtml += `</div></div>`;
 if (hostViewData.schedule.length > 0) {
@@ -1922,8 +2048,7 @@ previewHtml += `
 <div style="font-family:var(--serif);font-size:1.1rem;color:${theme.primary}">${s.time_slot || s.time || ''}</div>
 <div style="font-size:.95rem;color:${theme.text}">${s.activity || s.event || ''}</div>
 <div style="font-size:.75rem;color:${theme.text}80">${s.location || s.loc || ''}</div>
-</div>
-`;
+</div>`;
 });
 previewHtml += `</div>`;
 }
@@ -1948,14 +2073,10 @@ previewHtml += `
 <div style="text-align:center;padding:20px;background:rgba(212,175,55,.05);border-radius:8px;margin:20px">
 <div style="font-size:.75rem;color:var(--text-dim);margin-bottom:8px">Currently Previewing</div>
 <div style="color:var(--gold);font-family:var(--serif);font-size:1.1rem">${design.emoji} ${design.name} + ${theme.emoji} ${theme.name}</div>
-</div>
-`;
-document.getElementById('hostFullPreview').innerHTML = previewHtml;
+</div>`;
+preview.innerHTML = previewHtml;
 }
 
-/* ============================================================
-UPGRADE DEVICES
-============================================================ */
 let currentUpgradeInv = null;
 function openUpgradeModal(id) {
 showLoading('Loading...');
@@ -1991,9 +2112,6 @@ document.getElementById('upgradeModal').classList.remove('open');
 renderAdmin();
 });
 
-/* ============================================================
-PAYMENT FLOW
-============================================================ */
 let currentPaymentInv = null;
 async function sendForPayment(id) {
 showLoading('Loading invitation...');
@@ -2041,9 +2159,6 @@ toast('✓ Payment confirmation sent ✦');
 renderAdmin();
 }
 
-/* ============================================================
-ADMIN LOGIC
-============================================================ */
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
 document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
 document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
@@ -2122,8 +2237,7 @@ return `
 <div class="inv-code ${!isPublished ? 'pending' : ''}">${codeDisplay}</div>
 <div class="inv-actions">${actionBtns}</div>
 </div>
-</div>
-`;
+</div>`;
 }
 function copyCode(code) { navigator.clipboard.writeText(code); toast('Code copied: ' + code) }
 async function openShareModalById(id) { const { data: inv } = await db.from('invitations').select('*').eq('id', id).single(); if (inv) openShareModal(inv); }
@@ -2170,8 +2284,7 @@ document.getElementById('allRsvpTbody').innerHTML = list.length ? list.map(r => 
 <td>${r.guests_count}</td>
 <td>${r.meal_preference}</td>
 <td style="max-width:250px;color:var(--text-dim);font-style:italic">${r.message || '—'}</td>
-</tr>
-`).join('') : '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-dim)">No RSVPs yet</td></tr>';
+</tr>`).join('') : '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-dim)">No RSVPs yet</td></tr>';
 }
 document.getElementById('rsvpInvFilter').addEventListener('change', () => renderAdmin());
 document.getElementById('rsvpSearch').addEventListener('input', () => renderAdmin());
@@ -2188,8 +2301,55 @@ toast('RSVPs exported ✦');
 });
 
 /* ============================================================
-✅ INVITATION FORM - WITH DYNAMIC ENTRIES
+DYNAMIC STORY & SCHEDULE ENTRIES (Text Box Inputs)
 ============================================================ */
+function addStoryEntry(data = {}) {
+const container = document.getElementById('storyEntries');
+const entry = document.createElement('div');
+entry.style.cssText = 'display:grid;grid-template-columns:80px 1fr 1fr 1fr auto;gap:8px;padding:12px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;align-items:start';
+entry.innerHTML = `
+<div><label style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:4px">Year</label><input type="text" class="story-year" placeholder="2021" value="${data.year || ''}" style="width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.85rem"></div>
+<div><label style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:4px">Title</label><input type="text" class="story-title" placeholder="First Meeting" value="${data.title || ''}" style="width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.85rem"></div>
+<div><label style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:4px">Description</label><textarea class="story-desc" placeholder="How you met..." style="width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.85rem;min-height:40px;resize:vertical">${data.description || data.text || ''}</textarea></div>
+<div><label style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:4px">Image (Drive ID/URL)</label><input type="text" class="story-img" placeholder="Drive File ID or URL" value="${data.image_url || data.img || ''}" style="width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.85rem"></div>
+<button type="button" onclick="this.parentElement.remove()" style="background:rgba(200,80,80,.15);border:1px solid rgba(200,80,80,.3);color:var(--danger);width:32px;height:32px;border-radius:50%;cursor:none;font-size:1rem;display:flex;align-items:center;justify-content:center;margin-top:20px">×</button>
+`;
+container.appendChild(entry);
+}
+function addScheduleEntry(data = {}) {
+const container = document.getElementById('scheduleEntries');
+const entry = document.createElement('div');
+entry.style.cssText = 'display:grid;grid-template-columns:100px 1fr 1fr auto;gap:8px;padding:12px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;align-items:start';
+entry.innerHTML = `
+<div><label style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:4px">Time</label><input type="text" class="sch-time" placeholder="5:00 PM" value="${data.time_slot || data.time || ''}" style="width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.85rem"></div>
+<div><label style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:4px">Event/Activity</label><input type="text" class="sch-event" placeholder="Wedding Ceremony" value="${data.activity || data.event || ''}" style="width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.85rem"></div>
+<div><label style="font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:4px">Location</label><input type="text" class="sch-loc" placeholder="Garden Pavilion" value="${data.location || data.loc || ''}" style="width:100%;padding:8px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:var(--text);font-family:var(--sans);font-size:.85rem"></div>
+<button type="button" onclick="this.parentElement.remove()" style="background:rgba(200,80,80,.15);border:1px solid rgba(200,80,80,.3);color:var(--danger);width:32px;height:32px;border-radius:50%;cursor:none;font-size:1rem;display:flex;align-items:center;justify-content:center;margin-top:20px">×</button>
+`;
+container.appendChild(entry);
+}
+function getStoryEntries() {
+const entries = [];
+document.querySelectorAll('#storyEntries > div').forEach(row => {
+const year = row.querySelector('.story-year').value.trim();
+const title = row.querySelector('.story-title').value.trim();
+const desc = row.querySelector('.story-desc').value.trim();
+const img = row.querySelector('.story-img').value.trim();
+if (year || title || desc || img) entries.push({ year, title, text: desc, img });
+});
+return entries;
+}
+function getScheduleEntries() {
+const entries = [];
+document.querySelectorAll('#scheduleEntries > div').forEach(row => {
+const time = row.querySelector('.sch-time').value.trim();
+const event = row.querySelector('.sch-event').value.trim();
+const loc = row.querySelector('.sch-loc').value.trim();
+if (time || event || loc) entries.push({ time, event, loc });
+});
+return entries;
+}
+
 const modal = document.getElementById('invModal');
 document.getElementById('newInvBtn').addEventListener('click', () => openModal());
 document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
@@ -2205,11 +2365,8 @@ renderDesignGrid('designGrid', selectedDesign);
 renderThemeGrid('themeGrid', selectedTheme);
 document.getElementById('inv-design-layout').value = selectedDesign;
 document.getElementById('inv-design-theme').value = selectedTheme;
-
-// ✅ Clear and populate dynamic entries
 document.getElementById('storyEntries').innerHTML = '';
 document.getElementById('scheduleEntries').innerHTML = '';
-
 if (inv) {
 document.getElementById('inv-type').value = inv.type;
 document.getElementById('inv-title').value = inv.title;
@@ -2228,34 +2385,22 @@ document.getElementById('inv-host').value = inv.host || '';
 document.getElementById('inv-hero').value = inv.hero_image || '';
 document.getElementById('inv-video').value = inv.video_url || '';
 document.getElementById('inv-gallery').value = (inv.gallery || []).join(', ');
-
-// ✅ Populate story entries
 const stories = inv.story || [];
-if (stories.length > 0) {
-stories.forEach(s => addStoryEntry(s));
-} else {
-addStoryEntry();
-}
-
-// ✅ Populate schedule entries
+if (stories.length > 0) stories.forEach(s => addStoryEntry(s));
+else addStoryEntry();
 const schedules = inv.schedule || [];
-if (schedules.length > 0) {
-schedules.forEach(s => addScheduleEntry(s));
-} else {
-addScheduleEntry();
-}
+if (schedules.length > 0) schedules.forEach(s => addScheduleEntry(s));
+else addScheduleEntry();
 } else {
 document.getElementById('inv-date').value = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
 document.getElementById('inv-time').value = '17:00';
 document.getElementById('inv-device-limit').value = 10;
 document.getElementById('inv-custom-price').value = 1500;
-// Add one empty entry each
 addStoryEntry();
 addScheduleEntry();
 }
 modal.classList.add('open');
 }
-
 document.getElementById('invForm').addEventListener('submit', async (e) => {
 e.preventDefault();
 const id = document.getElementById('inv-id').value;
@@ -2283,7 +2428,6 @@ design_theme: document.getElementById('inv-design-theme').value || 'classic-gold
 const gallery = document.getElementById('inv-gallery').value.split(',').map(s => s.trim()).filter(Boolean);
 const story = getStoryEntries();
 const schedule = getScheduleEntries();
-
 showLoading(isEdit ? 'Updating invitation...' : 'Creating invitation...');
 let invId;
 if (isEdit) {
@@ -2308,9 +2452,6 @@ toast(isEdit ? 'Invitation updated ✦' : 'Invitation saved as draft ✦');
 modal.classList.remove('open'); renderAdmin();
 });
 
-/* ============================================================
-IMPORT / EXPORT
-============================================================ */
 document.getElementById('ioBtn').addEventListener('click', async () => {
 document.getElementById('templateStep').classList.remove('active');
 document.getElementById('importPreview').style.display = 'none';
@@ -2428,8 +2569,7 @@ preview.innerHTML = `
 <div style="color:var(--text-dim)">Schedule:</div><div>${schedule.length} items</div>
 <div style="color:var(--text-dim)">Status:</div><div style="color:var(--gold)">Draft</div>
 </div>
-<button class="btn-gold small" style="margin-top:20px;width:100%" id="confirmImportBtn">✓ Import as Draft</button>
-`;
+<button class="btn-gold small" style="margin-top:20px;width:100%" id="confirmImportBtn">✓ Import as Draft</button>`;
 preview.style.display = 'block';
 document.getElementById('confirmImportBtn').onclick = async () => {
 showLoading('Creating invitation...');
@@ -2504,9 +2644,6 @@ XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAF
 toast(`${inv.names} exported ✦`);
 }
 
-/* ============================================================
-INQUIRY
-============================================================ */
 function openInquiryModal() { document.getElementById('inquiryModal').classList.add('open'); }
 function getInquiryPayload() {
 const name = document.getElementById('inq-name').value;
@@ -2528,29 +2665,17 @@ if (!name) { toast('⚠️ Please fill in your name'); return; }
 window.location.href = `mailto:infoinvitationcardstudio@gmail.com?subject=${encodeURIComponent(`Inquiry: ${type} - ${name}`)}&body=${encodeURIComponent(getInquiryPayload())}`;
 }
 
-/* ============================================================
-✅ SAMPLE DEMO MODAL
-============================================================ */
 function openSampleModal() {
 document.getElementById('sampleModal').classList.add('open');
 const video = document.getElementById('sampleVideo');
-if (video) {
-video.currentTime = 0;
-video.play().catch(() => {});
-}
+if (video) { video.currentTime = 0; video.play().catch(() => {}); }
 }
 function closeSampleModal() {
 document.getElementById('sampleModal').classList.remove('open');
 const video = document.getElementById('sampleVideo');
-if (video) {
-video.pause();
-video.currentTime = 0;
-}
+if (video) { video.pause(); video.currentTime = 0; }
 }
 
-/* ============================================================
-INIT
-============================================================ */
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
