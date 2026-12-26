@@ -233,6 +233,8 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .inv-status.published{background:rgba(125,216,125,.15);color:var(--success);border:1px solid rgba(125,216,125,.3)}
 .inv-status.draft{background:rgba(212,175,55,.15);color:var(--gold);border:1px solid rgba(212,175,55,.3)}
 .inv-status.waiting{background:rgba(245,200,125,.15);color:var(--warning);border:1px solid rgba(245,200,125,.3)}
+.inv-status.pending{background:rgba(102,126,234,.15);color:#667eea;border:1px solid rgba(102,126,234,.3)}
+.inv-status.approved{background:rgba(125,216,125,.15);color:var(--success);border:1px solid rgba(125,216,125,.3)}
 .inv-body{padding:25px}
 .inv-type{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .inv-title{font-family:var(--serif);font-size:1.5rem;color:var(--text);margin-bottom:5px}
@@ -705,8 +707,8 @@ Your browser does not support the video tag.
 <div id="aiGeneratedPreview"></div>
 </div>
 <div style="display:flex;gap:12px;margin-top:15px">
-<button class="btn-gold small" onclick="applyAIGeneratedTemplate()" style="flex:1">✓ Use This Template</button>
-<button class="btn-gold small" onclick="saveAIToSupabase()" style="flex:1;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff">💾 Save to Library</button>
+<button class="btn-gold small" onclick="submitAIToAdmin()" style="flex:1">📤 Submit to Admin for Review</button>
+<button class="btn-gold small" onclick="document.getElementById('aiStudioModal').classList.remove('open')" style="flex:1">✗ Cancel</button>
 </div>
 </div>
 </div>
@@ -733,6 +735,7 @@ Your browser does not support the video tag.
 <div class="tabs">
 <button class="tab active" data-tab="overview">Overview</button>
 <button class="tab" data-tab="invitations">Invitations</button>
+<button class="tab" data-tab="pending-ai">🔔 Pending AI Designs</button>
 <button class="tab" data-tab="rsvps">All RSVPs</button>
 <button class="tab" data-tab="ai-templates">AI Templates</button>
 </div>
@@ -741,9 +744,9 @@ Your browser does not support the video tag.
 <div class="stat-card"><div class="stat-lbl">Total Invitations</div><div class="stat-val" id="s-inv">0</div><div class="stat-sub">Created events</div></div>
 <div class="stat-card"><div class="stat-lbl">Published</div><div class="stat-val" id="s-pub">0</div><div class="stat-sub">Live invitations</div></div>
 <div class="stat-card"><div class="stat-lbl">Awaiting Payment</div><div class="stat-val" id="s-waiting">0</div><div class="stat-sub">Pending payment</div></div>
+<div class="stat-card"><div class="stat-lbl">Pending AI Designs</div><div class="stat-val" id="s-pending-ai">0</div><div class="stat-sub">Awaiting review</div></div>
 <div class="stat-card"><div class="stat-lbl">Total RSVPs</div><div class="stat-val" id="s-rsvp">0</div><div class="stat-sub">All responses</div></div>
 <div class="stat-card"><div class="stat-lbl">Confirmed Guests</div><div class="stat-val" id="s-guests">0</div><div class="stat-sub">Expected attendees</div></div>
-<div class="stat-card"><div class="stat-lbl">AI Templates</div><div class="stat-val" id="s-ai">0</div><div class="stat-sub">Custom designs</div></div>
 </div>
 <h2 style="font-size:1.5rem;margin-bottom:20px;color:var(--text)">Recent <em style="font-family:var(--script);color:var(--gold);font-style:normal">Invitations</em></h2>
 <div class="inv-grid" id="recentInvGrid"></div>
@@ -751,6 +754,11 @@ Your browser does not support the video tag.
 <div class="tab-panel" id="tab-invitations">
 <h2 style="font-size:1.8rem;margin-bottom:25px;color:var(--text)">All <em style="font-family:var(--script);color:var(--gold);font-style:normal">Invitations</em></h2>
 <div class="inv-grid" id="allInvGrid"></div>
+</div>
+<div class="tab-panel" id="tab-pending-ai">
+<h2 style="font-size:1.8rem;margin-bottom:25px;color:var(--text)">Pending <em style="font-family:var(--script);color:var(--gold);font-style:normal">AI Designs</em></h2>
+<p style="color:var(--text-dim);margin-bottom:25px">Review and approve AI-generated templates submitted by hosts</p>
+<div class="inv-grid" id="pendingAIGrid"></div>
 </div>
 <div class="tab-panel" id="tab-rsvps">
 <h2 style="font-size:1.8rem;margin-bottom:25px;color:var(--text)">All <em style="font-family:var(--script);color:var(--gold);font-style:normal">RSVPs</em></h2>
@@ -765,8 +773,8 @@ Your browser does not support the video tag.
 </table>
 </div>
 <div class="tab-panel" id="tab-ai-templates">
-<h2 style="font-size:1.8rem;margin-bottom:25px;color:var(--text)">AI-Generated <em style="font-family:var(--script);color:var(--gold);font-style:normal">Templates</em></h2>
-<p style="color:var(--text-dim);margin-bottom:25px">Custom templates created by AI or hosts. These can be applied to any invitation.</p>
+<h2 style="font-size:1.8rem;margin-bottom:25px;color:var(--text)">Approved <em style="font-family:var(--script);color:var(--gold);font-style:normal">AI Templates</em></h2>
+<p style="color:var(--text-dim);margin-bottom:25px">Custom templates created by AI and approved by admin</p>
 <div class="inv-grid" id="aiTemplatesGrid"></div>
 </div>
 </div>
@@ -1394,6 +1402,16 @@ let showAllImages = false;
 async function renderSite(inv) {
 currentInv = inv;
 showAllImages = false;
+
+// Check if invitation uses custom AI template
+if (inv.custom_template_id && inv.design_layout === 'custom-ai') {
+  const { data: customTemplate } = await db.from('custom_templates').select('*').eq('id', inv.custom_template_id).single();
+  if (customTemplate && customTemplate.status === 'approved') {
+    renderCustomAITemplate(customTemplate, inv);
+    return;
+  }
+}
+
 const theme = THEMES.find(t => t.id === inv.design_theme) || THEMES[0];
 document.documentElement.style.setProperty('--gold', theme.primary);
 document.documentElement.style.setProperty('--gold-soft', theme.secondary);
@@ -1487,6 +1505,120 @@ document.getElementById('footNames').textContent = inv.names;
 document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()} — ${inv.location || inv.venue}`;
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
+
+/* ============================================================
+✨ RENDER CUSTOM AI TEMPLATE
+============================================================ */
+function renderCustomAITemplate(template, inv) {
+  const config = template.style_config;
+  const colors = config.colors;
+  const typography = config.typography;
+  
+  // Apply custom colors
+  document.documentElement.style.setProperty('--gold', colors.primary);
+  document.documentElement.style.setProperty('--gold-soft', colors.secondary);
+  document.documentElement.style.setProperty('--text', colors.text);
+  
+  document.body.className = 'tpl-custom-ai';
+  document.getElementById('siteLogo').textContent = inv.names;
+  document.getElementById('heroBg').style.backgroundImage = `url('${parseDriveUrl(inv.hero_image)}')`;
+  document.getElementById('heroEyebrow').textContent = `A ${inv.type} Celebration`;
+  
+  const heroEl = document.getElementById('heroNames');
+  let html = '', delay = 0;
+  [...inv.names].forEach(c => {
+    if (c === ' ') { html += ' '; delay += .03 }
+    else { html += `<span class="letter" style="animation-delay:${delay}s">${c}</span>`; delay += .06 }
+  });
+  heroEl.innerHTML = html;
+  
+  const d = new Date(inv.event_date + 'T' + inv.event_time);
+  currentEventDate = d.getTime();
+  const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('heroDate').innerHTML = `<span class="bar"></span>${dateStr}<span class="bar"></span>`;
+  updateCD();
+  
+  // Load gallery, story, schedule
+  Promise.all([
+    db.from('gallery_images').select('*').eq('invitation_id', inv.id).order('sort_order'),
+    db.from('timeline_stories').select('*').eq('invitation_id', inv.id).order('sort_order'),
+    db.from('event_schedules').select('*').eq('invitation_id', inv.id).order('sort_order')
+  ]).then(([galleryRes, storyRes, schedRes]) => {
+    allGalleryImages = (galleryRes.data || []).map(g => g.image_url);
+    const story = storyRes.data || [];
+    const schedule = schedRes.data || [];
+    
+    const slideshowSection = document.getElementById('slideshow');
+    if (allGalleryImages.length === 0) slideshowSection.innerHTML = '<div class="no-images-msg">No slideshow images available</div>';
+    else { slideshowSection.style.display = 'block'; initSlideshow(allGalleryImages); }
+    
+    const storySection = document.getElementById('story');
+    const timelineEl = document.getElementById('timeline');
+    if (story.length === 0) storySection.style.display = 'none';
+    else {
+      storySection.style.display = 'block';
+      timelineEl.innerHTML = story.map((s, idx) => {
+        const imgUrl = parseDriveUrl(s.image_url);
+        const hasImage = imgUrl && imgUrl.trim() !== '';
+        return `
+        <div class="tl-item reveal">
+          <div class="tl-content">
+            <div class="tl-year">${s.year || ''}</div>
+            <h3>${s.title || ''}</h3>
+            <p>${s.description || ''}</p>
+          </div>
+          <div class="tl-dot"></div>
+          <div class="tl-img">
+            ${hasImage ? `<img src="${imgUrl}" alt="${s.title || ''}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div style="display:none;color:var(--text-dim);font-style:italic;padding:20px;text-align:center">Image unavailable</div>` : '<div style="color:var(--text-dim);font-style:italic;padding:20px;text-align:center">No image</div>'}
+          </div>
+        </div>`;
+      }).join('');
+    }
+    
+    const sch = document.getElementById('schedule');
+    if (schedule.length > 0) {
+      sch.innerHTML = `
+      <div class="sec-head" style="margin-top:80px;margin-bottom:40px">
+        <div class="eyebrow">The Evening</div>
+        <h2 style="font-size:2rem">Schedule of <em>Events</em></h2>
+        <div class="ornament">✦</div>
+      </div>
+      ` + schedule.map(s => `
+      <div class="sch-row">
+        <div class="sch-time">${s.time_slot || s.time || ''}</div>
+        <div class="sch-event">${s.activity || s.event || ''}</div>
+        <div class="sch-loc">${s.location || s.loc || ''}</div>
+      </div>`).join('');
+      sch.style.display = 'block';
+    } else sch.style.display = 'none';
+    
+    document.getElementById('detailsGrid').innerHTML = `
+      <div class="detail-card reveal"><div class="detail-icon">✦</div><h3>The Date</h3><p>${dateStr}</p><span class="hl">${inv.event_time}</span></div>
+      <div class="detail-card reveal">
+        <div class="detail-icon">❖</div><h3>The Venue</h3><p>${inv.venue}</p><span class="hl">${inv.location || ''}</span>
+        ${inv.map_link ? `<a href="${inv.map_link}" target="_blank" class="map-link">Get Directions ↗</a>` : ''}
+      </div>
+      <div class="detail-card reveal"><div class="detail-icon">✧</div><h3>Dress Code</h3><p>${inv.dress_code || 'As you wish'}</p></div>
+      ${inv.host ? `<div class="detail-card reveal"><div class="detail-icon">🎩</div><h3>Hosted By</h3><p>${inv.host}</p></div>` : ''}
+    `;
+    
+    const vidSec = document.getElementById('videoSection');
+    if (inv.video_url && (inv.video_url.includes('catbox.moe') || inv.video_url.includes('.mp4'))) {
+      vidSec.innerHTML = `<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div>`;
+    } else vidSec.innerHTML = '';
+    
+    const gallerySection = document.getElementById('gallery');
+    const galleryGrid = document.getElementById('galleryGrid');
+    if (allGalleryImages.length === 0) galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
+    else { gallerySection.style.display = 'block'; renderGallery(showAllImages); }
+    
+    document.getElementById('footNames').textContent = inv.names;
+    document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()} — ${inv.location || inv.venue}`;
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  });
+}
+
 function renderGallery(showAll) {
 const galleryGrid = document.getElementById('galleryGrid');
 const MAX_VISIBLE = 10;
@@ -2309,62 +2441,47 @@ ${config.description ? `<p style="color:${colors.text}88;font-size:.85rem;margin
 </div>`;
 }
 
-async function applyAIGeneratedTemplate() {
+async function submitAIToAdmin() {
 if (!window.currentAIConfig || !hostViewInv) {
-toast('⚠️ No AI template to apply');
+toast('⚠️ No AI template to submit');
 return;
 }
-// Save to custom_templates and apply
+
 const config = window.currentAIConfig;
 const name = window.currentAIName;
+const previewHtml = generateAIPreview(config, hostViewInv);
 
-showLoading('Applying AI template...');
-const { data, error } = await db.rpc('save_ai_template', {
-p_name: name,
-p_description: config.description || `AI generated ${config.mood} template`,
-p_mood: config.mood,
-p_style_config: config.style_config,
-p_animation_config: config.animation_config,
-p_layout_config: config.layout_config,
-p_preview_html: '',
-p_preview_css: ''
+showLoading('📤 Submitting to admin...');
+
+const { data, error } = await db.rpc('submit_ai_template_for_review', {
+  p_name: name,
+  p_description: config.description || `AI generated ${config.mood} template`,
+  p_mood: config.mood,
+  p_style_config: config.style_config,
+  p_animation_config: config.animation_config,
+  p_layout_config: config.layout_config,
+  p_preview_html: previewHtml,
+  p_invitation_id: hostViewInv.id
 });
+
 hideLoading();
 
-if (error) { toast('⚠️ Error: ' + error.message); return; }
-
-// Apply to current invitation
-await db.from('invitations').update({
-custom_template_id: data,
-ai_generated: true,
-design_layout: 'custom-ai',
-design_theme: 'classic-gold'
-}).eq('id', hostViewInv.id);
-
-toast('✨ AI template applied!');
-document.getElementById('aiStudioModal').classList.remove('open');
+if (error) { 
+  toast('⚠️ Error: ' + error.message); 
+  return; 
 }
 
-async function saveAIToSupabase() {
-if (!window.currentAIConfig) return;
-const config = window.currentAIConfig;
-const name = window.currentAIName;
+toast('✅ AI design submitted to admin for review!');
+document.getElementById('aiStudioModal').classList.remove('open');
 
-showLoading('💾 Saving to library...');
-const { data, error } = await db.rpc('save_ai_template', {
-p_name: name,
-p_description: config.description || `AI generated ${config.mood} template`,
-p_mood: config.mood,
-p_style_config: config.style_config,
-p_animation_config: config.animation_config,
-p_layout_config: config.layout_config,
-p_preview_html: generateAIPreview(config, hostViewInv),
-p_preview_css: ''
-});
-hideLoading();
-
-if (error) { toast('⚠️ Error: ' + error.message); return; }
-toast('💾 Saved to AI template library!');
+// Show success message
+document.querySelector('.host-content').style.display = 'none';
+document.getElementById('hostSuccessMsg').style.display = 'block';
+document.getElementById('hostSuccessMsg').innerHTML = `
+<div style="font-size:3rem;margin-bottom:15px">✨</div>
+<h2 style="color:var(--gold-soft);margin-bottom:10px">AI Design Submitted!</h2>
+<p style="color:var(--text-dim)">Your custom AI template has been sent to admin for review.<br>Once approved, it will be applied to your invitation.</p>
+`;
 }
 
 let currentUpgradeInv = null;
@@ -2475,33 +2592,153 @@ document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
 document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
 t.classList.add('active');
 document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+if (t.dataset.tab === 'pending-ai') loadPendingAIDesigns();
 if (t.dataset.tab === 'ai-templates') loadAITemplates();
 }));
 
-async function loadAITemplates() {
-const { data, error } = await db.from('custom_templates').select('*').order('created_at', { ascending: false });
-if (error) { document.getElementById('aiTemplatesGrid').innerHTML = '<p style="color:var(--text-dim)">Error loading templates</p>'; return; }
-if (!data || data.length === 0) {
-document.getElementById('aiTemplatesGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-dim)"><div style="font-size:3rem;margin-bottom:15px">✨</div><p>No AI templates yet. Use the AI Design Studio to create one!</p></div>';
-return;
+async function loadPendingAIDesigns() {
+const { data, error } = await db.from('custom_templates')
+  .select('*, invitations(names, title, type)')
+  .eq('status', 'pending_review')
+  .order('created_at', { ascending: false });
+
+if (error) { 
+  document.getElementById('pendingAIGrid').innerHTML = '<p style="color:var(--text-dim)">Error loading pending designs</p>'; 
+  return; 
 }
+
+if (!data || data.length === 0) {
+  document.getElementById('pendingAIGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-dim)"><div style="font-size:3rem;margin-bottom:15px">✨</div><p>No pending AI designs to review</p></div>';
+  return;
+}
+
+document.getElementById('pendingAIGrid').innerHTML = data.map(t => `
+<div class="inv-card">
+  <div class="inv-thumb" style="background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center">
+    <div class="inv-status pending">Pending Review</div>
+    <div style="font-size:3rem">✨</div>
+  </div>
+  <div class="inv-body">
+    <div class="inv-type" style="color:#667eea">AI Generated</div>
+    <div class="inv-title">${t.name}</div>
+    <div class="inv-names" style="font-family:var(--sans);font-size:.9rem;color:var(--text-dim)">
+      For: ${t.invitations?.names || 'Unknown'}<br>
+      ${t.invitations?.title || ''}
+    </div>
+    <div class="inv-meta">
+      <span>Mood: ${t.mood || 'custom'}</span>
+      <span>Submitted: ${new Date(t.created_at).toLocaleDateString()}</span>
+    </div>
+    <div style="font-size:.8rem;color:var(--text-dim);margin:10px 0">${t.description || ''}</div>
+    <div class="inv-actions" style="margin-top:15px">
+      <button class="inv-btn" onclick="previewPendingAI('${t.id}')">Preview</button>
+      <button class="inv-btn publish" onclick="approveAIDesign('${t.id}')">✓ Approve</button>
+      <button class="inv-btn danger" onclick="rejectAIDesign('${t.id}')">✗ Reject</button>
+    </div>
+  </div>
+</div>
+`).join('');
+}
+
+async function previewPendingAI(id) {
+const { data, error } = await db.from('custom_templates').select('*').eq('id', id).single();
+if (error || !data) { toast('⚠️ Template not found'); return; }
+
+const modal = document.createElement('div');
+modal.className = 'modal open';
+modal.innerHTML = `
+<div class="modal-card" style="max-width:900px;max-height:90vh;overflow-y:auto">
+  <button class="modal-close" onclick="this.closest('.modal').remove()">×</button>
+  <h2>✨ ${data.name}</h2>
+  <p class="sub">${data.description || ''}</p>
+  <div style="margin-top:20px;padding:20px;background:rgba(102,126,234,.05);border-radius:12px">
+    <div style="font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px">AI Template Preview</div>
+    ${data.preview_html || '<p style="color:var(--text-dim)">No preview available</p>'}
+  </div>
+  <div style="margin-top:20px;padding:15px;background:rgba(212,175,55,.05);border-radius:10px">
+    <div style="font-size:.8rem;color:var(--text-dim);margin-bottom:8px">Configuration:</div>
+    <div style="font-size:.85rem;color:var(--text)">
+      Mood: ${data.mood || 'N/A'}<br>
+      Category: ${data.category || 'N/A'}<br>
+      Created: ${new Date(data.created_at).toLocaleString()}
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:25px">
+    <button class="btn-gold" onclick="approveAIDesign('${data.id}');this.closest('.modal').remove()">✓ Approve & Apply</button>
+    <button class="btn-ghost" onclick="rejectAIDesign('${data.id}');this.closest('.modal').remove()">✗ Reject</button>
+  </div>
+</div>`;
+document.body.appendChild(modal);
+}
+
+async function approveAIDesign(id) {
+const notes = prompt('Add review notes (optional):');
+showLoading('Approving...');
+
+const { error } = await db.rpc('approve_ai_template', {
+  p_template_id: id,
+  p_review_notes: notes || null
+});
+
+hideLoading();
+if (error) { toast('⚠️ Error: ' + error.message); return; }
+
+toast('✅ AI design approved and applied!');
+loadPendingAIDesigns();
+renderAdmin();
+}
+
+async function rejectAIDesign(id) {
+const notes = prompt('Reason for rejection (optional):');
+if (!confirm('Reject this AI design?')) return;
+
+showLoading('Rejecting...');
+const { error } = await db.rpc('reject_ai_template', {
+  p_template_id: id,
+  p_review_notes: notes || null
+});
+
+hideLoading();
+if (error) { toast('⚠️ Error: ' + error.message); return; }
+
+toast('AI design rejected');
+loadPendingAIDesigns();
+}
+
+async function loadAITemplates() {
+const { data, error } = await db.from('custom_templates')
+  .select('*')
+  .eq('status', 'approved')
+  .order('created_at', { ascending: false });
+
+if (error) { 
+  document.getElementById('aiTemplatesGrid').innerHTML = '<p style="color:var(--text-dim)">Error loading templates</p>'; 
+  return; 
+}
+
+if (!data || data.length === 0) {
+  document.getElementById('aiTemplatesGrid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-dim)"><div style="font-size:3rem;margin-bottom:15px">✨</div><p>No approved AI templates yet</p></div>';
+  return;
+}
+
 document.getElementById('aiTemplatesGrid').innerHTML = data.map(t => `
 <div class="inv-card">
-<div class="inv-thumb" style="background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center">
-<div style="font-size:3rem">✨</div>
-</div>
-<div class="inv-body">
-<div class="inv-type" style="color:#667eea">AI Generated</div>
-<div class="inv-title">${t.name}</div>
-<div class="inv-names" style="font-family:var(--sans);font-size:.9rem;color:var(--text-dim)">${t.mood || 'custom'} · ${t.category}</div>
-<div class="inv-meta"><span>Used ${t.usage_count || 0} times</span><span>⭐ ${t.rating || 0}</span></div>
-<div style="font-size:.8rem;color:var(--text-dim);margin-top:10px">${t.description || ''}</div>
-<div class="inv-actions" style="margin-top:15px">
-<button class="inv-btn" onclick="previewAITemplate('${t.id}')">Preview</button>
-<button class="inv-btn" onclick="applyAITemplateToInv('${t.id}')">Apply</button>
-<button class="inv-btn danger" onclick="deleteAITemplate('${t.id}')">Delete</button>
-</div>
-</div>
+  <div class="inv-thumb" style="background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center">
+    <div class="inv-status approved">Approved</div>
+    <div style="font-size:3rem">✨</div>
+  </div>
+  <div class="inv-body">
+    <div class="inv-type" style="color:#667eea">AI Generated</div>
+    <div class="inv-title">${t.name}</div>
+    <div class="inv-names" style="font-family:var(--sans);font-size:.9rem;color:var(--text-dim)">${t.mood || 'custom'} · ${t.category}</div>
+    <div class="inv-meta"><span>Used ${t.usage_count || 0} times</span><span>⭐ ${t.rating || 0}</span></div>
+    <div style="font-size:.8rem;color:var(--text-dim);margin-top:10px">${t.description || ''}</div>
+    <div class="inv-actions" style="margin-top:15px">
+      <button class="inv-btn" onclick="previewAITemplate('${t.id}')">Preview</button>
+      <button class="inv-btn" onclick="applyAITemplateToInv('${t.id}')">Apply</button>
+      <button class="inv-btn danger" onclick="deleteAITemplate('${t.id}')">Delete</button>
+    </div>
+  </div>
 </div>
 `).join('');
 }
@@ -2509,14 +2746,15 @@ document.getElementById('aiTemplatesGrid').innerHTML = data.map(t => `
 async function previewAITemplate(id) {
 const { data, error } = await db.from('custom_templates').select('*').eq('id', id).single();
 if (error || !data) { toast('⚠️ Template not found'); return; }
-// Show in modal with preview
+
 const modal = document.createElement('div');
 modal.className = 'modal open';
-modal.innerHTML = `<div class="modal-card" style="max-width:800px">
-<button class="modal-close" onclick="this.closest('.modal').remove()">×</button>
-<h2>✨ ${data.name}</h2>
-<p class="sub">${data.description || ''}</p>
-<div style="margin-top:20px">${data.preview_html || '<p style="color:var(--text-dim)">No preview available</p>'}</div>
+modal.innerHTML = `
+<div class="modal-card" style="max-width:900px;max-height:90vh;overflow-y:auto">
+  <button class="modal-close" onclick="this.closest('.modal').remove()">×</button>
+  <h2>✨ ${data.name}</h2>
+  <p class="sub">${data.description || ''}</p>
+  <div style="margin-top:20px">${data.preview_html || '<p style="color:var(--text-dim)">No preview available</p>'}</div>
 </div>`;
 document.body.appendChild(modal);
 }
@@ -2524,13 +2762,18 @@ document.body.appendChild(modal);
 async function applyAITemplateToInv(id) {
 const invId = prompt('Enter invitation ID to apply this template to:');
 if (!invId) return;
+
 showLoading('Applying template...');
 const { error } = await db.from('invitations').update({
-custom_template_id: id,
-ai_generated: true,
-design_layout: 'custom-ai'
+  custom_template_id: id,
+  ai_generated: true,
+  design_layout: 'custom-ai'
 }).eq('id', invId);
-await db.from('custom_templates').update({ usage_count: (await db.from('custom_templates').select('usage_count').eq('id', id).single()).data.usage_count + 1 }).eq('id', id);
+
+await db.from('custom_templates').update({ 
+  usage_count: ((await db.from('custom_templates').select('usage_count').eq('id', id).single()).data.usage_count || 0) + 1 
+}).eq('id', id);
+
 hideLoading();
 if (error) { toast('⚠️ Error: ' + error.message); return; }
 toast('✓ Template applied ✦');
@@ -2549,19 +2792,21 @@ showLoading('Loading dashboard...');
 const { data: invitations, error } = await db.from('invitations').select('*').order('created_at', { ascending: false });
 if (error) { hideLoading(); toast('⚠️ Error: ' + error.message); return; }
 const { data: allRsvps } = await db.from('rsvps').select('*, invitations(names,code)');
-const { data: aiTemplates } = await db.from('custom_templates').select('id');
+const { data: pendingAI } = await db.from('custom_templates').select('id').eq('status', 'pending_review');
+const { data: approvedAI } = await db.from('custom_templates').select('id').eq('status', 'approved');
 hideLoading();
 const total = invitations.length;
 const pub = invitations.filter(i => i.status === 'published').length;
 const waiting = invitations.filter(i => i.status === 'waiting_for_payment').length;
 const totalRsvp = (allRsvps || []).length;
 const totalGuests = (allRsvps || []).filter(r => r.attendance === 'yes').reduce((s, r) => s + parseInt(r.guests_count || 1), 0);
+const pendingAICount = (pendingAI || []).length;
 document.getElementById('s-inv').textContent = total;
 document.getElementById('s-pub').textContent = pub;
 document.getElementById('s-waiting').textContent = waiting;
+document.getElementById('s-pending-ai').textContent = pendingAICount;
 document.getElementById('s-rsvp').textContent = totalRsvp;
 document.getElementById('s-guests').textContent = totalGuests;
-document.getElementById('s-ai').textContent = (aiTemplates || []).length;
 const recent = invitations.slice(0, 3);
 document.getElementById('recentInvGrid').innerHTML = recent.map(renderInvCard).join('') || emptyState();
 document.getElementById('allInvGrid').innerHTML = invitations.map(renderInvCard).join('') || emptyState();
