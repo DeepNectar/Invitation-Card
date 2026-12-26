@@ -440,6 +440,23 @@ body.design-cinematic .slideshow{border-radius:0;border:none}
 </div>
 </div>
 </div>
+<!-- SAMPLE DEMO MODAL -->
+<div class="modal" id="sampleModal">
+<div class="modal-card" style="max-width:900px;padding:20px">
+<button class="modal-close" onclick="document.getElementById('sampleModal').classList.remove('open');stopSampleVideo()">×</button>
+<h2 style="font-size:1.8rem;margin-bottom:15px">Sample <em>Invitation</em></h2>
+<p class="sub" style="margin-bottom:20px">Watch how your invitation will look</p>
+<div id="sampleVideoContainer" style="width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)">
+<video id="sampleVideo" controls style="width:100%;height:100%;object-fit:contain" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80">
+<source src="https://files.catbox.moe/sample-invitation-demo.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+</div>
+<div style="margin-top:20px;padding:15px;background:rgba(212,175,55,.05);border-radius:10px;text-align:center">
+<p style="color:var(--text-dim);font-size:.9rem">This is a sample demonstration of our premium invitation designs</p>
+</div>
+</div>
+</div>
 <!-- INQUIRY MODAL -->
 <div class="modal" id="inquiryModal">
 <div class="modal-card" style="max-width:550px">
@@ -947,7 +964,6 @@ anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6I
 };
 const { createClient } = window.supabase;
 const db = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-
 /* ============================================================
 🎨 6 LAYOUT DESIGNS
 ============================================================ */
@@ -959,7 +975,6 @@ const DESIGNS = [
 { id: 'modern', name: 'Modern', emoji: '◼️', description: 'Bold and contemporary', preview: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)' },
 { id: 'cinematic', name: 'Cinematic', emoji: '🎬', description: 'Dramatic and immersive', preview: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)' }
 ];
-
 /* ============================================================
 🎨 25 COLOR THEMES
 ============================================================ */
@@ -990,7 +1005,6 @@ const THEMES = [
 { id: 'vintage-sepia', name: 'Vintage Sepia', emoji: '📜', bg: 'linear-gradient(135deg, #1F1810 0%, #302518 100%)', primary: '#D2B48C', secondary: '#E8D4B0', text: '#F5E8D0' },
 { id: 'modern-minimal', name: 'Modern', emoji: '◼️', bg: 'linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 100%)', primary: '#000000', secondary: '#333333', text: '#1A1A1A' }
 ];
-
 /* ============================================================
 LOADING & TOAST HELPERS
 ============================================================ */
@@ -1006,7 +1020,6 @@ t.textContent = msg; t.classList.add('show');
 clearTimeout(toastTimer);
 toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
 }
-
 /* ============================================================
 PHONE ADMIN ACCESS
 ============================================================ */
@@ -1014,7 +1027,6 @@ function openAdminModal() {
 document.getElementById('adminSecretModal').classList.add('open');
 setTimeout(() => document.getElementById('masterKey').focus(), 300);
 }
-
 /* ============================================================
 LOADER
 ============================================================ */
@@ -1030,7 +1042,6 @@ if (hostToken) {
 loadHostView(hostToken);
 }
 });
-
 /* ============================================================
 CURSOR
 ============================================================ */
@@ -1041,7 +1052,6 @@ function animRing() { rx += (mx - rx) * .15; ry += (my - ry) * .15; ring.style.l
 animRing();
 document.addEventListener('mouseover', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.design-card,.theme-card,.sample-play-btn')) ring.classList.add('hover') });
 document.addEventListener('mouseout', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.design-card,.theme-card,.sample-play-btn')) ring.classList.remove('hover') });
-
 /* ============================================================
 GOOGLE DRIVE URL PARSER - FIXED
 ============================================================ */
@@ -1068,7 +1078,6 @@ return `https://drive.google.com/thumbnail?id=${input}&sz=w1000`;
 }
 return input;
 }
-
 /* ============================================================
 PARTICLES
 ============================================================ */
@@ -1090,7 +1099,6 @@ pCtx.fillStyle = g; pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2
 requestAnimationFrame(drawP);
 }
 drawP();
-
 /* ============================================================
 COUNTDOWN
 ============================================================ */
@@ -1105,7 +1113,6 @@ document.getElementById('cd-m').textContent = String(Math.floor(d % 3600000 / 60
 document.getElementById('cd-s').textContent = String(Math.floor(d % 60000 / 1000)).padStart(2, '0');
 }
 setInterval(updateCD, 1000);
-
 /* ============================================================
 SLIDESHOW
 ============================================================ */
@@ -1128,7 +1135,6 @@ function changeSlide(dir) { slideIndex = (slideIndex + dir + slideImages.length)
 function updateSlides() { document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === slideIndex)); }
 function startSlideshow() { stopSlideshow(); if (slideImages.length > 1) slideInterval = setInterval(() => changeSlide(1), 5000); }
 function stopSlideshow() { if (slideInterval) { clearInterval(slideInterval); slideInterval = null } }
-
 /* ============================================================
 📤 EVENT MESSAGE TEMPLATES
 ============================================================ */
@@ -1197,7 +1203,6 @@ return msg;
 }
 return '';
 }
-
 /* ============================================================
 🎨 DESIGN & THEME SELECTOR RENDER
 ============================================================ */
@@ -1252,7 +1257,6 @@ updateHostFullPreview();
 document.getElementById('inv-design-theme').value = themeId;
 }
 }
-
 /* ============================================================
 RENDER SITE - FIXED STORY & SCHEDULE
 ============================================================ */
@@ -1411,7 +1415,6 @@ toast(`Showing all ${allGalleryImages.length} photos ✦`);
 const io = new IntersectionObserver(entries => {
 entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } });
 }, { threshold: .15 });
-
 /* ============================================================
 NAV
 ============================================================ */
@@ -1419,7 +1422,6 @@ const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
 document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
 document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
-
 /* ============================================================
 SECRET ADMIN ACCESS
 ============================================================ */
@@ -1433,7 +1435,6 @@ clearTimeout(footerTapTimer);
 footerTapTimer = setTimeout(() => { footerTapCount = 0; }, 1500);
 if (footerTapCount >= 5) { footerTapCount = 0; openAdminModal(); toast('🔐 Admin access unlocked'); }
 });
-
 /* ============================================================
 HIDDEN ADMIN AUTH
 ============================================================ */
@@ -1451,7 +1452,6 @@ document.getElementById('admin').classList.add('visible');
 document.getElementById('masterKey').value = '';
 renderAdmin();
 });
-
 /* ============================================================
 PUBLIC AUTH & DEVICE LIMIT LOGIC
 ============================================================ */
@@ -1506,7 +1506,6 @@ document.body.className = document.body.className.replace(/design-\w+/g, '').tri
 }
 document.getElementById('logoutBtn').addEventListener('click', logout);
 document.getElementById('adminLogout').addEventListener('click', logout);
-
 /* ============================================================
 PREVIEW INVITE
 ============================================================ */
@@ -1523,14 +1522,12 @@ backBtn.textContent = '← Back to Admin'; backBtn.style.marginRight = '15px';
 backBtn.onclick = () => { stopSlideshow(); site.classList.remove('visible'); admin.classList.add('visible'); document.getElementById('previewBackBtn')?.remove(); };
 document.querySelector('.nav-links').prepend(backBtn);
 }
-
 /* ============================================================
 LIGHTBOX
 ============================================================ */
 const lb = document.getElementById('lightbox');
 document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
 lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open') });
-
 /* ============================================================
 RSVP LOGIC
 ============================================================ */
@@ -1612,7 +1609,6 @@ document.getElementById('confirmOverlay').classList.add('open');
 startConfetti();
 }
 document.getElementById('closeConfirm').addEventListener('click', () => { document.getElementById('confirmOverlay').classList.remove('open'); stopConfetti() });
-
 /* ============================================================
 CONFETTI
 ============================================================ */
@@ -1632,7 +1628,6 @@ draw();
 }
 function stopConfetti() { if (cAnim) cancelAnimationFrame(cAnim); cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height) }
 window.addEventListener('resize', resizeC);
-
 /* ============================================================
 📤 SHARE LOGIC (Direct to Host)
 ============================================================ */
@@ -1666,7 +1661,6 @@ navigator.clipboard.writeText(getEventMessage(currentShareInv, 'plain'));
 toast('Plain text copied ✦');
 }
 document.getElementById('publicShareBtn').addEventListener('click', () => { if (currentInv) openShareModal(currentInv) });
-
 /* ============================================================
 🔗 HOST VIEW LINK
 ============================================================ */
@@ -1696,17 +1690,23 @@ function sendHostViewWhatsApp() {
 if (!currentHostViewInv.whatsapp) { toast('⚠️ No WhatsApp set'); return; }
 const phone = currentHostViewInv.whatsapp.replace(/[^0-9]/g, '');
 const link = document.getElementById('hostViewLinkDisplay').textContent;
-const msg = `Hi! Please select your preferred design+theme for your invitation. You'll see a FULL preview:\n${link}\nThis is a one-time link.`;
+const msg = `Hi! Please select your preferred design+theme for your invitation. You'll see a FULL preview:
+${link}
+This is a one-time link.`;
 window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 function sendHostViewEmail() {
 if (!currentHostViewInv.email) { toast('⚠️ No email set'); return; }
 const link = document.getElementById('hostViewLinkDisplay').textContent;
 const subject = `Select Your Design - ${currentHostViewInv.names}`;
-const body = `Hello,\n\nPlease select your preferred design+theme for your invitation by visiting this link:\n\n${link}\n\nYou will see a FULL preview of how your invitation will look with each design and theme combination.\n\nThis is a one-time link.\n\nThank you!`;
+const body = `Hello,
+Please select your preferred design+theme for your invitation by visiting this link:
+${link}
+You will see a FULL preview of how your invitation will look with each design and theme combination.
+This is a one-time link.
+Thank you!`;
 window.location.href = `mailto:${currentHostViewInv.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
-
 /* ============================================================
 🎨 HOST VIEW PAGE - FULL PREVIEW
 ============================================================ */
@@ -1899,7 +1899,6 @@ previewHtml += `
 `;
 document.getElementById('hostFullPreview').innerHTML = previewHtml;
 }
-
 /* ============================================================
 💰 UPGRADE DEVICES
 ============================================================ */
@@ -1937,7 +1936,6 @@ toast(`✓ Upgraded to ${newLimit} devices ✦`);
 document.getElementById('upgradeModal').classList.remove('open');
 renderAdmin();
 });
-
 /* ============================================================
 💳 PAYMENT FLOW WITH POPUPS
 ============================================================ */
@@ -2010,7 +2008,6 @@ document.getElementById('paymentReceivedModal').classList.remove('open');
 toast('✓ Payment confirmation sent ✦');
 renderAdmin();
 }
-
 /* ============================================================
 ADMIN LOGIC
 ============================================================ */
@@ -2156,7 +2153,6 @@ const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'all-rsvps.csv'; a.click();
 toast('RSVPs exported ✦');
 });
-
 /* ============================================================
 INVITATION FORM
 ============================================================ */
@@ -2254,7 +2250,6 @@ toast(isEdit ? 'Invitation updated ✦' : 'Invitation saved as draft ✦');
 modal.classList.remove('open'); renderAdmin();
 });
 function safeJsonParse(str, fallback) { try { return JSON.parse(str) } catch { return fallback } }
-
 /* ============================================================
 IMPORT / EXPORT
 ============================================================ */
@@ -2450,7 +2445,6 @@ XLSX.utils.book_append_sheet(wb, wsRsvp, 'Guest Responses');
 XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAFT'}_Export.xlsx`);
 toast(`${inv.names} exported ✦`);
 }
-
 /* ============================================================
 🎬 INQUIRY LOGIC
 ============================================================ */
@@ -2463,7 +2457,12 @@ const email = document.getElementById('inq-email').value;
 const phone = document.getElementById('inq-phone').value;
 const type = document.getElementById('inq-type').value;
 const message = document.getElementById('inq-message').value;
-return `Hello, I am ${name}.\nI have an inquiry regarding: *${type}*\n📧 Email: ${email}\n📞 Phone: ${phone}\n💬 Message:\n${message}`;
+return `Hello, I am ${name}.
+I have an inquiry regarding: *${type}*
+📧 Email: ${email}
+📞 Phone: ${phone}
+💬 Message:
+${message}`;
 }
 function sendInquiryWhatsApp(number) {
 const name = document.getElementById('inq-name').value;
@@ -2479,14 +2478,19 @@ const subject = `Inquiry: ${type} - ${name}`;
 const body = getInquiryPayload();
 window.location.href = `mailto:infoinvitationcardstudio@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
-
 /* ============================================================
 🎬 LIVE DEMO ENGINE
 ============================================================ */
 function openSampleModal() {
-toast('Demo feature - click Watch a Sample on login gate');
+document.getElementById('sampleModal').classList.add('open');
 }
-
+function stopSampleVideo() {
+const video = document.getElementById('sampleVideo');
+if (video) {
+video.pause();
+video.currentTime = 0;
+}
+}
 /* ============================================================
 INIT
 ============================================================ */
