@@ -6,7 +6,7 @@
 <title>Invitation Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Cinzel:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -18,7 +18,7 @@
 --glass:rgba(255,255,255,.03);
 --serif:'Cormorant Garamond', serif;--sans:'Inter', system-ui, sans-serif;
 --script:'Dancing Script', cursive;
---success:#7dd87d;--danger:#e8a0a0;--warn:#f0c674;
+--success:#7dd87d;--danger:#e8a0a0;--warning:#f5c87d;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -83,6 +83,8 @@ a{color:inherit;text-decoration:none}
 .sample-play-label{font-family:var(--sans);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);text-shadow:0 2px 10px rgba(0,0,0,.6)}
 @keyframes playPulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.4);opacity:0}100%{transform:scale(1.4);opacity:0}}
 @media (max-width:900px){.sample-play-btn{display:none}}
+.admin-link{background:none;border:none;color:var(--gold);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;cursor:none;font-family:var(--sans);padding:5px 10px;transition:opacity .3s}
+.admin-link:hover{opacity:0.7}
 #site{display:none}
 #site.visible{display:block;animation:fadeIn 1s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -134,9 +136,6 @@ section.sec{padding:120px 5%;max-width:1200px;margin:0 auto;position:relative}
 .slide-arrow:hover{opacity:1;background:var(--gold);color:var(--ink)}
 .slide-arrow.prev{left:16px}
 .slide-arrow.next{right:16px}
-.slide-fullscreen{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(11,11,15,.5);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--gold);cursor:none;z-index:3;display:flex;align-items:center;justify-content:center;font-size:.9rem}
-.slide-fullscreen:hover{background:var(--gold);color:var(--ink)}
-.slideshow.fullscreen{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;aspect-ratio:auto;border-radius:0;z-index:999}
 .timeline{position:relative;max-width:1000px;margin:0 auto}
 .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--gold),transparent);transform:translateX(-50%)}
 .tl-item{display:flex;align-items:center;margin-bottom:80px;position:relative}
@@ -233,7 +232,7 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .inv-status{position:absolute;top:15px;right:15px;z-index:2;padding:5px 12px;border-radius:50px;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
 .inv-status.published{background:rgba(125,216,125,.15);color:var(--success);border:1px solid rgba(125,216,125,.3)}
 .inv-status.draft{background:rgba(212,175,55,.15);color:var(--gold);border:1px solid rgba(212,175,55,.3)}
-.inv-status.waiting_payment{background:rgba(240,198,116,.15);color:var(--warn);border:1px solid rgba(240,198,116,.3)}
+.inv-status.waiting{background:rgba(245,200,125,.15);color:var(--warning);border:1px solid rgba(245,200,125,.3)}
 .inv-body{padding:25px}
 .inv-type{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .inv-title{font-family:var(--serif);font-size:1.5rem;color:var(--text);margin-bottom:5px}
@@ -243,18 +242,18 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .inv-code button{background:none;border:none;color:var(--text-dim);cursor:none;font-size:.75rem}
 .inv-code button:hover{color:var(--gold)}
 .inv-code.pending{color:var(--text-dim);font-style:italic;border-style:dotted}
-.inv-price-tag{display:inline-block;padding:4px 12px;background:rgba(212,175,55,.1);border:1px solid var(--gold);border-radius:50px;font-family:var(--serif);font-size:.95rem;color:var(--gold);margin-bottom:15px}
+.inv-price-tag{display:inline-block;padding:4px 10px;background:rgba(212,175,55,.1);border:1px solid var(--line);border-radius:20px;font-size:.75rem;color:var(--gold);margin-bottom:12px;font-family:var(--serif)}
 .inv-actions{display:flex;gap:10px;flex-wrap:wrap}
 .inv-btn{flex:1;padding:10px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--sans);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;cursor:none;transition:all .3s;min-width:80px}
 .inv-btn:hover{border-color:var(--gold);color:var(--gold)}
 .inv-btn.danger:hover{border-color:var(--danger);color:var(--danger)}
 .inv-btn.publish{background:rgba(125,216,125,.1);border-color:rgba(125,216,125,.3);color:var(--success)}
 .inv-btn.publish:hover{background:rgba(125,216,125,.2)}
-.inv-btn.payment{background:rgba(240,198,116,.1);border-color:rgba(240,198,116,.3);color:var(--warn)}
-.inv-btn.payment:hover{background:rgba(240,198,116,.2)}
+.inv-btn.payment{background:rgba(245,200,125,.1);border-color:rgba(245,200,125,.3);color:var(--warning)}
+.inv-btn.payment:hover{background:rgba(245,200,125,.2)}
 .modal{position:fixed;inset:0;background:rgba(11,11,15,.95);backdrop-filter:blur(20px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .modal.open{display:flex}
-.modal-card{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;width:100%;max-width:700px;padding:40px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-card{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;width:100%;max-width:650px;padding:40px;position:relative;max-height:90vh;overflow-y:auto}
 .modal-close{position:absolute;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--line);color:var(--gold);font-size:1.3rem;cursor:none}
 .modal-close:hover{background:var(--gold);color:var(--ink)}
 .modal-card h2{font-size:2rem;margin-bottom:8px;color:var(--gold-soft)}
@@ -311,69 +310,39 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .loading-text{color:var(--gold);font-family:var(--serif);font-size:1.2rem;letter-spacing:.1em}
 .no-images-msg{text-align:center;padding:60px 20px;color:var(--text-dim);font-style:italic;font-size:1.1rem}
 
-/* ===== THEME SELECTOR ===== */
-.theme-selector{margin-top:15px}
-.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px;max-height:400px;overflow-y:auto;padding:5px}
-.theme-card{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;cursor:none;border:2px solid transparent;transition:all .3s;background:#000}
-.theme-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.5)}
+/* ===== THEME SELECTOR STYLES ===== */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:15px;max-height:400px;overflow-y:auto;padding:5px}
+.theme-card{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;cursor:none;border:2px solid transparent;transition:all .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.theme-card:hover{transform:translateY(-3px);border-color:var(--gold)}
 .theme-card.selected{border-color:var(--gold);box-shadow:0 0 20px rgba(212,175,55,.4)}
-.theme-card.selected::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;background:var(--gold);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.8rem;z-index:2}
-.theme-preview{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center}
-.theme-preview .tp-title{font-size:1.1rem;margin-bottom:4px;font-weight:600}
-.theme-preview .tp-sub{font-size:.7rem;opacity:.8;letter-spacing:.1em}
-.theme-preview .tp-ornament{font-size:1.2rem;margin:6px 0}
-.theme-name{position:absolute;bottom:0;left:0;right:0;padding:8px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);font-size:.7rem;text-align:center;color:var(--text);letter-spacing:.08em}
+.theme-card.selected::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;background:var(--gold);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.9rem}
+.theme-name{font-family:var(--serif);font-size:.85rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);font-weight:600}
+.theme-preview{position:absolute;inset:0;z-index:0}
+.theme-card>*:not(.theme-preview){position:relative;z-index:1}
 
-/* ===== PRICING & UPGRADE ===== */
-.pricing-summary{background:rgba(212,175,55,.05);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:15px}
-.pricing-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:.9rem}
-.pricing-row.total{border-top:1px solid var(--line);margin-top:10px;padding-top:15px;font-weight:600;color:var(--gold);font-size:1.05rem}
-.pricing-row .lbl{color:var(--text-dim)}
-.pricing-row .val{color:var(--gold);font-family:var(--serif)}
-.upgrade-input{display:flex;align-items:center;gap:10px;margin-top:10px}
-.upgrade-input input{width:80px;padding:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;color:var(--gold);font-family:var(--serif);font-size:1.1rem;text-align:center}
-.upgrade-input .x{color:var(--text-dim);font-size:1.2rem}
-.upgrade-input .eq{color:var(--gold);font-family:var(--serif);font-size:1.1rem}
+/* ===== UPGRADE MODAL ===== */
+.upgrade-box{background:rgba(212,175,55,.05);border:1px solid var(--line);border-radius:12px;padding:25px;margin:20px 0}
+.upgrade-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.upgrade-row:last-child{border-bottom:none}
+.upgrade-row .lbl{color:var(--text-dim);font-size:.85rem}
+.upgrade-row .val{color:var(--gold);font-family:var(--serif);font-size:1.2rem;font-weight:600}
+.upgrade-qty{display:flex;align-items:center;gap:10px;margin:15px 0}
+.upgrade-qty input{width:80px;text-align:center;padding:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;color:var(--gold);font-family:var(--serif);font-size:1.2rem}
+.upgrade-qty .x{color:var(--text-dim);font-size:1.2rem}
+.upgrade-qty .base{color:var(--text);font-size:1rem}
 
-/* ===== HOST VIEW ===== */
-#hostView{display:none;min-height:100vh;padding:100px 5% 60px;background:var(--ink)}
+/* ===== HOST VIEW STYLES ===== */
+#hostView{display:none;min-height:100vh;padding:40px 20px;background:var(--ink)}
 #hostView.visible{display:block}
-.host-wrap{max-width:1100px;margin:0 auto}
-.host-head{text-align:center;margin-bottom:50px}
-.host-head h1{font-size:2.8rem;color:var(--gold-soft);margin-bottom:10px}
-.host-head h1 em{font-family:var(--script);color:var(--gold);font-style:normal}
-.host-head .sub{color:var(--text-dim);font-size:.95rem}
-.host-inv-preview{background:var(--glass);backdrop-filter:blur(15px);border:1px solid var(--line);border-radius:20px;padding:30px;margin-bottom:40px;text-align:center}
-.host-inv-preview .inv-type-tag{display:inline-block;padding:5px 15px;background:rgba(212,175,55,.1);border:1px solid var(--gold);border-radius:50px;color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:15px}
-.host-inv-preview h2{font-family:var(--serif);font-size:2rem;color:var(--text);margin-bottom:8px}
-.host-inv-preview .names{font-family:var(--script);font-size:2.2rem;color:var(--gold);margin-bottom:10px}
-.host-inv-preview .date{color:var(--text-dim);font-size:.95rem}
-.host-theme-head{text-align:center;margin-bottom:30px}
-.host-theme-head h2{font-size:2rem;color:var(--gold-soft);margin-bottom:10px}
-.host-theme-head p{color:var(--text-dim)}
-.host-theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;margin-bottom:40px}
-.host-theme-card{position:relative;aspect-ratio:3/4;border-radius:15px;overflow:hidden;cursor:none;border:2px solid transparent;transition:all .4s;background:#000}
-.host-theme-card:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.6);box-shadow:0 15px 40px rgba(0,0,0,.5)}
-.host-theme-card.selected{border-color:var(--gold);box-shadow:0 0 30px rgba(212,175,55,.5)}
-.host-theme-card.selected::after{content:"✓ SELECTED";position:absolute;top:12px;right:12px;padding:5px 12px;background:var(--gold);color:var(--ink);border-radius:50px;font-size:.65rem;letter-spacing:.2em;font-weight:700;z-index:2}
-.host-theme-card.locked{cursor:not-allowed;opacity:.7}
-.host-theme-card .theme-preview{position:absolute;inset:0}
-.host-theme-card .theme-name{font-size:.8rem;padding:10px}
-.host-confirm{text-align:center;margin-top:30px}
-.host-locked-msg{background:rgba(212,175,55,.08);border:1px solid var(--gold);border-radius:15px;padding:30px;text-align:center;margin-top:30px}
-.host-locked-msg h3{font-family:var(--serif);color:var(--gold);font-size:1.5rem;margin-bottom:10px}
-.host-locked-msg p{color:var(--text-dim)}
+.host-view-wrap{max-width:900px;margin:0 auto}
+.host-view-head{text-align:center;margin-bottom:40px}
+.host-view-head h1{font-size:2.2rem;color:var(--gold-soft);margin-bottom:10px}
+.host-view-head p{color:var(--text-dim)}
+.host-preview-card{background:var(--glass);backdrop-filter:blur(15px);border:1px solid var(--line);border-radius:20px;padding:40px;margin-bottom:30px}
+.host-theme-selector{margin-top:30px}
+.host-theme-selector h3{font-family:var(--serif);color:var(--gold);font-size:1.4rem;margin-bottom:15px}
 
-/* ===== PAYMENT BADGE ===== */
-.payment-status{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600}
-.payment-status.unpaid{background:rgba(200,80,80,.1);color:var(--danger);border:1px solid rgba(200,80,80,.3)}
-.payment-status.waiting{background:rgba(240,198,116,.15);color:var(--warn);border:1px solid rgba(240,198,116,.3)}
-.payment-status.paid{background:rgba(125,216,125,.15);color:var(--success);border:1px solid rgba(125,216,125,.3)}
-
-/* ===== DEVICE ONE PER FAMILY NOTICE ===== */
-.device-notice{background:rgba(212,175,55,.08);border:1px dashed var(--gold);border-radius:10px;padding:12px 16px;margin:15px 0;font-size:.85rem;color:var(--gold-soft);font-style:italic;text-align:center}
-.device-notice strong{color:var(--gold);font-style:italic}
-
+/* ===== DEMO ENGINE STYLES ===== */
 .progress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:9998;display:none}
 .progress.active{display:block}
 .progress .fill{height:100%;background:linear-gradient(90deg,#D4AF37,#F5E6C8);width:0;transition:width .2s linear;box-shadow:0 0 12px rgba(212,175,55,.5)}
@@ -386,7 +355,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .hud .time{font-size:.7rem;color:var(--text-dim);font-family:monospace}
 @media (max-width:600px){.hud{gap:8px;padding:6px 12px}.hud .label{min-width:100px;font-size:.6rem}.hud .time{font-size:.6rem}}
 .code-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(212,175,55,.95);color:var(--ink);padding:16px 24px;border-radius:12px;font-family:monospace;font-size:1.3rem;letter-spacing:.2em;z-index:50;opacity:0;animation:popIn .6s forwards,fadeOut .6s 3.5s forwards;pointer-events:none}
-@keyframes popIn{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes fadeOut{to{opacity:0}}
 </style>
 </head>
@@ -431,31 +399,8 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <button type="button" class="btn-ghost" onclick="openSampleModal()">🎬 Watch a Sample Invitation</button>
 <div class="gate-foot">
 <span>By entering, you agree to keep this celebration a private affair.</span>
-<button class="admin-link" onclick="document.getElementById('pricingModal').classList.add('open')" style="margin-top: 8px;">View Pricing Chart</button>
-<button class="admin-link" onclick="openInquiryModal()" style="margin-top: 8px;">✉️ Send an Inquiry</button>
+<button class="admin-link" onclick="openInquiryModal()">✉️ Send an Inquiry</button>
 </div>
-</div>
-</div>
-</div>
-
-<!-- PRICING MODAL -->
-<div class="modal" id="pricingModal">
-<div class="modal-card" style="max-width:550px">
-<button class="modal-close" onclick="document.getElementById('pricingModal').classList.remove('open')">×</button>
-<h2 style="font-size:1.8rem">Invitation <em>Pricing</em></h2>
-<p class="sub">Transparent pricing. Base package includes 10 unique devices. Additional devices at ₹150 each (in packs of 10).</p>
-<div style="margin-top:25px">
-<div class="pricing-row"><span class="devices">🎁 Base Package</span><span class="price">10 Devices</span></div>
-<div class="pricing-row"><span class="devices">+ 10 Devices (10 × 1)</span><span class="price">₹1,500</span></div>
-<div class="pricing-row"><span class="devices">+ 20 Devices (10 × 2)</span><span class="price">₹3,000</span></div>
-<div class="pricing-row"><span class="devices">+ 30 Devices (10 × 3)</span><span class="price">₹4,500</span></div>
-<div class="pricing-row"><span class="devices">+ 50 Devices (10 × 5)</span><span class="price">₹7,500</span></div>
-<div class="pricing-row"><span class="devices">+ 100 Devices (10 × 10)</span><span class="price">₹15,000</span></div>
-<p style="margin-top:20px;font-size:.85rem;color:var(--text-dim);text-align:center;line-height:1.5">
-<strong style="color:var(--gold)">Rate:</strong> ₹150 per device<br>
-<strong style="color:var(--gold)">Note:</strong> Please open this link in <em>one device only per family</em>.<br>
-Custom pricing available for different event types.
-</p>
 </div>
 </div>
 </div>
@@ -559,9 +504,6 @@ Custom pricing available for different event types.
 <div class="sec-head reveal"><div class="eyebrow">Your Presence</div><h2>Kindly <em>Respond</em></h2><div class="ornament">✦</div></div>
 <div class="rsvp-wrap reveal">
 <form class="rsvp-card" id="rsvpForm">
-<div class="device-notice">
-<strong>📱 Kindly Note:</strong> <em>Please open this link in <strong>one device only per family</strong>.</em>
-</div>
 <div class="field"><label>Full Name</label><input type="text" id="r-name" required placeholder="Your full name"></div>
 <div class="field">
 <label>Will you attend?</label>
@@ -578,7 +520,8 @@ Custom pricing available for different event types.
 <option value="1">1 Guest</option><option value="2">2 Guests</option><option value="3">3 Guests</option>
 <option value="4">4 Guests</option><option value="5">5 Guests</option><option value="6">6 Guests</option>
 <option value="7">7 Guests</option><option value="8">8 Guests</option><option value="9">9 Guests</option>
-<option value="10">10 Guests</option><option value="manual">More than 10 (Manual Entry)</option>
+<option value="10">10 Guests</option>
+<option value="manual">More than 10 (Manual Entry)</option>
 </select>
 </div>
 <div class="field" id="manualGuestField" style="display: none;">
@@ -599,30 +542,27 @@ Custom pricing available for different event types.
 </footer>
 </div>
 
-<!-- HOST VIEW (One-time theme selection) -->
+<!-- HOST VIEW (One-time view for host to select design/theme) -->
 <div id="hostView">
-<nav class="top">
-<div class="nav-logo">Invitation Studio</div>
-<div class="nav-links"><span style="color:var(--gold);font-size:.8rem;letter-spacing:.2em">HOST PREVIEW</span></div>
-</nav>
-<div class="host-wrap">
-<div class="host-head">
-<h1>Your <em>Invitation</em> Preview</h1>
-<p class="sub">Select your preferred design theme below. This choice will be sent to the studio for finalization.</p>
+<div class="host-view-wrap">
+<div class="host-view-head">
+<h1>Select Your <em style="font-family:var(--script);color:var(--gold);font-style:normal">Design</em></h1>
+<p>Choose the perfect theme for your celebration. This selection will be sent to the admin for final approval.</p>
 </div>
-<div class="host-inv-preview" id="hostInvPreview"></div>
-<div class="host-theme-head">
-<h2>Choose Your <em style="font-family:var(--script);color:var(--gold);font-style:normal">Theme</em></h2>
-<p>Browse through our curated designs and pick the one that speaks to you.</p>
+<div class="host-preview-card" id="hostPreviewCard">
+<h2 id="hostInvTitle" style="font-family:var(--serif);color:var(--gold-soft);margin-bottom:10px">—</h2>
+<p id="hostInvNames" style="font-family:var(--script);color:var(--gold);font-size:1.8rem;margin-bottom:15px">—</p>
+<div id="hostInvDetails" style="color:var(--text-dim);font-size:.9rem;line-height:1.7"></div>
 </div>
-<div class="host-theme-grid" id="hostThemeGrid"></div>
-<div class="host-confirm" id="hostConfirmWrap">
-<button class="btn-gold" id="hostConfirmBtn" style="max-width:400px;margin:0 auto" onclick="confirmHostTheme()">✓ Confirm My Theme Selection</button>
-<p style="color:var(--text-dim);font-size:.8rem;margin-top:15px">Once confirmed, the studio will review and publish your invitation.</p>
+<div class="host-theme-selector">
+<h3>Choose Your Theme</h3>
+<div class="theme-grid" id="hostThemeGrid"></div>
+<button class="btn-gold" style="margin-top:25px" id="hostConfirmBtn">Confirm Selection & Send to Admin</button>
 </div>
-<div class="host-locked-msg" id="hostLockedMsg" style="display:none">
-<h3>✓ Theme Confirmed</h3>
-<p>Your theme selection has been received. Our studio will finalize and publish your invitation shortly. Thank you!</p>
+<div id="hostSuccessMsg" style="display:none;text-align:center;padding:40px;background:var(--glass);border:1px solid var(--line);border-radius:20px;margin-top:30px">
+<div style="font-size:3rem;margin-bottom:15px">✓</div>
+<h2 style="color:var(--gold-soft);margin-bottom:10px">Selection Received!</h2>
+<p style="color:var(--text-dim)">Your theme choice has been sent to the admin. They will review and publish your invitation after payment confirmation.</p>
 </div>
 </div>
 </div>
@@ -654,9 +594,10 @@ Custom pricing available for different event types.
 <div class="tab-panel active" id="tab-overview">
 <div class="stats">
 <div class="stat-card"><div class="stat-lbl">Total Invitations</div><div class="stat-val" id="s-inv">0</div><div class="stat-sub">Created events</div></div>
-<div class="stat-card"><div class="stat-lbl">Published (Live)</div><div class="stat-val" id="s-pub">0</div><div class="stat-sub">Active invitations</div></div>
-<div class="stat-card"><div class="stat-lbl">Awaiting Payment</div><div class="stat-val" id="s-waiting">0</div><div class="stat-sub">Pending confirmation</div></div>
+<div class="stat-card"><div class="stat-lbl">Published</div><div class="stat-val" id="s-pub">0</div><div class="stat-sub">Live invitations</div></div>
+<div class="stat-card"><div class="stat-lbl">Awaiting Payment</div><div class="stat-val" id="s-waiting">0</div><div class="stat-sub">Pending payment</div></div>
 <div class="stat-card"><div class="stat-lbl">Total RSVPs</div><div class="stat-val" id="s-rsvp">0</div><div class="stat-sub">All responses</div></div>
+<div class="stat-card"><div class="stat-lbl">Confirmed Guests</div><div class="stat-val" id="s-guests">0</div><div class="stat-sub">Expected attendees</div></div>
 </div>
 <h2 style="font-size:1.5rem;margin-bottom:20px;color:var(--text)">Recent <em style="font-family:var(--script);color:var(--gold);font-style:normal">Invitations</em></h2>
 <div class="inv-grid" id="recentInvGrid"></div>
@@ -682,15 +623,15 @@ Custom pricing available for different event types.
 
 <!-- INVITATION FORM MODAL -->
 <div class="modal" id="invModal">
-<div class="modal-card">
+<div class="modal-card" style="max-width:750px">
 <button class="modal-close" id="modalClose">×</button>
 <h2 id="modalTitle">New <em>Invitation</em></h2>
-<p class="sub">Fill in the details. The invitation code is generated only after payment is received.</p>
+<p class="sub">Fill in the details. The invitation code will be auto-generated when payment is received.</p>
 <form id="invForm">
 <input type="hidden" id="inv-id">
 <div class="form-row">
 <div class="field"><label>Event Type</label>
-<select id="inv-type" required onchange="refreshThemeSelector()">
+<select id="inv-type" required>
 <option value="Wedding">💍 Wedding</option><option value="Engagement">💎 Engagement</option>
 <option value="Anniversary">🥂 Anniversary</option><option value="Birthday">🎂 Birthday</option>
 <option value="Baby Shower">👶 Baby Shower</option><option value="Bridal Shower">👰 Bridal Shower</option>
@@ -714,38 +655,31 @@ Custom pricing available for different event types.
 <div class="field"><label>Event Time</label><input type="time" id="inv-time" required></div>
 </div>
 <div class="form-row">
-<div class="field"><label>Host Email (for direct sharing)</label><input type="email" id="inv-email" placeholder="host@example.com"></div>
-<div class="field"><label>Host WhatsApp (for direct sharing)</label><input type="text" id="inv-whatsapp" placeholder="919876543210"></div>
+<div class="field"><label>Host Email</label><input type="email" id="inv-email" placeholder="host@example.com"></div>
+<div class="field"><label>Host WhatsApp Number</label><input type="text" id="inv-whatsapp" placeholder="+91 9876543210"></div>
 </div>
-
-<!-- PRICING & DEVICE LIMIT -->
-<div style="background:rgba(212,175,55,.03);border:1px solid var(--line);border-radius:12px;padding:20px;margin:15px 0">
-<h3 style="font-family:var(--serif);color:var(--gold);font-size:1.1rem;margin-bottom:15px">💰 Pricing & Device Limit</h3>
 <div class="form-row">
-<div class="field" style="margin-bottom:0">
-<label>Custom Card Price (₹)</label>
-<input type="number" id="inv-base-price" placeholder="e.g. 2000" min="0" oninput="updatePricingSummary()">
-<div class="hint">Set the final price for this specific invitation</div>
+<div class="field">
+<label>Device Limit (Default: 10)</label>
+<input type="number" id="inv-device-limit" min="10" value="10" style="font-family:var(--serif);font-size:1.1rem;color:var(--gold)">
+<div class="hint">Starts at 10 devices. Can be upgraded at ₹150/device.</div>
 </div>
-<div class="field" style="margin-bottom:0">
-<label>Device Upgrade Multiplier</label>
-<div class="upgrade-input">
-<span style="color:var(--text-dim);font-size:.85rem">10</span>
-<span class="x">×</span>
-<input type="number" id="inv-upgrade-mult" value="0" min="0" max="100" oninput="updatePricingSummary()">
-<span class="eq">=</span>
-<span id="upgradeDevices" style="color:var(--gold);font-family:var(--serif);font-size:1.1rem">0</span>
-</div>
-<div class="hint">Each unit = 10 devices @ ₹150/device</div>
+<div class="field">
+<label>Custom Price (₹)</label>
+<input type="number" id="inv-custom-price" min="0" value="1500" style="font-family:var(--serif);font-size:1.1rem;color:var(--gold)">
+<div class="hint">Set price for this specific invitation.</div>
 </div>
 </div>
-<div class="pricing-summary" id="pricingSummary">
-<div class="pricing-row"><span class="lbl">Base Package</span><span class="val">10 Devices (Included)</span></div>
-<div class="pricing-row"><span class="lbl">Upgrade</span><span class="val" id="ps-upgrade">0 Devices · ₹0</span></div>
-<div class="pricing-row total"><span class="lbl">Total Devices</span><span class="val" id="ps-total">10</span></div>
+<div class="form-row">
+<div class="field">
+<label>Current Unique Views</label>
+<input type="text" id="inv-unique-views" readonly value="0" style="opacity:0.7;cursor:not-allowed">
+</div>
+<div class="field">
+<label>Payment Status</label>
+<input type="text" id="inv-payment-status" readonly value="Pending" style="opacity:0.7;cursor:not-allowed">
 </div>
 </div>
-
 <div class="field"><label>Venue Name</label><input type="text" id="inv-venue" required></div>
 <div class="field"><label>Venue Location</label><input type="text" id="inv-location"></div>
 <div class="field"><label>Map Link (Google Maps URL)</label><input type="url" id="inv-map" placeholder="https://maps.google.com/..."></div>
@@ -764,17 +698,12 @@ Custom pricing available for different event types.
 <label>Gallery Images (Comma-separated Drive IDs or URLs)</label>
 <textarea id="inv-gallery" placeholder="id1, id2, id3, ..."></textarea>
 </div>
-
-<!-- THEME SELECTOR -->
 <div class="field">
-<label>🎨 Select Design Theme</label>
-<div class="hint" style="margin-bottom:10px">Choose from 25 curated designs. Host can also preview & select via their unique link.</div>
-<div class="theme-selector">
+<label>Design Theme</label>
+<div class="hint" style="margin-bottom:10px">Select from 25 premium designs. Theme can only be changed before publishing.</div>
 <div class="theme-grid" id="themeGrid"></div>
+<input type="hidden" id="inv-design-theme" value="classic-gold">
 </div>
-<input type="hidden" id="inv-theme-id" value="">
-</div>
-
 <div class="field"><label>Timeline Story (JSON)</label><textarea id="inv-story" placeholder='[{"year":"2021","title":"...","text":"...","img":"DriveID"}]' style="min-height:100px;font-family:monospace;font-size:.8rem"></textarea></div>
 <div class="field"><label>Schedule (JSON)</label><textarea id="inv-schedule" placeholder='[{"time":"5:00 PM","event":"...","loc":"..."}]' style="min-height:80px;font-family:monospace;font-size:.8rem"></textarea></div>
 <div class="modal-actions">
@@ -785,12 +714,71 @@ Custom pricing available for different event types.
 </div>
 </div>
 
+<!-- UPGRADE DEVICES MODAL -->
+<div class="modal" id="upgradeModal">
+<div class="modal-card" style="max-width:500px">
+<button class="modal-close" onclick="document.getElementById('upgradeModal').classList.remove('open')">×</button>
+<h2>Upgrade <em>Devices</em></h2>
+<p class="sub">Increase your device limit at ₹150 per device.</p>
+<div class="upgrade-box">
+<div class="upgrade-row">
+<span class="lbl">Current Limit</span>
+<span class="val" id="upCurrentLimit">10</span>
+</div>
+<div class="upgrade-row">
+<span class="lbl">Already Used</span>
+<span class="val" id="upUsedViews">0</span>
+</div>
+<div style="margin-top:20px">
+<label style="display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px">Add Devices (in multiples of 10)</label>
+<div class="upgrade-qty">
+<span class="base">10</span>
+<span class="x">×</span>
+<input type="number" id="upQty" min="1" value="1" onchange="updateUpgradeTotal()">
+<span class="x">=</span>
+<span class="val" id="upTotalDevices">10</span>
+<span style="color:var(--text-dim);font-size:.85rem;margin-left:5px">devices</span>
+</div>
+<div class="upgrade-row" style="margin-top:15px">
+<span class="lbl">Total Cost</span>
+<span class="val" id="upTotalCost">₹1,500</span>
+</div>
+</div>
+</div>
+<button class="btn-gold" id="confirmUpgradeBtn" style="margin-top:20px">Confirm Upgrade</button>
+</div>
+</div>
+
+<!-- HOST VIEW LINK MODAL -->
+<div class="modal" id="hostViewModal">
+<div class="modal-card" style="max-width:550px">
+<button class="modal-close" onclick="document.getElementById('hostViewModal').classList.remove('open')">×</button>
+<h2>Host <em>Design Selection</em></h2>
+<p class="sub">Share this one-time link with the host so they can select their preferred design/theme.</p>
+<div class="share-instructions">
+<div style="font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px">Host View Link</div>
+<div id="hostViewLinkDisplay" style="font-family:monospace;font-size:.85rem;color:var(--gold);word-break:break-all;margin:15px 0;padding:15px;background:rgba(212,175,55,.05);border:1px dashed var(--line);border-radius:10px"></div>
+<div class="instr-text">
+<strong>How it works:</strong><br>
+1. Send this link to the host<br>
+2. Host selects their preferred design/theme<br>
+3. You review and publish after payment
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px">
+<button class="btn-gold small" onclick="copyHostViewLink()">📋 Copy Link</button>
+<button class="btn-gold small" style="background:#25D366;color:#fff" onclick="sendHostViewWhatsApp()">📱 WhatsApp</button>
+</div>
+<button class="btn-ghost" style="margin-top:10px" onclick="sendHostViewEmail()">✉️ Email to Host</button>
+</div>
+</div>
+
 <!-- IMPORT / EXPORT MODAL -->
 <div class="modal" id="ioModal">
 <div class="modal-card">
 <button class="modal-close" onclick="document.getElementById('ioModal').classList.remove('open')">×</button>
 <h2>Import / <em>Export</em></h2>
-<p class="sub">Manage invitation data via Excel. The invitation code is auto-generated only after payment is received.</p>
+<p class="sub">Manage invitation data via Excel.</p>
 <div class="io-section">
 <h3>📥 Step 1: Download Template</h3>
 <p>Select the event type. The template will have sample data matching that event's tone.</p>
@@ -831,12 +819,17 @@ Custom pricing available for different event types.
 </div>
 </div>
 
-<!-- SHARE MODAL (Direct to host) -->
+<!-- SHARE MODAL -->
 <div class="modal" id="shareModal">
 <div class="modal-card" style="max-width:600px">
 <button class="modal-close" onclick="document.getElementById('shareModal').classList.remove('open')">×</button>
 <h2 style="font-size:1.8rem">Share <em>Invitation</em></h2>
-<p class="sub">Sent directly to the host's email & WhatsApp. Plain text by default.</p>
+<p class="sub">Send directly to the host's email & WhatsApp.</p>
+<div id="shareHostInfo" style="background:rgba(212,175,55,.05);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:20px">
+<div style="font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px">Sending To</div>
+<div id="shareHostEmail" style="color:var(--gold);font-size:.95rem;margin-bottom:5px">—</div>
+<div id="shareHostPhone" style="color:var(--gold);font-size:.95rem">—</div>
+</div>
 <div class="share-instructions">
 <div style="font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px">Invitation Code</div>
 <div class="code-display" id="shareCode"></div>
@@ -845,42 +838,17 @@ Custom pricing available for different event types.
 1. Open the link below.<br>
 2. Enter the code above to access the invitation.
 </div>
-<div class="device-notice" style="margin-top:15px">
-<strong>📱 Kindly Note:</strong> <em>Please open this link in <strong>one device only per family</strong>.</em>
-</div>
-</div>
-<div style="background:rgba(212,175,55,.05);border:1px solid var(--line);border-radius:10px;padding:15px;margin:15px 0">
-<div style="font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px">Sending Directly To</div>
-<div style="display:flex;flex-direction:column;gap:6px;font-size:.9rem">
-<div><span style="color:var(--text-dim)">📧 Email:</span> <span id="shareEmail" style="color:var(--gold)"></span></div>
-<div><span style="color:var(--text-dim)">📱 WhatsApp:</span> <span id="sharePhone" style="color:var(--gold)"></span></div>
-</div>
 </div>
 <div class="share-grid">
-<button class="share-btn-modal share-wa" onclick="shareWhatsAppDirect()">📱 Send WhatsApp</button>
-<button class="share-btn-modal share-email" onclick="shareEmailDirect()">✉️ Send Email (Plain Text)</button>
+<button class="share-btn-modal share-wa" onclick="shareWhatsApp()">📱 Send via WhatsApp</button>
+<button class="share-btn-modal share-email" onclick="shareEmail()">✉️ Send via Email (Plain Text)</button>
 </div>
 <button class="share-btn-modal share-html" onclick="copyHtmlEmail()" style="width:100%;margin-bottom:10px">📋 Copy HTML Email Code</button>
-<button class="btn-ghost" onclick="copyShareLink()" style="width:100%">📋 Copy Plain Text</button>
+<button class="btn-ghost" onclick="copyShareLink()" style="width:100%">Copy Plain Text</button>
 <div class="email-preview">
-<div class="email-preview-label">Plain Text Preview</div>
-<div id="emailPreviewContent" style="white-space:pre-wrap;font-family:monospace;font-size:.85rem;color:var(--text)"></div>
+<div class="email-preview-label">Email Preview (Plain Text)</div>
+<div id="emailPreviewContent" style="white-space:pre-wrap;font-family:var(--sans);font-size:.9rem;color:var(--text);line-height:1.6"></div>
 </div>
-</div>
-</div>
-
-<!-- HOST LINK MODAL -->
-<div class="modal" id="hostLinkModal">
-<div class="modal-card" style="max-width:500px;text-align:center">
-<button class="modal-close" onclick="document.getElementById('hostLinkModal').classList.remove('open')">×</button>
-<h2 style="font-size:1.8rem">Host <em>Preview Link</em></h2>
-<p class="sub">Share this one-time link with the host so they can select their preferred theme.</p>
-<div style="background:rgba(212,175,55,.05);border:1px dashed var(--gold);border-radius:12px;padding:20px;margin:20px 0">
-<div style="font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px">Host Selection Link</div>
-<div id="hostLinkDisplay" style="font-family:monospace;font-size:.85rem;color:var(--gold);word-break:break-all;margin-bottom:15px"></div>
-<button class="btn-gold small" onclick="copyHostLink()" style="width:100%">📋 Copy Link</button>
-</div>
-<p style="font-size:.8rem;color:var(--text-dim);line-height:1.6">Once the host confirms their theme, you'll see their selection in the dashboard. You can then set the price and publish after payment.</p>
 </div>
 </div>
 
@@ -897,6 +865,138 @@ Custom pricing available for different event types.
 </div>
 <div class="toast" id="toast"></div>
 
+<!-- ===== LIVE DEMO CONTAINER ===== -->
+<div id="demoContainer" style="display:none; position:fixed; inset:0; z-index:9999; background:var(--ink); overflow-y:auto;">
+<div class="progress active"><div class="fill" id="progressFill"></div></div>
+<div class="hud active">
+<div class="rec"><span class="dot"></span> LIVE DEMO</div>
+<div class="label" id="sceneLabel">Login Gate</div>
+<div class="time" id="timeDisplay">0:00 / 1:00</div>
+</div>
+<!-- SCENE 1: LOGIN GATE -->
+<div class="gate" id="sec-gate" style="min-height:100vh;">
+<div class="gate-visual" style="background-image:url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+<div class="gate-form-wrap">
+<div class="gate-card">
+<h1>Welcome to <span>Our Day</span></h1>
+<p class="sub">A private celebration. Please enter your invitation code below.</p>
+<div class="field">
+<label>Invitation Code</label>
+<input type="text" id="demoCodeInput" placeholder="e.g. DCD-A3B9" readonly>
+</div>
+<button class="btn-gold" id="demoEnterBtn">Enter the Celebration</button>
+<div class="divider">OR</div>
+<button class="btn-ghost" onclick="closeDemo()">Exit Demo</button>
+<div class="gate-foot">By entering, you agree to keep this celebration a private affair.</div>
+</div>
+<div class="code-hint">Code: DCD-A3B9</div>
+</div>
+</div>
+<!-- SCENE 2: HERO -->
+<section class="hero" id="sec-hero" style="min-height:100vh;">
+<div class="hero-bg" style="background-image:url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=2000')"></div>
+<canvas id="demoParticles"></canvas>
+<div class="hero-content">
+<div class="hero-eyebrow eyebrow">Together with their families</div>
+<h1 class="hero-names" id="demoHeroNames"></h1>
+<div class="hero-date"><span class="bar"></span>Saturday, the Thirty-First of January, 2026<span class="bar"></span></div>
+<div class="countdown">
+<div class="cd-box"><div class="cd-num" id="demo-cd-d">42</div><div class="cd-lbl">Days</div></div>
+<div class="cd-box"><div class="cd-num" id="demo-cd-h">08</div><div class="cd-lbl">Hours</div></div>
+<div class="cd-box"><div class="cd-num" id="demo-cd-m">24</div><div class="cd-lbl">Minutes</div></div>
+<div class="cd-box"><div class="cd-num" id="demo-cd-s">16</div><div class="cd-lbl">Seconds</div></div>
+</div>
+</div>
+<div class="scroll-ind">Scroll to begin</div>
+</section>
+<!-- SCENE 3: SLIDESHOW -->
+<section class="sec" id="sec-slideshow">
+<div class="sec-head reveal"><div class="eyebrow">Captured Moments</div><h2>A Cinematic <em>Journey</em></h2><div class="ornament">✦</div></div>
+<div class="slideshow reveal" id="demoSlideshowEl"></div>
+</section>
+<!-- SCENE 4: STORY -->
+<section class="sec" id="sec-story">
+<div class="sec-head reveal"><div class="eyebrow">Chapter One</div><h2>Our <em>Love Story</em></h2><div class="ornament">✦</div></div>
+<div class="timeline">
+<div class="tl-item reveal">
+<div class="tl-content"><div class="tl-year">2021</div><h3>Where It Began</h3><p>A chance meeting, a shared laugh, and the quiet certainty that something extraordinary had just begun.</p></div>
+<div class="tl-dot"></div>
+<div class="tl-img"><img src="https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-content"><div class="tl-year">2023</div><h3>The First Journey</h3><p>Mountains, midnight conversations, and the kind of silence only two people who truly understand each other can share.</p></div>
+<div class="tl-dot"></div>
+<div class="tl-img"><img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-content"><div class="tl-year">2025</div><h3>The Question</h3><p>Under a sky full of stars, with a ring and a promise — she said yes. We said always.</p></div>
+<div class="tl-dot"></div>
+<div class="tl-img"><img src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
+</div>
+</div>
+</section>
+<!-- SCENE 5: DETAILS -->
+<section class="sec" id="sec-details">
+<div class="sec-head reveal"><div class="eyebrow">The Celebration</div><h2>Event <em>Details</em></h2><div class="ornament">✦</div></div>
+<div class="details-grid">
+<div class="detail-card reveal"><div class="detail-icon">✦</div><h3>The Date</h3><p>Saturday, January 31st, 2026</p><span class="hl">5:00 PM Onwards</span></div>
+<div class="detail-card reveal"><div class="detail-icon">❖</div><h3>The Venue</h3><p>The Grand Palace Estate</p><span class="hl">Udaipur, Rajasthan</span><a href="#" class="map-link">Get Directions ↗</a></div>
+<div class="detail-card reveal"><div class="detail-icon">✧</div><h3>Dress Code</h3><p>Black Tie & Traditional Elegance</p><span class="hl">Champagne · Ivory · Gold</span></div>
+<div class="detail-card reveal"><div class="detail-icon">🎩</div><h3>Hosted By</h3><p>The Sharma & Verma Families</p><span class="hl">With Love</span></div>
+</div>
+<div class="schedule reveal">
+<div class="sec-head" style="margin-top:80px;margin-bottom:40px"><div class="eyebrow">The Evening</div><h2 style="font-size:2rem">Schedule of <em>Events</em></h2></div>
+<div class="sch-row"><div class="sch-time">4:00 PM</div><div class="sch-event">Guest Arrival & Welcome Drinks</div><div class="sch-loc">The Courtyard</div></div>
+<div class="sch-row"><div class="sch-time">5:00 PM</div><div class="sch-event">The Wedding Ceremony</div><div class="sch-loc">The Garden Pavilion</div></div>
+<div class="sch-row"><div class="sch-time">6:30 PM</div><div class="sch-event">Cocktails & Photographs</div><div class="sch-loc">The Terrace</div></div>
+<div class="sch-row"><div class="sch-time">8:00 PM</div><div class="sch-event">Grand Dinner & Toasts</div><div class="sch-loc">The Ballroom</div></div>
+<div class="sch-row"><div class="sch-time">10:00 PM</div><div class="sch-event">Dance & Celebration</div><div class="sch-loc">The Ballroom</div></div>
+</div>
+</section>
+<!-- SCENE 6: GALLERY -->
+<section class="sec" id="sec-gallery">
+<div class="sec-head reveal"><div class="eyebrow">Moments</div><h2>Photo <em>Gallery</em></h2><div class="ornament">✦</div></div>
+<div class="gallery reveal" id="demoGalleryGrid"></div>
+</section>
+<!-- SCENE 7: RSVP -->
+<section class="sec" id="sec-rsvp">
+<div class="sec-head reveal"><div class="eyebrow">Your Presence</div><h2>Kindly <em>Respond</em></h2><div class="ornament">✦</div></div>
+<div class="rsvp-wrap reveal">
+<div class="rsvp-card">
+<div class="field"><label>Full Name</label><input type="text" value="Arya Sharma" readonly></div>
+<div class="field-row">
+<div class="field"><label>Will you attend?</label><select><option>Joyfully Accept</option></select></div>
+<div class="field"><label>Number of Guests</label><select><option>2 Guests</option></select></div>
+</div>
+<div class="field"><label>A Note for the Hosts</label><textarea readonly>Cannot wait to celebrate with you both! 💛</textarea></div>
+<button class="btn-gold" id="demoSubmit">Send with Love</button>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="foot">
+<div class="foot-names">Deep & Chota Don</div>
+<div class="foot-date">31 · 01 · 2026 — Udaipur</div>
+<button class="share-btn">✦ Share this Invitation</button>
+<div class="foot-copy">CRAFTED WITH LOVE · MMXXVI</div>
+</footer>
+<!-- SUCCESS OVERLAY -->
+<div class="confirm-overlay" id="demoConfirmOverlay">
+<canvas id="demoConfetti"></canvas>
+<div class="confirm-card">
+<div class="confirm-icon">✓</div>
+<h2>Thank <em>You</em></h2>
+<p>Dear Arya, your joyfully accepted response has been received. We can't wait to celebrate with you.</p>
+<div class="confirm-details">
+<div class="row"><span>Status</span><span>Attending</span></div>
+<div class="row"><span>Guests</span><span>2</span></div>
+<div class="row"><span>Your Note</span><span style="max-width:60%;text-align:right">"Cannot wait to celebrate with you both! 💛"</span></div>
+</div>
+<button class="btn-gold" id="demoCloseConfirm">Continue</button>
+</div>
+</div>
+</div>
+
 <script>
 /* ============================================================
 SUPABASE CONFIGURATION
@@ -909,99 +1009,35 @@ const { createClient } = window.supabase;
 const db = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
 
 /* ============================================================
-THEMES - 25 Designs per Event Type
+🎨 25 PREMIUM THEME DESIGNS
 ============================================================ */
-const THEMES = {
-'Wedding': [
-{ id:'w01', name:'Royal Gold', primary:'#D4AF37', accent:'#F5E6C8', bg:'#0B0B0F', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#D4AF37 0%,#F5E6C8 50%,#D4AF37 100%)' },
-{ id:'w02', name:'Blush Romance', primary:'#E8B4B8', accent:'#FFF0F3', bg:'#2A1A1C', font:'Dancing Script', gradient:'linear-gradient(135deg,#E8B4B8,#FFF0F3)' },
-{ id:'w03', name:'Emerald Elegance', primary:'#50C878', accent:'#D4F1D4', bg:'#0A1F14', font:'Playfair Display', gradient:'linear-gradient(135deg,#50C878,#D4F1D4)' },
-{ id:'w04', name:'Midnight Sapphire', primary:'#4169E1', accent:'#B8D4FF', bg:'#0A0F1F', font:'Cinzel', gradient:'linear-gradient(135deg,#4169E1,#B8D4FF)' },
-{ id:'w05', name:'Rose Petal', primary:'#FF6B9D', accent:'#FFE5EC', bg:'#1F0A14', font:'Great Vibes', gradient:'linear-gradient(135deg,#FF6B9D,#FFE5EC)' },
-{ id:'w06', name:'Ivory Classic', primary:'#FFFFF0', accent:'#F5F5DC', bg:'#1A1A1A', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#FFFFF0,#F5F5DC)' },
-{ id:'w07', name:'Burgundy Royal', primary:'#800020', accent:'#E8B4B8', bg:'#1A0508', font:'Playfair Display', gradient:'linear-gradient(135deg,#800020,#E8B4B8)' },
-{ id:'w08', name:'Lavender Dream', primary:'#B57EDC', accent:'#E6E6FA', bg:'#1A0F24', font:'Dancing Script', gradient:'linear-gradient(135deg,#B57EDC,#E6E6FA)' },
-{ id:'w09', name:'Copper Vintage', primary:'#B87333', accent:'#F4D7B8', bg:'#1A1008', font:'Cinzel', gradient:'linear-gradient(135deg,#B87333,#F4D7B8)' },
-{ id:'w10', name:'Pearl White', primary:'#F0EAD6', accent:'#FFFFFF', bg:'#0F0F0F', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#F0EAD6,#FFFFFF)' },
-{ id:'w11', name:'Teal Majesty', primary:'#008080', accent:'#B2DFDB', bg:'#001A1A', font:'Playfair Display', gradient:'linear-gradient(135deg,#008080,#B2DFDB)' },
-{ id:'w12', name:'Sunset Amber', primary:'#FFBF00', accent:'#FFE5B4', bg:'#1A1000', font:'Great Vibes', gradient:'linear-gradient(135deg,#FFBF00,#FFE5B4)' },
-{ id:'w13', name:'Plum Luxury', primary:'#8E4585', accent:'#DDA0DD', bg:'#1A0A18', font:'Dancing Script', gradient:'linear-gradient(135deg,#8E4585,#DDA0DD)' },
-{ id:'w14', name:'Silver Mist', primary:'#C0C0C0', accent:'#E8E8E8', bg:'#141414', font:'Cinzel', gradient:'linear-gradient(135deg,#C0C0C0,#E8E8E8)' },
-{ id:'w15', name:'Coral Reef', primary:'#FF7F50', accent:'#FFDAB9', bg:'#1A0F08', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#FF7F50,#FFDAB9)' },
-{ id:'w16', name:'Olive Heritage', primary:'#808000', accent:'#E8E8B4', bg:'#141408', font:'Playfair Display', gradient:'linear-gradient(135deg,#808000,#E8E8B4)' },
-{ id:'w17', name:'Ruby Passion', primary:'#E0115F', accent:'#FFB3C6', bg:'#1A050D', font:'Great Vibes', gradient:'linear-gradient(135deg,#E0115F,#FFB3C6)' },
-{ id:'w18', name:'Sage Garden', primary:'#9DC183', accent:'#E8F5E0', bg:'#0F1A0A', font:'Dancing Script', gradient:'linear-gradient(135deg,#9DC183,#E8F5E0)' },
-{ id:'w19', name:'Champagne Glow', primary:'#F7E7CE', accent:'#FFF8E7', bg:'#1A1508', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#F7E7CE,#FFF8E7)' },
-{ id:'w20', name:'Navy Tradition', primary:'#000080', accent:'#B8C6DB', bg:'#05051A', font:'Cinzel', gradient:'linear-gradient(135deg,#000080,#B8C6DB)' },
-{ id:'w21', name:'Peach Blossom', primary:'#FFCBA4', accent:'#FFE5D4', bg:'#1A100A', font:'Dancing Script', gradient:'linear-gradient(135deg,#FFCBA4,#FFE5D4)' },
-{ id:'w22', name:'Majestic Purple', primary:'#6A0DAD', accent:'#D8B4FE', bg:'#14051F', font:'Playfair Display', gradient:'linear-gradient(135deg,#6A0DAD,#D8B4FE)' },
-{ id:'w23', name:'Bronze Age', primary:'#CD7F32', accent:'#E8C896', bg:'#1A0F05', font:'Cinzel', gradient:'linear-gradient(135deg,#CD7F32,#E8C896)' },
-{ id:'w24', name:'Arctic Blue', primary:'#71A6D2', accent:'#D4E6F1', bg:'#0A141F', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#71A6D2,#D4E6F1)' },
-{ id:'w25', name:'Golden Hour', primary:'#FFD700', accent:'#FFF4B8', bg:'#1A1500', font:'Great Vibes', gradient:'linear-gradient(135deg,#FFD700,#FFF4B8)' }
-],
-'Birthday': [
-{ id:'b01', name:'Neon Party', primary:'#FF00FF', accent:'#FFB3FF', bg:'#1A001A', font:'Poppins', gradient:'linear-gradient(135deg,#FF00FF,#FFB3FF)' },
-{ id:'b02', name:'Rainbow Joy', primary:'#FF6B6B', accent:'#FFE5E5', bg:'#1A0A0A', font:'Poppins', gradient:'linear-gradient(135deg,#FF6B6B,#FFD93D,#6BCB77,#4D96FF,#9B59B6)' },
-{ id:'b03', name:'Candy Pink', primary:'#FF69B4', accent:'#FFE5F1', bg:'#1F0A14', font:'Dancing Script', gradient:'linear-gradient(135deg,#FF69B4,#FFE5F1)' },
-{ id:'b04', name:'Galaxy Night', primary:'#9B59B6', accent:'#D4A5E8', bg:'#0A0514', font:'Poppins', gradient:'linear-gradient(135deg,#0A0514,#9B59B6)' },
-{ id:'b05', name:'Tropical Vibes', primary:'#00CED1', accent:'#B2F0F0', bg:'#001A1A', font:'Poppins', gradient:'linear-gradient(135deg,#00CED1,#FFD700)' },
-{ id:'b06', name:'Sunset Fiesta', primary:'#FF4500', accent:'#FFD4B8', bg:'#1A0A00', font:'Poppins', gradient:'linear-gradient(135deg,#FF4500,#FFD700)' },
-{ id:'b07', name:'Mint Fresh', primary:'#98FF98', accent:'#E5FFE5', bg:'#0A1A0A', font:'Poppins', gradient:'linear-gradient(135deg,#98FF98,#E5FFE5)' },
-{ id:'b08', name:'Royal Blue', primary:'#4169E1', accent:'#B8D4FF', bg:'#050A1A', font:'Poppins', gradient:'linear-gradient(135deg,#4169E1,#B8D4FF)' },
-{ id:'b09', name:'Gold Sparkle', primary:'#FFD700', accent:'#FFF4B8', bg:'#1A1500', font:'Poppins', gradient:'linear-gradient(135deg,#FFD700,#FFF4B8)' },
-{ id:'b10', name:'Cherry Red', primary:'#DC143C', accent:'#FFB3C1', bg:'#1A0508', font:'Poppins', gradient:'linear-gradient(135deg,#DC143C,#FFB3C1)' },
-{ id:'b11', name:'Ocean Breeze', primary:'#00BFFF', accent:'#B8E8FF', bg:'#00141A', font:'Poppins', gradient:'linear-gradient(135deg,#00BFFF,#B8E8FF)' },
-{ id:'b12', name:'Lavender Fields', primary:'#E6E6FA', accent:'#F8F8FF', bg:'#14101A', font:'Dancing Script', gradient:'linear-gradient(135deg,#E6E6FA,#F8F8FF)' },
-{ id:'b13', name:'Sunshine Yellow', primary:'#FFEB3B', accent:'#FFF9C4', bg:'#1A1800', font:'Poppins', gradient:'linear-gradient(135deg,#FFEB3B,#FFF9C4)' },
-{ id:'b14', name:'Deep Emerald', primary:'#50C878', accent:'#D4F1D4', bg:'#0A1F14', font:'Poppins', gradient:'linear-gradient(135deg,#50C878,#D4F1D4)' },
-{ id:'b15', name:'Retro Orange', primary:'#FF8C00', accent:'#FFD4A3', bg:'#1A0F00', font:'Poppins', gradient:'linear-gradient(135deg,#FF8C00,#FFD4A3)' },
-{ id:'b16', name:'Cotton Candy', primary:'#FFB6C1', accent:'#FFF0F5', bg:'#1A0F14', font:'Dancing Script', gradient:'linear-gradient(135deg,#FFB6C1,#FFF0F5)' },
-{ id:'b17', name:'Electric Purple', primary:'#BF00FF', accent:'#E5B3FF', bg:'#14001A', font:'Poppins', gradient:'linear-gradient(135deg,#BF00FF,#E5B3FF)' },
-{ id:'b18', name:'Lime Zest', primary:'#BFFF00', accent:'#E5FFB3', bg:'#141A00', font:'Poppins', gradient:'linear-gradient(135deg,#BFFF00,#E5FFB3)' },
-{ id:'b19', name:'Rose Gold', primary:'#B76E79', accent:'#F5D5DB', bg:'#1A0F10', font:'Dancing Script', gradient:'linear-gradient(135deg,#B76E79,#F5D5DB)' },
-{ id:'b20', name:'Midnight Black', primary:'#FFFFFF', accent:'#C0C0C0', bg:'#000000', font:'Poppins', gradient:'linear-gradient(135deg,#000000,#333333)' },
-{ id:'b21', name:'Peach Sorbet', primary:'#FFCBA4', accent:'#FFE5D4', bg:'#1A100A', font:'Dancing Script', gradient:'linear-gradient(135deg,#FFCBA4,#FFE5D4)' },
-{ id:'b22', name:'Berry Blast', primary:'#8E4585', accent:'#DDA0DD', bg:'#1A0A18', font:'Poppins', gradient:'linear-gradient(135deg,#8E4585,#DDA0DD)' },
-{ id:'b23', name:'Sky High', primary:'#87CEEB', accent:'#E0F6FF', bg:'#0A141A', font:'Poppins', gradient:'linear-gradient(135deg,#87CEEB,#E0F6FF)' },
-{ id:'b24', name:'Caramel Dream', primary:'#C68E5B', accent:'#F4D7B8', bg:'#1A1008', font:'Dancing Script', gradient:'linear-gradient(135deg,#C68E5B,#F4D7B8)' },
-{ id:'b25', name:'Fuchsia Pop', primary:'#FF00FF', accent:'#FFB3FF', bg:'#1A001A', font:'Poppins', gradient:'linear-gradient(135deg,#FF00FF,#FFB3FF)' }
-],
-'Engagement': [
-{ id:'e01', name:'Diamond Silver', primary:'#C0C0C0', accent:'#F0F0F0', bg:'#0F0F0F', font:'Cinzel', gradient:'linear-gradient(135deg,#C0C0C0,#F0F0F0)' },
-{ id:'e02', name:'Rose Promise', primary:'#E8B4B8', accent:'#FFF0F3', bg:'#2A1A1C', font:'Great Vibes', gradient:'linear-gradient(135deg,#E8B4B8,#FFF0F3)' },
-{ id:'e03', name:'Sapphire Love', primary:'#0F52BA', accent:'#B8D4FF', bg:'#050A1A', font:'Cinzel', gradient:'linear-gradient(135deg,#0F52BA,#B8D4FF)' },
-{ id:'e04', name:'Gold Bliss', primary:'#D4AF37', accent:'#F5E6C8', bg:'#0B0B0F', font:'Great Vibes', gradient:'linear-gradient(135deg,#D4AF37,#F5E6C8)' },
-{ id:'e05', name:'Blush Pink', primary:'#FFB6C1', accent:'#FFF0F5', bg:'#1A0F14', font:'Dancing Script', gradient:'linear-gradient(135deg,#FFB6C1,#FFF0F5)' },
-{ id:'e06', name:'Emerald Vow', primary:'#50C878', accent:'#D4F1D4', bg:'#0A1F14', font:'Cinzel', gradient:'linear-gradient(135deg,#50C878,#D4F1D4)' },
-{ id:'e07', name:'Pearl White', primary:'#F0EAD6', accent:'#FFFFFF', bg:'#0F0F0F', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#F0EAD6,#FFFFFF)' },
-{ id:'e08', name:'Ruby Heart', primary:'#E0115F', accent:'#FFB3C6', bg:'#1A050D', font:'Great Vibes', gradient:'linear-gradient(135deg,#E0115F,#FFB3C6)' },
-{ id:'e09', name:'Lavender Love', primary:'#B57EDC', accent:'#E6E6FA', bg:'#1A0F24', font:'Dancing Script', gradient:'linear-gradient(135deg,#B57EDC,#E6E6FA)' },
-{ id:'e10', name:'Champagne Toast', primary:'#F7E7CE', accent:'#FFF8E7', bg:'#1A1508', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#F7E7CE,#FFF8E7)' },
-{ id:'e11', name:'Majestic Purple', primary:'#6A0DAD', accent:'#D8B4FE', bg:'#14051F', font:'Cinzel', gradient:'linear-gradient(135deg,#6A0DAD,#D8B4FE)' },
-{ id:'e12', name:'Copper Ring', primary:'#B87333', accent:'#F4D7B8', bg:'#1A1008', font:'Cinzel', gradient:'linear-gradient(135deg,#B87333,#F4D7B8)' },
-{ id:'e13', name:'Teal Promise', primary:'#008080', accent:'#B2DFDB', bg:'#001A1A', font:'Playfair Display', gradient:'linear-gradient(135deg,#008080,#B2DFDB)' },
-{ id:'e14', name:'Peach Blush', primary:'#FFCBA4', accent:'#FFE5D4', bg:'#1A100A', font:'Dancing Script', gradient:'linear-gradient(135deg,#FFCBA4,#FFE5D4)' },
-{ id:'e15', name:'Burgundy Vow', primary:'#800020', accent:'#E8B4B8', bg:'#1A0508', font:'Playfair Display', gradient:'linear-gradient(135deg,#800020,#E8B4B8)' },
-{ id:'e16', name:'Arctic Silver', primary:'#71A6D2', accent:'#D4E6F1', bg:'#0A141F', font:'Cinzel', gradient:'linear-gradient(135deg,#71A6D2,#D4E6F1)' },
-{ id:'e17', name:'Coral Sunset', primary:'#FF7F50', accent:'#FFDAB9', bg:'#1A0F08', font:'Great Vibes', gradient:'linear-gradient(135deg,#FF7F50,#FFDAB9)' },
-{ id:'e18', name:'Sage Vow', primary:'#9DC183', accent:'#E8F5E0', bg:'#0F1A0A', font:'Dancing Script', gradient:'linear-gradient(135deg,#9DC183,#E8F5E0)' },
-{ id:'e19', name:'Plum Romance', primary:'#8E4585', accent:'#DDA0DD', bg:'#1A0A18', font:'Great Vibes', gradient:'linear-gradient(135deg,#8E4585,#DDA0DD)' },
-{ id:'e20', name:'Ivory Dream', primary:'#FFFFF0', accent:'#F5F5DC', bg:'#1A1A1A', font:'Cormorant Garamond', gradient:'linear-gradient(135deg,#FFFFF0,#F5F5DC)' },
-{ id:'e21', name:'Bronze Promise', primary:'#CD7F32', accent:'#E8C896', bg:'#1A0F05', font:'Cinzel', gradient:'linear-gradient(135deg,#CD7F32,#E8C896)' },
-{ id:'e22', name:'Navy Commitment', primary:'#000080', accent:'#B8C6DB', bg:'#05051A', font:'Cinzel', gradient:'linear-gradient(135deg,#000080,#B8C6DB)' },
-{ id:'e23', name:'Sunset Amber', primary:'#FFBF00', accent:'#FFE5B4', bg:'#1A1000', font:'Great Vibes', gradient:'linear-gradient(135deg,#FFBF00,#FFE5B4)' },
-{ id:'e24', name:'Olive Heritage', primary:'#808000', accent:'#E8E8B4', bg:'#141408', font:'Playfair Display', gradient:'linear-gradient(135deg,#808000,#E8E8B4)' },
-{ id:'e25', name:'Golden Hour', primary:'#FFD700', accent:'#FFF4B8', bg:'#1A1500', font:'Great Vibes', gradient:'linear-gradient(135deg,#FFD700,#FFF4B8)' }
-]
-};
-// Generate themes for other event types by reusing palettes
-['Anniversary','Baby Shower','Bridal Shower','Naming Ceremony','Religious Ceremony','Graduation','Retirement','Housewarming','Reunion','Farewell','Welcome Party','Dinner Party','Theme Party','Pool Party','Corporate Event','Conference','Workshop','Product Launch','Award Ceremony','Concert','Charity Gala','Memorial','Custom'].forEach(type => {
-THEMES[type] = [...THEMES['Wedding']].map((t, i) => ({...t, id: type.substring(0,2).toLowerCase() + String(i+1).padStart(2,'0')}));
-});
-
-const DEVICE_RATE = 150; // ₹150 per device
-const BASE_DEVICES = 10;
-const UPGRADE_UNIT = 10; // multiplier unit
+const THEMES = [
+  { id: 'classic-gold', name: 'Classic Gold', emoji: '✨', bg: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', primary: '#D4AF37', secondary: '#F5E6C8', text: '#EDE8DD' },
+  { id: 'royal-maroon', name: 'Royal Maroon', emoji: '👑', bg: 'linear-gradient(135deg, #2D0A0A 0%, #4A1010 100%)', primary: '#C9A25C', secondary: '#E8D4A0', text: '#F5E6D0' },
+  { id: 'emerald-elegance', name: 'Emerald', emoji: '💚', bg: 'linear-gradient(135deg, #0A1F1A 0%, #0F3329 100%)', primary: '#50C878', secondary: '#A8E6C1', text: '#E8F5E9' },
+  { id: 'midnight-blue', name: 'Midnight', emoji: '🌙', bg: 'linear-gradient(135deg, #0A0F1F 0%, #152040 100%)', primary: '#6B8DD6', secondary: '#A8C0E8', text: '#E8EEF5' },
+  { id: 'rose-gold', name: 'Rose Gold', emoji: '🌹', bg: 'linear-gradient(135deg, #1F0F14 0%, #2D1520 100%)', primary: '#E8A5A5', secondary: '#F5D0C8', text: '#FDE8E0' },
+  { id: 'ivory-pearl', name: 'Ivory Pearl', emoji: '🤍', bg: 'linear-gradient(135deg, #F5F0E8 0%, #E8E0D0 100%)', primary: '#8B7355', secondary: '#A89070', text: '#3A2F20' },
+  { id: 'sapphire', name: 'Sapphire', emoji: '💎', bg: 'linear-gradient(135deg, #0A1530 0%, #152550 100%)', primary: '#4169E1', secondary: '#87CEEB', text: '#E8F0FF' },
+  { id: 'ruby-red', name: 'Ruby', emoji: '❤️', bg: 'linear-gradient(135deg, #1F0A0A 0%, #3A1010 100%)', primary: '#DC143C', secondary: '#F08080', text: '#FFE8E8' },
+  { id: 'bronze-antique', name: 'Bronze', emoji: '🏺', bg: 'linear-gradient(135deg, #1A1408 0%, #2A2010 100%)', primary: '#CD7F32', secondary: '#E8B878', text: '#F5E0C0' },
+  { id: 'silver-mist', name: 'Silver Mist', emoji: '🌫️', bg: 'linear-gradient(135deg, #1A1A1F 0%, #2A2A30 100%)', primary: '#C0C0C0', secondary: '#E0E0E0', text: '#F5F5F5' },
+  { id: 'champagne', name: 'Champagne', emoji: '🥂', bg: 'linear-gradient(135deg, #1F1A10 0%, #2D2518 100%)', primary: '#F7E7CE', secondary: '#FBF3E0', text: '#3A3020' },
+  { id: 'copper-glow', name: 'Copper', emoji: '🔶', bg: 'linear-gradient(135deg, #1A0F08 0%, #2A1810 100%)', primary: '#B87333', secondary: '#D4A574', text: '#F5E0C8' },
+  { id: 'teal-dream', name: 'Teal Dream', emoji: '🌊', bg: 'linear-gradient(135deg, #0A1F1F 0%, #103030 100%)', primary: '#20B2AA', secondary: '#7FDBDA', text: '#E0F5F5' },
+  { id: 'purple-reign', name: 'Purple Reign', emoji: '👑', bg: 'linear-gradient(135deg, #1A0A2E 0%, #2D1548 100%)', primary: '#9370DB', secondary: '#C8A8E8', text: '#F0E8F8' },
+  { id: 'coral-sunset', name: 'Coral Sunset', emoji: '🌅', bg: 'linear-gradient(135deg, #2D1510 0%, #4A2520 100%)', primary: '#FF7F50', secondary: '#FFB088', text: '#FFE8D8' },
+  { id: 'ocean-breeze', name: 'Ocean', emoji: '🐚', bg: 'linear-gradient(135deg, #0A1F2A 0%, #103040 100%)', primary: '#48D1CC', secondary: '#88E0E0', text: '#E0F5F8' },
+  { id: 'forest-green', name: 'Forest', emoji: '🌲', bg: 'linear-gradient(135deg, #0A1F0A 0%, #153015 100%)', primary: '#228B22', secondary: '#6BBF6B', text: '#E0F0E0' },
+  { id: 'sunset-orange', name: 'Sunset', emoji: '🧡', bg: 'linear-gradient(135deg, #2D1808 0%, #4A2810 100%)', primary: '#FF8C00', secondary: '#FFB84D', text: '#FFF0D8' },
+  { id: 'lavender-haze', name: 'Lavender', emoji: '💜', bg: 'linear-gradient(135deg, #1A1028 0%, #2A1840 100%)', primary: '#B19CD9', secondary: '#D4C5E8', text: '#F0E8F8' },
+  { id: 'charcoal-noir', name: 'Charcoal Noir', emoji: '🖤', bg: 'linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%)', primary: '#FFFFFF', secondary: '#C0C0C0', text: '#F5F5F5' },
+  { id: 'peach-blossom', name: 'Peach', emoji: '🌸', bg: 'linear-gradient(135deg, #2D1815 0%, #4A2820 100%)', primary: '#FFDAB9', secondary: '#FFE8CC', text: '#3A2820' },
+  { id: 'arctic-white', name: 'Arctic', emoji: '❄️', bg: 'linear-gradient(135deg, #E8F0F5 0%, #D0E0E8 100%)', primary: '#4682B4', secondary: '#87CEEB', text: '#1A2A3A' },
+  { id: 'golden-hour', name: 'Golden Hour', emoji: '🌇', bg: 'linear-gradient(135deg, #2D1F08 0%, #4A3010 100%)', primary: '#FFD700', secondary: '#FFE878', text: '#FFF5D0' },
+  { id: 'vintage-sepia', name: 'Vintage Sepia', emoji: '📜', bg: 'linear-gradient(135deg, #1F1810 0%, #302518 100%)', primary: '#D2B48C', secondary: '#E8D4B0', text: '#F5E8D0' },
+  { id: 'modern-minimal', name: 'Modern', emoji: '◼️', bg: 'linear-gradient(135deg, #FFFFFF 0%, #F0F0F0 100%)', primary: '#000000', secondary: '#333333', text: '#1A1A1A' }
+];
 
 /* ============================================================
 LOADING & TOAST HELPERS
@@ -1032,16 +1068,15 @@ LOADER
 ============================================================ */
 window.addEventListener('load', () => {
 setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1200);
-// Check for host view link
-const params = new URLSearchParams(window.location.search);
-const hostToken = params.get('host');
-if (hostToken) {
-loadHostView(hostToken);
-return;
-}
 const hash = window.location.hash.toLowerCase();
 if (hash === '#admin' || hash === '#admin-open' || hash === '#master') {
 setTimeout(() => { openAdminModal(); history.replaceState(null, '', window.location.pathname + window.location.search); }, 1500);
+}
+// Check for host view token
+const params = new URLSearchParams(window.location.search);
+const hostToken = params.get('host-view');
+if (hostToken) {
+loadHostView(hostToken);
 }
 });
 
@@ -1053,8 +1088,8 @@ let mx = 0, my = 0, rx = 0, ry = 0;
 document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px' });
 function animRing() { rx += (mx - rx) * .15; ry += (my - ry) * .15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing) }
 animRing();
-document.addEventListener('mouseover', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.sample-play-btn,.theme-card,.host-theme-card')) ring.classList.add('hover') });
-document.addEventListener('mouseout', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.sample-play-btn,.theme-card,.host-theme-card')) ring.classList.remove('hover') });
+document.addEventListener('mouseover', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.theme-card,.sample-play-btn')) ring.classList.add('hover') });
+document.addEventListener('mouseout', e => { if (e.target.closest('a,button,input,select,textarea,.gal-item,.inv-card,.file-upload,.slide-arrow,.theme-card,.sample-play-btn')) ring.classList.remove('hover') });
 
 /* ============================================================
 GOOGLE DRIVE URL PARSER
@@ -1123,7 +1158,7 @@ return;
 }
 const slidesHtml = slideImages.map((url, i) => `<div class="slide ${i === 0 ? 'active' : ''}" style="background-image:url('${parseDriveUrl(url)}')"></div>`).join('');
 const arrowsHtml = slideImages.length > 1 ? `<button class="slide-arrow prev" onclick="changeSlide(-1)">‹</button><button class="slide-arrow next" onclick="changeSlide(1)">›</button>` : '';
-el.innerHTML = slidesHtml + arrowsHtml + `<button class="slide-fullscreen" onclick="toggleFullscreen()">⛶</button>`;
+el.innerHTML = slidesHtml + arrowsHtml;
 startSlideshow();
 el.addEventListener('mouseenter', stopSlideshow);
 el.addEventListener('mouseleave', startSlideshow);
@@ -1132,57 +1167,17 @@ function changeSlide(dir) { slideIndex = (slideIndex + dir + slideImages.length)
 function updateSlides() { document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === slideIndex)); }
 function startSlideshow() { stopSlideshow(); if (slideImages.length > 1) slideInterval = setInterval(() => changeSlide(1), 5000); }
 function stopSlideshow() { if (slideInterval) { clearInterval(slideInterval); slideInterval = null } }
-function toggleFullscreen() { document.getElementById('slideshowEl').classList.toggle('fullscreen'); }
 
 /* ============================================================
-THEME SELECTOR
+📤 EVENT MESSAGE TEMPLATES (Plain Text Default + HTML)
 ============================================================ */
-function refreshThemeSelector() {
-const type = document.getElementById('inv-type').value;
-const themes = THEMES[type] || THEMES['Custom'];
-const grid = document.getElementById('themeGrid');
-const currentThemeId = document.getElementById('inv-theme-id').value;
-grid.innerHTML = themes.map(t => `
-<div class="theme-card ${t.id === currentThemeId ? 'selected' : ''}" data-theme-id="${t.id}" onclick="selectTheme('${t.id}')">
-<div class="theme-preview" style="background:${t.gradient};color:${t.bg}">
-<div class="tp-title" style="font-family:${t.font};color:${t.primary}">Your Names</div>
-<div class="tp-ornament" style="color:${t.primary}">✦</div>
-<div class="tp-sub" style="color:${t.primary}">Event Date</div>
-</div>
-<div class="theme-name">${t.name}</div>
-</div>
-`).join('');
-}
-function selectTheme(id) {
-document.getElementById('inv-theme-id').value = id;
-document.querySelectorAll('.theme-card').forEach(c => c.classList.toggle('selected', c.dataset.themeId === id));
-}
-
-/* ============================================================
-PRICING SUMMARY
-============================================================ */
-function updatePricingSummary() {
-const mult = parseInt(document.getElementById('inv-upgrade-mult').value) || 0;
-const upgradeDevices = mult * UPGRADE_UNIT;
-const upgradeCost = upgradeDevices * DEVICE_RATE;
-const totalDevices = BASE_DEVICES + upgradeDevices;
-document.getElementById('upgradeDevices').textContent = upgradeDevices;
-document.getElementById('ps-upgrade').textContent = `${upgradeDevices} Devices · ₹${upgradeCost.toLocaleString('en-IN')}`;
-document.getElementById('ps-total').textContent = totalDevices;
-}
-
-/* ============================================================
-EVENT MESSAGE TEMPLATES (Plain text + HTML + WhatsApp)
-============================================================ */
-const DEVICE_NOTICE_TEXT = "📱 Kindly Note: Please open this link in one device only per family.";
-const DEVICE_NOTICE_ITALIC_BOLD = "<em><strong>📱 Kindly Note: Please open this link in one device only per family.</strong></em>";
-
 function getEventMessage(inv, format = 'plain') {
 const d = new Date(inv.event_date + 'T' + inv.event_time);
 const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 const timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 let baseUrl = window.location.origin + window.location.pathname;
 if (window.location.protocol === 'file:') baseUrl = '[Your Deployed Website Link]';
+
 const eventStyles = {
 'Wedding': { emoji: '💍', opener: 'Together with their families, we joyfully invite you to celebrate the union of', closing: 'Your presence would mean the world to us as we begin our forever.' },
 'Engagement': { emoji: '💎', opener: 'With thrilled hearts, we invite you to celebrate our engagement —', closing: 'Join us as we take this beautiful step towards forever.' },
@@ -1195,17 +1190,37 @@ const eventStyles = {
 'Custom': { emoji: '✨', opener: 'You are warmly invited to a special celebration hosted by', closing: 'We would be honored by your presence.' }
 };
 const style = eventStyles[inv.type] || eventStyles['Custom'];
-const bold = (t) => format === 'whatsapp' ? `*${t}*` : (format === 'email' ? `<b>${t}</b>` : t);
-const italic = (t) => format === 'whatsapp' ? `_${t}_` : (format === 'email' ? `<i>${t}</i>` : t);
-const italicBold = (t) => format === 'whatsapp' ? `_*${t}*_` : (format === 'email' ? `<i><b>${t}</b></i>` : t);
-const nl = format === 'email' ? '<br>' : '\n';
-const sep = format === 'email' ? '<hr style="border:none;border-top:1px solid #D4AF37;margin:15px 0">' : '──────────────';
 
-// PLAIN TEXT FORMAT (default for email)
-if (format === 'plain' || format === 'email') {
+const deviceNote = "Please open this link in one device only per family.";
+
+// PLAIN TEXT FORMAT (default for email body)
+if (format === 'plain' || format === 'whatsapp') {
+const bold = (t) => format === 'whatsapp' ? `*${t}*` : t;
+const italic = (t) => format === 'whatsapp' ? `_${t}_` : t;
+const nl = '\n';
+const sep = '──────────────';
+
 let msg = '';
-if (format === 'email') {
-msg = `<div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;padding:30px;background:#0B0B0F;color:#EDE8DD;border-radius:15px">`;
+msg += `${style.emoji} ${bold(inv.type.toUpperCase())} ${style.emoji}${nl}${nl}`;
+msg += `${italic(style.opener)}${nl}${bold(inv.names)}${nl}${nl}${sep}${nl}${nl}`;
+msg += `📅 ${bold('Date:')} ${dateStr}${nl}🕐 ${bold('Time:')} ${timeStr}${nl}📍 ${bold('Venue:')} ${inv.venue}${nl}`;
+if (inv.location) msg += `   ${inv.location}${nl}`;
+if (inv.dress_code) msg += `👔 ${bold('Dress Code:')} ${inv.dress_code}${nl}`;
+if (inv.host) msg += `🎩 ${bold('Hosted by:')} ${inv.host}${nl}`;
+msg += `${nl}${sep}${nl}${nl}`;
+if (inv.map_link) msg += `📍 ${bold('Location:')} ${inv.map_link}${nl}${nl}`;
+msg += `${bold('🔑 YOUR INVITATION CODE:')}${nl}${bold(inv.code)}${nl}${nl}`;
+msg += `${bold('🔗 View Invitation:')}${nl}${baseUrl}${nl}${nl}`;
+msg += `${italic('How to access:')}${nl}1. Open the link above${nl}2. Enter your invitation code${nl}3. View your exclusive invitation${nl}${nl}`;
+// Bold + italic device note
+msg += `${bold(italic(deviceNote))}${nl}${nl}`;
+msg += `${italic(style.closing)}${nl}${nl}✨ ✨ ✨`;
+return msg;
+}
+
+// HTML FORMAT (for copying)
+if (format === 'html') {
+let msg = `<div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;padding:30px;background:#0B0B0F;color:#EDE8DD;border-radius:15px">`;
 msg += `<div style="text-align:center;margin-bottom:25px"><div style="font-size:2.5rem">${style.emoji}</div><div style="font-size:.75rem;letter-spacing:.3em;color:#D4AF37;text-transform:uppercase;margin-top:10px">${inv.type}</div></div>`;
 msg += `<div style="text-align:center;margin-bottom:25px"><div style="font-size:1.1rem;color:#F5E6C8">${style.opener}</div><div style="font-size:2rem;color:#D4AF37;font-family:Dancing Script,cursive;margin:15px 0">${inv.names}</div></div>`;
 msg += `<div style="background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:20px;margin:20px 0">`;
@@ -1222,45 +1237,43 @@ msg += `<div style="font-size:2rem;color:#D4AF37;font-family:monospace;letter-sp
 msg += `<div style="font-size:.85rem;color:#EDE8DD">Visit: <a href="${baseUrl}" style="color:#D4AF37">${baseUrl}</a></div>`;
 msg += `<div style="font-size:.8rem;color:#9A958A;margin-top:10px">1. Open the link above<br>2. Enter your code to view the invitation</div>`;
 msg += `</div>`;
+// Bold + italic device note
+msg += `<div style="text-align:center;margin:20px 0;padding:15px;background:rgba(212,175,55,.08);border-radius:8px"><b><i style="color:#F5E6C8">${deviceNote}</i></b></div>`;
 msg += `<div style="text-align:center;font-style:italic;color:#F5E6C8;margin:25px 0">${style.closing}</div>`;
-msg += `<div style="text-align:center;margin-top:20px;padding:15px;background:rgba(212,175,55,.08);border:1px dashed rgba(212,175,55,.3);border-radius:10px">${DEVICE_NOTICE_ITALIC_BOLD}</div>`;
 msg += `</div>`;
 return msg;
 }
-// Plain text
-msg += `${style.emoji} ${inv.type.toUpperCase()} ${style.emoji}\n\n`;
-msg += `${style.opener}\n${inv.names}\n\n${sep}\n\n`;
-msg += `📅 Date: ${dateStr}\n🕐 Time: ${timeStr}\n📍 Venue: ${inv.venue}\n`;
-if (inv.location) msg += `   ${inv.location}\n`;
-if (inv.dress_code) msg += `👔 Dress Code: ${inv.dress_code}\n`;
-if (inv.host) msg += `🎩 Hosted by: ${inv.host}\n`;
-msg += `\n${sep}\n\n`;
-if (inv.map_link) msg += `📍 Location: ${inv.map_link}\n\n`;
-msg += `🔑 YOUR INVITATION CODE:\n${inv.code}\n\n`;
-msg += `🔗 View Invitation:\n${baseUrl}\n\n`;
-msg += `How to access:\n1. Open the link above\n2. Enter your invitation code\n3. View your exclusive invitation\n\n`;
-msg += `${style.closing}\n\n`;
-msg += `${DEVICE_NOTICE_TEXT}\n\n✨ ✨ ✨`;
-return msg;
+return '';
 }
 
-// WHATSAPP FORMAT
-let msg = '';
-msg += `${style.emoji} ${bold(inv.type.toUpperCase())} ${style.emoji}\n\n`;
-msg += `${italic(style.opener)}\n${bold(inv.names)}\n\n${sep}\n\n`;
-msg += `📅 ${bold('Date:')} ${dateStr}\n🕐 ${bold('Time:')} ${timeStr}\n📍 ${bold('Venue:')} ${inv.venue}\n`;
-if (inv.location) msg += `   ${inv.location}\n`;
-if (inv.dress_code) msg += `👔 ${bold('Dress Code:')} ${inv.dress_code}\n`;
-if (inv.host) msg += `🎩 ${bold('Hosted by:')} ${inv.host}\n`;
-msg += `\n${sep}\n\n`;
-if (inv.map_link) msg += `📍 ${bold('Location:')} ${inv.map_link}\n\n`;
-msg += `${bold('🔑 YOUR INVITATION CODE:')}\n${bold(inv.code)}\n\n`;
-msg += `${bold('🔗 View Invitation:')}\n${baseUrl}\n\n`;
-msg += `${italic('How to access:')}\n1. Open the link above\n2. Enter your invitation code\n3. View your exclusive invitation\n\n`;
-msg += `${italic(style.closing)}\n\n`;
-msg += `${italicBold('📱 Kindly Note: Please open this link in one device only per family.')}\n\n`;
-msg += `✨ ✨ ✨`;
-return msg;
+/* ============================================================
+🎨 THEME SELECTOR RENDER
+============================================================ */
+function renderThemeGrid(containerId, selectedTheme, isHostView = false) {
+const container = document.getElementById(containerId);
+if (!container) return;
+container.innerHTML = THEMES.map(theme => `
+<div class="theme-card ${theme.id === selectedTheme ? 'selected' : ''}"
+     data-theme-id="${theme.id}"
+     onclick="selectTheme('${containerId}', '${theme.id}', ${isHostView})"
+     style="background:${theme.bg}">
+<div class="theme-preview" style="background:${theme.bg}"></div>
+<div style="font-size:1.5rem;margin-bottom:5px">${theme.emoji}</div>
+<div class="theme-name" style="color:${theme.secondary}">${theme.name}</div>
+</div>
+`).join('');
+}
+
+function selectTheme(containerId, themeId, isHostView = false) {
+const container = document.getElementById(containerId);
+container.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
+container.querySelector(`[data-theme-id="${themeId}"]`).classList.add('selected');
+
+if (isHostView) {
+window.hostSelectedTheme = themeId;
+} else {
+document.getElementById('inv-design-theme').value = themeId;
+}
 }
 
 /* ============================================================
@@ -1272,6 +1285,13 @@ let showAllImages = false;
 async function renderSite(inv) {
 currentInv = inv;
 showAllImages = false;
+
+// Apply theme
+const theme = THEMES.find(t => t.id === inv.design_theme) || THEMES[0];
+document.documentElement.style.setProperty('--gold', theme.primary);
+document.documentElement.style.setProperty('--gold-soft', theme.secondary);
+document.documentElement.style.setProperty('--text', theme.text);
+
 document.getElementById('siteLogo').textContent = inv.names;
 document.getElementById('heroBg').style.backgroundImage = `url('${parseDriveUrl(inv.hero_image)}')`;
 document.getElementById('heroEyebrow').textContent = `A ${inv.type} Celebration`;
@@ -1287,6 +1307,7 @@ currentEventDate = d.getTime();
 const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 document.getElementById('heroDate').innerHTML = `<span class="bar"></span>${dateStr}<span class="bar"></span>`;
 updateCD();
+
 const [galleryRes, storyRes, schedRes] = await Promise.all([
 db.from('gallery_images').select('*').eq('invitation_id', inv.id).order('sort_order'),
 db.from('timeline_stories').select('*').eq('invitation_id', inv.id).order('sort_order'),
@@ -1295,6 +1316,7 @@ db.from('event_schedules').select('*').eq('invitation_id', inv.id).order('sort_o
 allGalleryImages = (galleryRes.data || []).map(g => g.image_url);
 const story = storyRes.data || [];
 const schedule = schedRes.data || [];
+
 const slideshowSection = document.getElementById('slideshow');
 if (allGalleryImages.length === 0) {
 slideshowSection.innerHTML = '<div class="no-images-msg">No slideshow images available</div>';
@@ -1302,6 +1324,7 @@ slideshowSection.innerHTML = '<div class="no-images-msg">No slideshow images ava
 slideshowSection.style.display = 'block';
 initSlideshow(allGalleryImages);
 }
+
 const storySection = document.getElementById('story');
 if (story.length === 0) {
 storySection.innerHTML = '<div class="no-images-msg">No story entries yet</div>';
@@ -1315,6 +1338,7 @@ document.getElementById('timeline').innerHTML = story.map(s => `
 </div>
 `).join('');
 }
+
 document.getElementById('detailsGrid').innerHTML = `
 <div class="detail-card reveal"><div class="detail-icon">✦</div><h3>The Date</h3><p>${dateStr}</p><span class="hl">${inv.event_time}</span></div>
 <div class="detail-card reveal">
@@ -1324,16 +1348,19 @@ ${inv.map_link ? `<a href="${inv.map_link}" target="_blank" class="map-link">Get
 <div class="detail-card reveal"><div class="detail-icon">✧</div><h3>Dress Code</h3><p>${inv.dress_code || 'As you wish'}</p></div>
 ${inv.host ? `<div class="detail-card reveal"><div class="detail-icon">🎩</div><h3>Hosted By</h3><p>${inv.host}</p></div>` : ''}
 `;
+
 const sch = document.getElementById('schedule');
 if (schedule.length) {
 sch.innerHTML = `<div class="sec-head" style="margin-top:80px;margin-bottom:40px"><div class="eyebrow">The Evening</div><h2 style="font-size:2rem">Schedule of <em>Events</em></h2></div>` +
 schedule.map(s => `<div class="sch-row"><div class="sch-time">${s.time_slot}</div><div class="sch-event">${s.activity}</div><div class="sch-loc">${s.location || ''}</div></div>`).join('');
 sch.style.display = 'block';
 } else sch.style.display = 'none';
+
 const vidSec = document.getElementById('videoSection');
 if (inv.video_url && inv.video_url.includes('catbox.moe')) {
 vidSec.innerHTML = `<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div>`;
 } else vidSec.innerHTML = '';
+
 const gallerySection = document.getElementById('gallery');
 const galleryGrid = document.getElementById('galleryGrid');
 if (allGalleryImages.length === 0) {
@@ -1342,10 +1369,12 @@ galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No 
 gallerySection.style.display = 'block';
 renderGallery(showAllImages);
 }
+
 document.getElementById('footNames').textContent = inv.names;
 document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()} — ${inv.location || inv.venue}`;
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
+
 function renderGallery(showAll) {
 const galleryGrid = document.getElementById('galleryGrid');
 const MAX_VISIBLE = 10;
@@ -1378,6 +1407,7 @@ showAllImages = true;
 renderGallery(true);
 toast(`Showing all ${allGalleryImages.length} photos ✦`);
 }
+
 const io = new IntersectionObserver(entries => {
 entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } });
 }, { threshold: .15 });
@@ -1444,7 +1474,7 @@ deviceId = crypto.randomUUID();
 localStorage.setItem('invite_device_id', deviceId);
 }
 const hasViewed = localStorage.getItem(`viewed_inv_${inv.id}`);
-const limit = inv.device_limit || BASE_DEVICES;
+const limit = inv.device_limit || 10;
 const currentViews = inv.unique_views || 0;
 if (!hasViewed) {
 if (currentViews >= limit) {
@@ -1463,12 +1493,16 @@ renderSite(inv);
 window.scrollTo(0, 0);
 hideLoading();
 });
+
 function logout() {
 stopSlideshow();
 site.classList.remove('visible'); admin.classList.remove('visible'); gate.classList.remove('hidden');
 document.getElementById('loginForm').reset();
-document.getElementById('previewBackBtn')?.remove();
 window.scrollTo(0, 0);
+// Reset theme to default
+document.documentElement.style.setProperty('--gold', '#D4AF37');
+document.documentElement.style.setProperty('--gold-soft', '#F5E6C8');
+document.documentElement.style.setProperty('--text', '#EDE8DD');
 }
 document.getElementById('logoutBtn').addEventListener('click', logout);
 document.getElementById('adminLogout').addEventListener('click', logout);
@@ -1600,118 +1634,199 @@ function stopConfetti() { if (cAnim) cancelAnimationFrame(cAnim); cCtx.clearRect
 window.addEventListener('resize', resizeC);
 
 /* ============================================================
-SHARE LOGIC (Direct to host's email & WhatsApp)
+📤 SHARE LOGIC (Direct to Host)
 ============================================================ */
 let currentShareInv = null;
 function openShareModal(inv) {
 currentShareInv = inv;
-document.getElementById('shareCode').textContent = inv.code || '(Not yet published)';
-document.getElementById('shareEmail').textContent = inv.email || '(No email set)';
-document.getElementById('sharePhone').textContent = inv.whatsapp ? `+${inv.whatsapp}` : '(No WhatsApp set)';
+document.getElementById('shareCode').textContent = inv.code;
+document.getElementById('shareHostEmail').textContent = inv.email ? `📧 ${inv.email}` : '⚠️ No email set';
+document.getElementById('shareHostPhone').textContent = inv.whatsapp ? `📱 ${inv.whatsapp}` : '⚠️ No WhatsApp set';
 // Plain text preview by default
 document.getElementById('emailPreviewContent').textContent = getEventMessage(inv, 'plain');
 document.getElementById('shareModal').classList.add('open');
 }
-function shareWhatsAppDirect() {
-if (!currentShareInv || !currentShareInv.whatsapp) { toast('⚠️ No WhatsApp number set for this invitation'); return; }
+
+function shareWhatsApp() {
+if (!currentShareInv.whatsapp) { toast('⚠️ No WhatsApp number set for host'); return; }
 if (window.location.protocol === 'file:') { toast('⚠️ Deploy this site first!'); return; }
-const text = getEventMessage(currentShareInv, 'whatsapp');
-window.open(`https://wa.me/${currentShareInv.whatsapp}?text=${encodeURIComponent(text)}`, '_blank');
-toast('Opening WhatsApp... ✦');
+const phone = currentShareInv.whatsapp.replace(/[^0-9]/g, '');
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(getEventMessage(currentShareInv, 'whatsapp'))}`, '_blank');
 }
-function shareEmailDirect() {
-if (!currentShareInv || !currentShareInv.email) { toast('⚠️ No email set for this invitation'); return; }
+
+function shareEmail() {
+if (!currentShareInv.email) { toast('⚠️ No email set for host'); return; }
 const subject = `${currentShareInv.type} Invitation: ${currentShareInv.names}`;
 // Plain text body by default
 const body = getEventMessage(currentShareInv, 'plain');
 window.location.href = `mailto:${currentShareInv.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-toast('Opening email client (plain text)... ✦');
 }
+
 function copyHtmlEmail() {
-if (!currentShareInv) return;
-navigator.clipboard.writeText(getEventMessage(currentShareInv, 'email'));
+navigator.clipboard.writeText(getEventMessage(currentShareInv, 'html'));
 toast('HTML email code copied ✦');
 }
+
 function copyShareLink() {
-if (!currentShareInv) return;
 navigator.clipboard.writeText(getEventMessage(currentShareInv, 'plain'));
 toast('Plain text copied ✦');
 }
+
 document.getElementById('publicShareBtn').addEventListener('click', () => { if (currentInv) openShareModal(currentInv) });
 
 /* ============================================================
-HOST VIEW (One-time theme selection)
+🔗 HOST VIEW LINK (One-time design selection)
 ============================================================ */
-let currentHostToken = null;
-let currentHostInv = null;
-async function loadHostView(token) {
-showLoading('Loading your invitation preview...');
-const { data: inv, error } = await db.from('invitations').select('*').eq('host_token', token).single();
+let currentHostViewInv = null;
+
+async function generateHostViewLink(id) {
+showLoading('Generating link...');
+const { data: inv, error } = await db.from('invitations').select('*').eq('id', id).single();
 hideLoading();
+if (error || !inv) { toast('⚠️ Invitation not found'); return; }
+
+// Generate unique token if not exists
+let token = inv.host_view_token;
+if (!token) {
+token = 'HV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+await db.from('invitations').update({ host_view_token: token, host_view_used: false }).eq('id', id);
+}
+
+currentHostViewInv = { ...inv, host_view_token: token };
+const baseUrl = window.location.origin + window.location.pathname;
+const link = `${baseUrl}?host-view=${token}`;
+document.getElementById('hostViewLinkDisplay').textContent = link;
+document.getElementById('hostViewModal').classList.add('open');
+}
+
+function copyHostViewLink() {
+const link = document.getElementById('hostViewLinkDisplay').textContent;
+navigator.clipboard.writeText(link);
+toast('Host view link copied ✦');
+}
+
+function sendHostViewWhatsApp() {
+if (!currentHostViewInv.whatsapp) { toast('⚠️ No WhatsApp set'); return; }
+const phone = currentHostViewInv.whatsapp.replace(/[^0-9]/g, '');
+const link = document.getElementById('hostViewLinkDisplay').textContent;
+const msg = `Hi! Please select your preferred design/theme for your invitation:\n\n${link}\n\nThis is a one-time link. Once you confirm, we'll finalize your invitation.`;
+window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function sendHostViewEmail() {
+if (!currentHostViewInv.email) { toast('⚠️ No email set'); return; }
+const link = document.getElementById('hostViewLinkDisplay').textContent;
+const subject = `Select Your Design - ${currentHostViewInv.names}`;
+const body = `Hello,\n\nPlease select your preferred design/theme for your invitation by visiting this link:\n\n${link}\n\nThis is a one-time link. Once you confirm, we'll finalize your invitation after payment.\n\nThank you!`;
+window.location.href = `mailto:${currentHostViewInv.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/* ============================================================
+🎨 HOST VIEW PAGE (One-time view)
+============================================================ */
+window.hostSelectedTheme = null;
+let hostViewInv = null;
+
+async function loadHostView(token) {
+showLoading('Loading your invitation...');
+const { data: inv, error } = await db.from('invitations').select('*').eq('host_view_token', token).single();
+hideLoading();
+
 if (error || !inv) {
-document.getElementById('hostView').innerHTML = `<div style="text-align:center;padding:100px 20px"><h2 style="color:var(--gold);font-family:var(--serif);font-size:2rem;margin-bottom:15px">Invalid Link</h2><p style="color:var(--text-dim)">This host preview link is invalid or has expired.</p></div>`;
+document.getElementById('hostView').innerHTML = '<div style="text-align:center;padding:60px"><h2 style="color:var(--gold)">Invalid Link</h2><p style="color:var(--text-dim);margin-top:15px">This invitation link is invalid or has expired.</p></div>';
 document.getElementById('hostView').classList.add('visible');
+document.getElementById('gate').classList.add('hidden');
 return;
 }
-currentHostInv = inv;
-currentHostToken = token;
+
+if (inv.host_view_used) {
+document.getElementById('hostView').innerHTML = '<div style="text-align:center;padding:60px"><h2 style="color:var(--gold)">Link Already Used</h2><p style="color:var(--text-dim);margin-top:15px">This design selection has already been submitted.</p></div>';
+document.getElementById('hostView').classList.add('visible');
+document.getElementById('gate').classList.add('hidden');
+return;
+}
+
+hostViewInv = inv;
 document.getElementById('gate').classList.add('hidden');
 document.getElementById('hostView').classList.add('visible');
-// Render invitation preview
+
+// Display invitation info
+document.getElementById('hostInvTitle').textContent = inv.title;
+document.getElementById('hostInvNames').textContent = inv.names;
 const d = new Date(inv.event_date + 'T' + inv.event_time);
-const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-document.getElementById('hostInvPreview').innerHTML = `
-<div class="inv-type-tag">${inv.type}</div>
-<h2>${inv.title}</h2>
-<div class="names">${inv.names}</div>
-<div class="date">${dateStr} · ${inv.event_time} · ${inv.venue}</div>
+document.getElementById('hostInvDetails').innerHTML = `
+<div><strong>Date:</strong> ${d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
+<div><strong>Time:</strong> ${inv.event_time}</div>
+<div><strong>Venue:</strong> ${inv.venue}</div>
+<div><strong>Location:</strong> ${inv.location || '—'}</div>
 `;
-// Render theme grid
-const themes = THEMES[inv.type] || THEMES['Custom'];
-const isLocked = inv.host_theme_confirmed;
-document.getElementById('hostThemeGrid').innerHTML = themes.map(t => `
-<div class="host-theme-card ${t.id === inv.theme_id ? 'selected' : ''} ${isLocked ? 'locked' : ''}" data-theme-id="${t.id}" ${!isLocked ? `onclick="selectHostTheme('${t.id}')"` : ''}>
-<div class="theme-preview" style="background:${t.gradient};color:${t.bg}">
-<div class="tp-title" style="font-family:${t.font};color:${t.primary}">${inv.names}</div>
-<div class="tp-ornament" style="color:${t.primary}">✦</div>
-<div class="tp-sub" style="color:${t.primary}">${dateStr}</div>
-</div>
-<div class="theme-name">${t.name}</div>
-</div>
-`).join('');
-if (isLocked) {
-document.getElementById('hostConfirmWrap').style.display = 'none';
-document.getElementById('hostLockedMsg').style.display = 'block';
-} else {
-document.getElementById('hostConfirmWrap').style.display = 'block';
-document.getElementById('hostLockedMsg').style.display = 'none';
+
+// Render theme selector
+renderThemeGrid('hostThemeGrid', inv.design_theme || 'classic-gold', true);
+window.hostSelectedTheme = inv.design_theme || 'classic-gold';
+
+// Confirm button
+document.getElementById('hostConfirmBtn').onclick = async () => {
+if (!window.hostSelectedTheme) { toast('⚠️ Please select a theme'); return; }
+showLoading('Sending your selection...');
+
+// Save selection
+const { error: updateErr } = await db.from('invitations').update({
+selected_by_host: window.hostSelectedTheme,
+host_view_used: true
+}).eq('id', inv.id);
+
+hideLoading();
+if (updateErr) { toast('⚠️ Error: ' + updateErr.message); return; }
+
+// Show success
+document.querySelector('.host-theme-selector').style.display = 'none';
+document.getElementById('hostSuccessMsg').style.display = 'block';
+toast('✓ Selection sent to admin ✦');
+};
 }
+
+/* ============================================================
+💰 UPGRADE DEVICES
+============================================================ */
+let currentUpgradeInv = null;
+
+function openUpgradeModal(id) {
+showLoading('Loading...');
+db.from('invitations').select('*').eq('id', id).single().then(({ data: inv }) => {
+hideLoading();
+if (!inv) { toast('⚠️ Not found'); return; }
+currentUpgradeInv = inv;
+document.getElementById('upCurrentLimit').textContent = inv.device_limit || 10;
+document.getElementById('upUsedViews').textContent = inv.unique_views || 0;
+document.getElementById('upQty').value = 1;
+updateUpgradeTotal();
+document.getElementById('upgradeModal').classList.add('open');
+});
 }
-let selectedHostThemeId = null;
-function selectHostTheme(id) {
-selectedHostThemeId = id;
-document.querySelectorAll('.host-theme-card').forEach(c => c.classList.toggle('selected', c.dataset.themeId === id));
+
+function updateUpgradeTotal() {
+const qty = parseInt(document.getElementById('upQty').value) || 1;
+const totalDevices = 10 * qty;
+const totalCost = totalDevices * 150;
+document.getElementById('upTotalDevices').textContent = totalDevices;
+document.getElementById('upTotalCost').textContent = '₹' + totalCost.toLocaleString('en-IN');
 }
-async function confirmHostTheme() {
-if (!selectedHostThemeId) { toast('⚠️ Please select a theme first'); return; }
-if (!confirm('Confirm this theme selection? This will be sent to the studio for finalization.')) return;
-showLoading('Confirming your selection...');
-const { error } = await db.from('invitations').update({
-theme_id: selectedHostThemeId,
-host_theme_confirmed: true
-}).eq('host_token', currentHostToken);
+
+document.getElementById('confirmUpgradeBtn').addEventListener('click', async () => {
+if (!currentUpgradeInv) return;
+const qty = parseInt(document.getElementById('upQty').value) || 1;
+const addDevices = 10 * qty;
+const newLimit = (currentUpgradeInv.device_limit || 10) + addDevices;
+
+showLoading('Upgrading...');
+const { error } = await db.from('invitations').update({ device_limit: newLimit }).eq('id', currentUpgradeInv.id);
 hideLoading();
 if (error) { toast('⚠️ Error: ' + error.message); return; }
-toast('✓ Theme confirmed! Studio will finalize your invitation ✦');
-document.getElementById('hostConfirmWrap').style.display = 'none';
-document.getElementById('hostLockedMsg').style.display = 'block';
-document.querySelectorAll('.host-theme-card').forEach(c => c.classList.add('locked'));
-}
-function copyHostLink() {
-const link = document.getElementById('hostLinkDisplay').textContent;
-navigator.clipboard.writeText(link);
-toast('Host link copied ✦');
-}
+toast(`✓ Upgraded to ${newLimit} devices ✦`);
+document.getElementById('upgradeModal').classList.remove('open');
+renderAdmin();
+});
 
 /* ============================================================
 ADMIN LOGIC
@@ -1722,161 +1837,133 @@ document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'
 t.classList.add('active');
 document.getElementById('tab-' + t.dataset.tab).classList.add('active');
 }));
+
 async function renderAdmin() {
 showLoading('Loading dashboard...');
 const { data: invitations, error } = await db.from('invitations').select('*').order('created_at', { ascending: false });
 if (error) { hideLoading(); toast('⚠️ Error: ' + error.message); return; }
 const { data: allRsvps } = await db.from('rsvps').select('*, invitations(names,code)');
 hideLoading();
+
 const total = invitations.length;
 const pub = invitations.filter(i => i.status === 'published').length;
-const waiting = invitations.filter(i => i.status === 'waiting_payment').length;
+const waiting = invitations.filter(i => i.status === 'waiting_for_payment').length;
 const totalRsvp = (allRsvps || []).length;
+const totalGuests = (allRsvps || []).filter(r => r.attendance === 'yes').reduce((s, r) => s + parseInt(r.guests_count || 1), 0);
+
 document.getElementById('s-inv').textContent = total;
 document.getElementById('s-pub').textContent = pub;
 document.getElementById('s-waiting').textContent = waiting;
 document.getElementById('s-rsvp').textContent = totalRsvp;
+document.getElementById('s-guests').textContent = totalGuests;
+
 const recent = invitations.slice(0, 3);
 document.getElementById('recentInvGrid').innerHTML = recent.map(renderInvCard).join('') || emptyState();
 document.getElementById('allInvGrid').innerHTML = invitations.map(renderInvCard).join('') || emptyState();
+
 const filter = document.getElementById('rsvpInvFilter');
-filter.innerHTML = '<option value="all">All Invitations</option>' + invitations.map(i => `<option value="${i.id}">${i.names} (${i.code || (i.status === 'waiting_payment' ? 'AWAITING PAYMENT' : 'DRAFT')})</option>`).join('');
+filter.innerHTML = '<option value="all">All Invitations</option>' + invitations.map(i => `<option value="${i.id}">${i.names} (${i.code || 'DRAFT'})</option>`).join('');
 const expSel = document.getElementById('exportInvSelect');
-expSel.innerHTML = '<option value="">— Select Invitation —</option>' + invitations.map(i => `<option value="${i.id}">${i.names} — ${i.type} (${i.code || (i.status === 'waiting_payment' ? 'AWAITING PAYMENT' : 'DRAFT')})</option>`).join('');
+expSel.innerHTML = '<option value="">— Select Invitation —</option>' + invitations.map(i => `<option value="${i.id}">${i.names} — ${i.type} (${i.code || 'DRAFT'})</option>`).join('');
+
 renderAllRsvps(allRsvps || []);
 }
+
 function emptyState() {
 return `<div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--text-dim)"><div style="font-size:4rem;color:var(--gold);opacity:.3;margin-bottom:20px">✦</div><h3 style="font-family:var(--serif);font-size:1.8rem;color:var(--text);margin-bottom:10px">No invitations yet</h3><p>Click "+ New Invitation" to create your first event.</p></div>`;
 }
-function getStatusBadge(inv) {
-if (inv.status === 'published') return `<span class="inv-status published">Published</span>`;
-if (inv.status === 'waiting_payment') return `<span class="inv-status waiting_payment">Awaiting Payment</span>`;
-return `<span class="inv-status draft">Draft</span>`;
-}
-function getPaymentBadge(inv) {
-const ps = inv.payment_status || 'unpaid';
-if (ps === 'paid') return `<span class="payment-status paid">✓ Paid</span>`;
-if (ps === 'waiting') return `<span class="payment-status waiting">⏳ Awaiting Payment</span>`;
-return `<span class="payment-status unpaid">Unpaid</span>`;
-}
+
 function renderInvCard(inv) {
 const d = new Date(inv.event_date);
 const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const isPublished = inv.status === 'published';
-const isWaiting = inv.status === 'waiting_payment';
+const isWaiting = inv.status === 'waiting_for_payment';
+const theme = THEMES.find(t => t.id === inv.design_theme) || THEMES[0];
+
+let statusClass = 'draft';
+let statusText = 'Draft';
+if (isPublished) { statusClass = 'published'; statusText = 'Published'; }
+else if (isWaiting) { statusClass = 'waiting'; statusText = 'Awaiting Payment'; }
+
 const codeDisplay = isPublished && inv.code
 ? `<span>${inv.code}</span><button onclick="copyCode('${inv.code}')">Copy</button>`
-: `<span style="color:var(--text-dim);font-style:italic">${isWaiting ? 'Code generated on payment confirmation' : 'Code generated on publish'}</span>`;
-const theme = getThemeById(inv.theme_id, inv.type);
-const themeName = theme ? theme.name : 'Not selected';
-const price = inv.base_price || 0;
+: isWaiting
+? `<span style="color:var(--warning);font-style:italic">Code on payment</span>`
+: `<span style="color:var(--text-dim);font-style:italic">Code on publish</span>`;
+
+// Build action buttons based on status
+let actionBtns = `<button class="inv-btn" onclick="previewInvite('${inv.id}')">Preview</button>`;
+actionBtns += `<button class="inv-btn" onclick="editInv('${inv.id}')">Edit</button>`;
+actionBtns += `<button class="inv-btn" onclick="openUpgradeModal('${inv.id}')">⬆ Upgrade</button>`;
+
+if (!isPublished && !isWaiting) {
+// Draft state - can send for payment
+actionBtns += `<button class="inv-btn payment" onclick="sendForPayment('${inv.id}')">💳 Send for Payment</button>`;
+actionBtns += `<button class="inv-btn" onclick="generateHostViewLink('${inv.id}')">🔗 Host View</button>`;
+} else if (isWaiting) {
+// Waiting for payment - can mark as paid
+actionBtns += `<button class="inv-btn publish" onclick="markPaymentReceived('${inv.id}')">✓ Payment Received</button>`;
+} else if (isPublished) {
+// Published - can share, unpublish
+actionBtns += `<button class="inv-btn" onclick="openShareModalById('${inv.id}')">Share</button>`;
+actionBtns += `<button class="inv-btn" onclick="unpublishInv('${inv.id}')">Unpublish</button>`;
+}
+
+actionBtns += `<button class="inv-btn danger" onclick="deleteInv('${inv.id}')">Delete</button>`;
+
 return `
 <div class="inv-card">
-<div class="inv-thumb" style="background-image:url('${parseDriveUrl(inv.hero_image)}');position:relative">
-${getStatusBadge(inv)}
+<div class="inv-thumb" style="background:${theme.bg};position:relative">
+<div class="inv-status ${statusClass}">${statusText}</div>
+<div style="position:absolute;bottom:15px;left:15px;font-size:2rem">${theme.emoji}</div>
 </div>
 <div class="inv-body">
 <div class="inv-type">${inv.type}</div>
 <div class="inv-title">${inv.title}</div>
 <div class="inv-names">${inv.names}</div>
-<div style="margin-bottom:10px">
-<span style="font-size:.75rem;color:var(--text-dim)">Theme:</span>
-<span style="font-size:.85rem;color:var(--gold-soft);margin-left:5px">${themeName}</span>
-${inv.host_theme_confirmed ? '<span style="font-size:.7rem;color:var(--success);margin-left:8px">✓ Host confirmed</span>' : ''}
-</div>
-<div class="inv-meta">
-<span>✦ ${dateStr}</span>
-<span>❖ ${inv.venue}</span>
-<span>📱 ${inv.device_limit || BASE_DEVICES} devices</span>
-</div>
-<div style="display:flex;gap:10px;align-items:center;margin-bottom:15px;flex-wrap:wrap">
-<div class="inv-price-tag">₹${price.toLocaleString('en-IN')}</div>
-${getPaymentBadge(inv)}
-</div>
+<div class="inv-meta"><span>✦ ${dateStr}</span><span>❖ ${inv.venue}</span></div>
+<div class="inv-price-tag">₹${(inv.custom_price || 0).toLocaleString('en-IN')} · ${inv.device_limit || 10} devices</div>
 <div class="inv-code ${!isPublished ? 'pending' : ''}">${codeDisplay}</div>
-<div class="inv-actions">
-<button class="inv-btn" onclick="previewInvite('${inv.id}')">Preview</button>
-<button class="inv-btn" onclick="editInv('${inv.id}')">Edit</button>
-<button class="inv-btn" onclick="showHostLink('${inv.id}')">🔗 Host Link</button>
-${isWaiting ? `<button class="inv-btn payment" onclick="confirmPayment('${inv.id}')">💰 Payment Received</button>` : ''}
-${isPublished ? `<button class="inv-btn" onclick="openShareModalById('${inv.id}')">Share</button>` : ''}
-${!isWaiting && !isPublished ? `<button class="inv-btn publish" onclick="sendToPayment('${inv.id}')">→ Send for Payment</button>` : ''}
-${isPublished ? `<button class="inv-btn" onclick="unpublishInv('${inv.id}')">Unpublish</button>` : ''}
-<button class="inv-btn danger" onclick="deleteInv('${inv.id}')">Delete</button>
-</div>
+<div class="inv-actions">${actionBtns}</div>
 </div>
 </div>
 `;
 }
-function getThemeById(id, type) {
-const themes = THEMES[type] || THEMES['Custom'];
-return themes.find(t => t.id === id);
-}
+
 function copyCode(code) { navigator.clipboard.writeText(code); toast('Code copied: ' + code) }
 async function openShareModalById(id) { const { data: inv } = await db.from('invitations').select('*').eq('id', id).single(); if (inv) openShareModal(inv); }
-async function showHostLink(id) {
-const { data: inv, error } = await db.from('invitations').select('*').eq('id', id).single();
-if (error || !inv) { toast('⚠️ Not found'); return; }
-// Generate host token if not exists
-let token = inv.host_token;
-if (!token) {
-token = 'host_' + crypto.randomUUID().replace(/-/g, '').substring(0, 16);
-await db.from('invitations').update({ host_token: token }).eq('id', id);
-}
-const baseUrl = window.location.origin + window.location.pathname;
-const hostLink = `${baseUrl}?host=${token}`;
-document.getElementById('hostLinkDisplay').textContent = hostLink;
-document.getElementById('hostLinkModal').classList.add('open');
-}
-// Send to payment: changes status to waiting_payment
-async function sendToPayment(id) {
-if (!confirm('Mark this invitation as "Awaiting Payment"? The host will be able to select their theme via the host link.')) return;
+
+// Send for Payment (changes status to waiting_for_payment)
+async function sendForPayment(id) {
+if (!confirm('Send this invitation for payment? Status will change to "Waiting for Payment".')) return;
 showLoading('Updating status...');
-const { error } = await db.from('invitations').update({
-status: 'waiting_payment',
-payment_status: 'waiting'
-}).eq('id', id);
+const { error } = await db.from('invitations').update({ status: 'waiting_for_payment' }).eq('id', id);
 hideLoading();
 if (error) { toast('⚠️ Error: ' + error.message); return; }
-toast('✓ Status: Awaiting Payment ✦ Share the host link for theme selection');
+toast('✓ Status: Waiting for Payment ✦');
 renderAdmin();
 }
-// Confirm payment: generates code and publishes
-async function confirmPayment(id) {
-if (!confirm('Confirm payment received? This will generate the invitation code and make it LIVE.')) return;
-showLoading('Generating code & publishing...');
+
+// Mark Payment Received (generates code & publishes)
+async function markPaymentReceived(id) {
+if (!confirm('Mark payment as received? This will generate the invitation code and publish it.')) return;
+showLoading('Publishing invitation...');
 const { data, error } = await db.rpc('publish_invitation_api', { inv_id: id });
 hideLoading();
-if (error || !data.success) {
-// Fallback: generate code manually
-const code = generateCode();
-const { error: upErr } = await db.from('invitations').update({
-status: 'published',
-payment_status: 'paid',
-code: code
-}).eq('id', id);
-if (upErr) { toast('⚠️ Error: ' + upErr.message); return; }
-toast(`✓ Published! Code: ${code} ✦`);
-} else {
-// Update payment status
-await db.from('invitations').update({ payment_status: 'paid' }).eq('id', id);
-toast(`✓ Published! Code: ${data.code} ✦`);
-}
+if (error || !data.success) { toast('⚠️ Error: ' + (error?.message || data?.error)); return; }
+toast(`✓ Payment received! Published. Code: ${data.code} ✦`);
 renderAdmin();
 }
-function generateCode() {
-const prefix = 'INV';
-const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-return `${prefix}-${rand}`;
-}
+
 async function unpublishInv(id) {
-if (!confirm('Unpublish this invitation? The code will be preserved.')) return;
+if (!confirm('Unpublish this invitation? The code will be preserved for future use.')) return;
 showLoading('Unpublishing...');
-const { error } = await db.from('invitations').update({ status: 'draft' }).eq('id', id);
+const { error } = await db.rpc('unpublish_invitation_api', { inv_id: id });
 hideLoading();
 if (error) { toast('⚠️ Error: ' + error.message); return; }
-toast('Invitation unpublished ✦'); renderAdmin();
+toast('Invitation unpublished (code preserved) ✦'); renderAdmin();
 }
+
 async function deleteInv(id) {
 if (!confirm('Delete this invitation? This cannot be undone.')) return;
 showLoading('Deleting...');
@@ -1885,6 +1972,7 @@ hideLoading();
 if (error) { toast('⚠️ Error: ' + error.message); return; }
 toast('Invitation deleted ✦'); renderAdmin();
 }
+
 async function editInv(id) {
 showLoading('Loading invitation...');
 const { data: inv, error } = await db.from('invitations').select('*').eq('id', id).single();
@@ -1897,6 +1985,7 @@ db.from('event_schedules').select('*').eq('invitation_id', id).order('sort_order
 hideLoading();
 openModal({ ...inv, gallery: (galleryRes.data || []).map(g => g.image_url), story: storyRes.data || [], schedule: schedRes.data || [] });
 }
+
 async function renderAllRsvps(allRsvps) {
 const filter = document.getElementById('rsvpInvFilter').value;
 const search = document.getElementById('rsvpSearch').value.toLowerCase();
@@ -1915,6 +2004,7 @@ document.getElementById('allRsvpTbody').innerHTML = list.length ? list.map(r => 
 </tr>
 `).join('') : '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-dim)">No RSVPs yet</td></tr>';
 }
+
 document.getElementById('rsvpInvFilter').addEventListener('change', () => renderAdmin());
 document.getElementById('rsvpSearch').addEventListener('input', () => renderAdmin());
 document.getElementById('exportRsvpCsv').addEventListener('click', async () => {
@@ -1937,10 +2027,17 @@ document.getElementById('newInvBtn').addEventListener('click', () => openModal()
 document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
 document.getElementById('modalCancel').addEventListener('click', () => modal.classList.remove('open'));
 modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open') });
+
 function openModal(inv = null) {
 document.getElementById('invForm').reset();
 document.getElementById('inv-id').value = inv ? inv.id : '';
 document.getElementById('modalTitle').innerHTML = inv ? 'Edit <em>Invitation</em>' : 'New <em>Invitation</em>';
+
+// Render theme grid
+const selectedTheme = inv ? (inv.design_theme || 'classic-gold') : 'classic-gold';
+renderThemeGrid('themeGrid', selectedTheme);
+document.getElementById('inv-design-theme').value = selectedTheme;
+
 if (inv) {
 document.getElementById('inv-type').value = inv.type;
 document.getElementById('inv-title').value = inv.title;
@@ -1949,9 +2046,10 @@ document.getElementById('inv-date').value = inv.event_date;
 document.getElementById('inv-time').value = inv.event_time;
 document.getElementById('inv-email').value = inv.email || '';
 document.getElementById('inv-whatsapp').value = inv.whatsapp || '';
-document.getElementById('inv-base-price').value = inv.base_price || 0;
-const mult = inv.device_limit ? Math.max(0, Math.floor((inv.device_limit - BASE_DEVICES) / UPGRADE_UNIT)) : 0;
-document.getElementById('inv-upgrade-mult').value = mult;
+document.getElementById('inv-device-limit').value = inv.device_limit || 10;
+document.getElementById('inv-custom-price').value = inv.custom_price || 0;
+document.getElementById('inv-unique-views').value = inv.unique_views || 0;
+document.getElementById('inv-payment-status').value = inv.status === 'published' ? 'Paid & Published' : (inv.status === 'waiting_for_payment' ? 'Waiting for Payment' : 'Pending');
 document.getElementById('inv-venue').value = inv.venue;
 document.getElementById('inv-location').value = inv.location || '';
 document.getElementById('inv-map').value = inv.map_link || '';
@@ -1962,25 +2060,21 @@ document.getElementById('inv-video').value = inv.video_url || '';
 document.getElementById('inv-gallery').value = (inv.gallery || []).join(', ');
 document.getElementById('inv-story').value = JSON.stringify(inv.story || [], null, 2);
 document.getElementById('inv-schedule').value = JSON.stringify(inv.schedule || [], null, 2);
-document.getElementById('inv-theme-id').value = inv.theme_id || '';
 } else {
 document.getElementById('inv-date').value = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
 document.getElementById('inv-time').value = '17:00';
-document.getElementById('inv-base-price').value = 0;
-document.getElementById('inv-upgrade-mult').value = 0;
-document.getElementById('inv-theme-id').value = '';
+document.getElementById('inv-device-limit').value = 10;
+document.getElementById('inv-custom-price').value = 1500;
+document.getElementById('inv-unique-views').value = 0;
+document.getElementById('inv-payment-status').value = 'Pending';
 }
-refreshThemeSelector();
-updatePricingSummary();
 modal.classList.add('open');
 }
+
 document.getElementById('invForm').addEventListener('submit', async (e) => {
 e.preventDefault();
 const id = document.getElementById('inv-id').value;
 const isEdit = !!id;
-const mult = parseInt(document.getElementById('inv-upgrade-mult').value) || 0;
-const deviceLimit = BASE_DEVICES + (mult * UPGRADE_UNIT);
-const basePrice = parseFloat(document.getElementById('inv-base-price').value) || 0;
 const baseData = {
 type: document.getElementById('inv-type').value,
 title: document.getElementById('inv-title').value,
@@ -1989,8 +2083,8 @@ event_date: document.getElementById('inv-date').value,
 event_time: document.getElementById('inv-time').value,
 email: document.getElementById('inv-email').value,
 whatsapp: document.getElementById('inv-whatsapp').value,
-device_limit: deviceLimit,
-base_price: basePrice,
+device_limit: parseInt(document.getElementById('inv-device-limit').value) || 10,
+custom_price: parseInt(document.getElementById('inv-custom-price').value) || 0,
 venue: document.getElementById('inv-venue').value,
 location: document.getElementById('inv-location').value,
 map_link: document.getElementById('inv-map').value,
@@ -1998,19 +2092,16 @@ dress_code: document.getElementById('inv-dress').value,
 host: document.getElementById('inv-host').value,
 hero_image: document.getElementById('inv-hero').value,
 video_url: document.getElementById('inv-video').value,
-theme_id: document.getElementById('inv-theme-id').value || null
+design_theme: document.getElementById('inv-design-theme').value || 'classic-gold'
 };
+
 const gallery = document.getElementById('inv-gallery').value.split(',').map(s => s.trim()).filter(Boolean);
 const story = safeJsonParse(document.getElementById('inv-story').value, []);
 const schedule = safeJsonParse(document.getElementById('inv-schedule').value, []);
+
 showLoading(isEdit ? 'Updating invitation...' : 'Creating invitation...');
 let invId;
 if (isEdit) {
-// Check if already published - only admin can change theme after publish
-const { data: existing } = await db.from('invitations').select('status').eq('id', id).single();
-if (existing && existing.status === 'published') {
-// Keep theme locked for published invitations (only admin can change via direct DB update)
-}
 const { error } = await db.from('invitations').update(baseData).eq('id', id);
 if (error) { hideLoading(); toast('⚠️ ' + error.message); return; }
 invId = id;
@@ -2020,31 +2111,21 @@ db.from('timeline_stories').delete().eq('invitation_id', id),
 db.from('event_schedules').delete().eq('invitation_id', id)
 ]);
 } else {
-const { data, error } = await db.from('invitations').insert({
-...baseData,
-status: 'draft',
-payment_status: 'unpaid',
-unique_views: 0,
-host_token: 'host_' + crypto.randomUUID().replace(/-/g, '').substring(0, 16)
-}).select().single();
+const { data, error } = await db.from('invitations').insert({ ...baseData, status: 'draft', unique_views: 0 }).select().single();
 if (error) { hideLoading(); toast('⚠️ ' + error.message); return; }
 invId = data.id;
 }
+
 if (gallery.length) await db.from('gallery_images').insert(gallery.map((url, i) => ({ invitation_id: invId, image_url: url, sort_order: i })));
 if (story.length) await db.from('timeline_stories').insert(story.map((s, i) => ({ invitation_id: invId, year: s.year, title: s.title, description: s.text, image_url: s.img, sort_order: i })));
 if (schedule.length) await db.from('event_schedules').insert(schedule.map((s, i) => ({ invitation_id: invId, time_slot: s.time, activity: s.event, location: s.loc, sort_order: i })));
+
 hideLoading();
 toast(isEdit ? 'Invitation updated ✦' : 'Invitation saved as draft ✦');
 modal.classList.remove('open'); renderAdmin();
 });
-function safeJsonParse(str, fallback) { try { return JSON.parse(str) } catch { return fallback } }
 
-/* ============================================================
-SAMPLE MODAL (placeholder)
-============================================================ */
-function openSampleModal() {
-toast('🎬 Sample invitation preview coming soon ✦');
-}
+function safeJsonParse(str, fallback) { try { return JSON.parse(str) } catch { return fallback } }
 
 /* ============================================================
 IMPORT / EXPORT
@@ -2055,43 +2136,50 @@ document.getElementById('importPreview').style.display = 'none';
 document.getElementById('importFileInput').value = '';
 const { data: invitations } = await db.from('invitations').select('*').order('created_at', { ascending: false });
 const expSel = document.getElementById('exportInvSelect');
-expSel.innerHTML = '<option value="">— Select Invitation —</option>' + (invitations || []).map(i => `<option value="${i.id}">${i.names} — ${i.type} (${i.code || (i.status === 'waiting_payment' ? 'AWAITING PAYMENT' : 'DRAFT')})</option>`).join('');
+expSel.innerHTML = '<option value="">— Select Invitation —</option>' + (invitations || []).map(i => `<option value="${i.id}">${i.names} — ${i.type} (${i.code || 'DRAFT'})</option>`).join('');
 document.getElementById('ioModal').classList.add('open');
 });
+
 function showTemplateStep() { document.getElementById('templateStep').classList.add('active') }
+
 function getSampleDataForType(type) {
 const samples = {
-'Wedding': { title: 'The Grand Celebration', names: 'Deep & Chota Don', venue: 'The Grand Palace Estate', location: 'Udaipur, Rajasthan', map_link: 'https://maps.google.com/?q=City+Palace+Udaipur', dress_code: 'Black Tie & Traditional Elegance', host: 'The Sharma & Verma Families', email: 'info@example.com', whatsapp: '919876543210', hero_image: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ', gallery: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ, 4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: 'https://files.catbox.moe/wedding-highlight.mp4', story: JSON.stringify([{ year: '2021', title: 'Where It Began', text: 'A chance meeting...', img: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ' }]), schedule: JSON.stringify([{ time: '4:00 PM', event: 'Guest Arrival', loc: 'Courtyard' }, { time: '5:00 PM', event: 'Wedding Ceremony', loc: 'Garden Pavilion' }]) },
-'Birthday': { title: 'A Celebration of Life', names: 'Rahul Verma', venue: 'The Skyline Lounge', location: 'Mumbai, India', map_link: 'https://maps.google.com/?q=Mumbai', dress_code: 'Cocktail Chic', host: 'The Verma Family', email: 'info@example.com', whatsapp: '919876543210', hero_image: '4eFgHiJkLmNoPqRsTuVwXyZ12', gallery: '4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: '', story: JSON.stringify([{ year: '1976', title: 'The Beginning', text: 'A star was born...', img: '4eFgHiJkLmNoPqRsTuVwXyZ12' }]), schedule: JSON.stringify([{ time: '7:00 PM', event: 'Welcome Reception', loc: 'Lounge' }]) },
+'Wedding': { title: 'The Grand Celebration', names: 'Deep & Chota Don', venue: 'The Grand Palace Estate', location: 'Udaipur, Rajasthan', map_link: 'https://maps.google.com/?q=City+Palace+Udaipur', dress_code: 'Black Tie & Traditional Elegance', host: 'The Sharma & Verma Families', email: 'info@example.com', whatsapp: '+919876543210', hero_image: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ', gallery: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ, 4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: 'https://files.catbox.moe/wedding-highlight.mp4', story: JSON.stringify([{ year: '2021', title: 'Where It Began', text: 'A chance meeting...', img: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ' }]), schedule: JSON.stringify([{ time: '4:00 PM', event: 'Guest Arrival', loc: 'Courtyard' }, { time: '5:00 PM', event: 'Wedding Ceremony', loc: 'Garden Pavilion' }]) },
+'Birthday': { title: 'A Celebration of Life', names: 'Rahul Verma', venue: 'The Skyline Lounge', location: 'Mumbai, India', map_link: 'https://maps.google.com/?q=Mumbai', dress_code: 'Cocktail Chic', host: 'The Verma Family', email: 'info@example.com', whatsapp: '+919876543210', hero_image: '4eFgHiJkLmNoPqRsTuVwXyZ12', gallery: '4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: '', story: JSON.stringify([{ year: '1976', title: 'The Beginning', text: 'A star was born...', img: '4eFgHiJkLmNoPqRsTuVwXyZ12' }]), schedule: JSON.stringify([{ time: '7:00 PM', event: 'Welcome Reception', loc: 'Lounge' }]) },
 'Custom': { title: 'A Special Celebration', names: 'Your Name Here', venue: 'Your Venue', location: 'Your City', map_link: '', dress_code: '', host: '', email: '', whatsapp: '', hero_image: '', gallery: '', video_url: '', story: JSON.stringify([]), schedule: JSON.stringify([]) }
 };
 return samples[type] || samples['Custom'];
 }
+
 function downloadTailoredTemplate() {
 const eventType = document.getElementById('templateEventType').value;
 const sample = getSampleDataForType(eventType);
 const futureDate = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
 const wb = XLSX.utils.book_new();
-const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Host Email', 'Host WhatsApp (with country code, no +)', 'Custom Card Price (INR)', 'Device Upgrade Multiplier (0,1,2...)', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)'];
-const eventRow = [eventType, sample.title, sample.names, futureDate, '17:00', sample.venue, sample.location, sample.map_link, sample.dress_code, sample.host, sample.email, sample.whatsapp, 2000, 0, sample.hero_image, sample.video_url, sample.gallery];
+const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Host Email', 'Host WhatsApp', 'Device Limit', 'Custom Price (INR)', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)'];
+const eventRow = [eventType, sample.title, sample.names, futureDate, '17:00', sample.venue, sample.location, sample.map_link, sample.dress_code, sample.host, sample.email, sample.whatsapp, 10, 1500, sample.hero_image, sample.video_url, sample.gallery];
 const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
-wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 25 }, { wch: 25 }, { wch: 20 }, { wch: 25 }, { wch: 32 }, { wch: 48 }, { wch: 65 }];
+wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 25 }, { wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 32 }, { wch: 48 }, { wch: 65 }];
 XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
+
 const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
 let storyData = [storyHeaders];
 try { JSON.parse(sample.story).forEach(s => storyData.push([s.year, s.title, s.text, s.img])); } catch (e) { }
 const wsStory = XLSX.utils.aoa_to_sheet(storyData);
 wsStory['!cols'] = [{ wch: 15 }, { wch: 25 }, { wch: 50 }, { wch: 32 }];
 XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
+
 const schedHeaders = ['Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
 let schedData = [schedHeaders];
 try { JSON.parse(sample.schedule).forEach(s => schedData.push([s.time, s.event, s.loc])); } catch (e) { }
 const wsSched = XLSX.utils.aoa_to_sheet(schedData);
 wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
 XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
+
 XLSX.writeFile(wb, `${eventType.replace(/\s+/g, '_')}_Template.xlsx`);
 toast(`${eventType} template downloaded ✦`);
 }
+
 async function handleImport(event) {
 const file = event.target.files[0];
 if (!file) return;
@@ -2128,7 +2216,6 @@ schedule = schedRows.map(r => { const keys = Object.keys(r); return { time: r[ke
 }
 const galleryStr = getField(['Gallery', 'Image IDs']);
 const gallery = String(galleryStr).split(',').map(s => s.trim()).filter(Boolean);
-const mult = parseInt(getField(['Multiplier', 'Upgrade'])) || 0;
 const invData = {
 type: getField(['Category', 'Event Type', 'Type']) || 'Custom',
 title: getField(['Title', 'Celebration']) || '',
@@ -2142,14 +2229,13 @@ dress_code: getField(['Attire', 'Dress']) || '',
 host: getField(['Host', 'Organizer']) || '',
 email: getField(['Email', 'Host Email']) || '',
 whatsapp: getField(['WhatsApp', 'Phone', 'Host WhatsApp']) || '',
-base_price: parseFloat(getField(['Price', 'Card Price'])) || 0,
-device_limit: BASE_DEVICES + (mult * UPGRADE_UNIT),
+device_limit: parseInt(getField(['Device Limit'])) || 10,
+custom_price: parseInt(getField(['Custom Price', 'Price'])) || 1500,
 hero_image: getField(['Hero', 'Background']) || '',
 video_url: getField(['Video', 'catbox']) || '',
+design_theme: 'classic-gold',
 status: 'draft',
-payment_status: 'unpaid',
-unique_views: 0,
-host_token: 'host_' + crypto.randomUUID().replace(/-/g, '').substring(0, 16)
+unique_views: 0
 };
 const preview = document.getElementById('importPreview');
 preview.innerHTML = `
@@ -2160,14 +2246,12 @@ preview.innerHTML = `
 <div style="color:var(--text-dim)">Names:</div><div>${invData.names}</div>
 <div style="color:var(--text-dim)">Date:</div><div>${invData.event_date} at ${invData.event_time}</div>
 <div style="color:var(--text-dim)">Venue:</div><div>${invData.venue}</div>
-<div style="color:var(--text-dim)">Host Email:</div><div>${invData.email || '—'}</div>
-<div style="color:var(--text-dim)">Host WhatsApp:</div><div>${invData.whatsapp || '—'}</div>
-<div style="color:var(--text-dim)">Custom Price:</div><div>₹${invData.base_price.toLocaleString('en-IN')}</div>
 <div style="color:var(--text-dim)">Device Limit:</div><div>${invData.device_limit}</div>
+<div style="color:var(--text-dim)">Custom Price:</div><div>₹${invData.custom_price.toLocaleString('en-IN')}</div>
 <div style="color:var(--text-dim)">Gallery:</div><div>${gallery.length} images</div>
 <div style="color:var(--text-dim)">Timeline:</div><div>${story.length} entries</div>
 <div style="color:var(--text-dim)">Schedule:</div><div>${schedule.length} items</div>
-<div style="color:var(--text-dim)">Status:</div><div style="color:var(--gold)">Draft (code generated on payment confirmation)</div>
+<div style="color:var(--text-dim)">Status:</div><div style="color:var(--gold)">Draft</div>
 </div>
 <button class="btn-gold small" style="margin-top:20px;width:100%" id="confirmImportBtn">✓ Import as Draft</button>
 `;
@@ -2180,13 +2264,14 @@ if (gallery.length) await db.from('gallery_images').insert(gallery.map((url, i) 
 if (story.length) await db.from('timeline_stories').insert(story.map((s, i) => ({ invitation_id: newInv.id, year: s.year, title: s.title, description: s.text, image_url: s.img, sort_order: i })));
 if (schedule.length) await db.from('event_schedules').insert(schedule.map((s, i) => ({ invitation_id: newInv.id, time_slot: s.time, activity: s.event, location: s.loc, sort_order: i })));
 hideLoading();
-toast(`✓ Imported as draft ✦ Set price & publish after payment`);
+toast(`✓ Imported as draft ✦`);
 document.getElementById('ioModal').classList.remove('open'); renderAdmin();
 };
 } catch (err) { console.error(err); toast('⚠️ Error: ' + err.message); }
 };
 reader.readAsArrayBuffer(file);
 }
+
 function formatDate(val) {
 if (!val) return '';
 if (typeof val === 'number') { const date = XLSX.SSF.parse_date_code(val); if (date) return `${date.y}-${String(date.m).padStart(2, '0')}-${String(date.d).padStart(2, '0')}`; }
@@ -2196,6 +2281,7 @@ const parts = str.split(/[\/\-]/);
 if (parts.length === 3) { if (parseInt(parts[0]) > 12) return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`; return `${parts[2]}-${parts[0].padStart(2, '0')}-${parts[1].padStart(2, '0')}`; }
 return str;
 }
+
 function formatTime(val) {
 if (!val) return '';
 if (typeof val === 'number') { const totalMinutes = Math.round(val * 24 * 60); const hours = Math.floor(totalMinutes / 60); const minutes = totalMinutes % 60; return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`; }
@@ -2203,6 +2289,7 @@ const str = String(val).trim();
 if (/^\d{1,2}:\d{2}/.test(str)) { const parts = str.match(/(\d{1,2}):(\d{2})/); if (parts) return `${parts[1].padStart(2, '0')}:${parts[2]}`; }
 return str;
 }
+
 async function exportSelectedInv() {
 const id = document.getElementById('exportInvSelect').value;
 if (!id) { toast('⚠️ Please select an invitation'); return; }
@@ -2217,23 +2304,26 @@ db.from('rsvps').select('*').eq('invitation_id', id)
 ]);
 hideLoading();
 const wb = XLSX.utils.book_new();
-const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Host Email', 'Host WhatsApp', 'Custom Card Price (INR)', 'Device Limit', 'Current Unique Views', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)', 'Status', 'Payment Status', 'Invitation Code', 'Theme ID'];
-const eventRow = [inv.type, inv.title, inv.names, inv.event_date, inv.event_time, inv.venue, inv.location, inv.map_link, inv.dress_code, inv.host, inv.email || '', inv.whatsapp || '', inv.base_price || 0, inv.device_limit || BASE_DEVICES, inv.unique_views || 0, inv.hero_image, inv.video_url, (galleryRes.data || []).map(g => g.image_url).join(', '), inv.status, inv.payment_status || 'unpaid', inv.code || '(Not yet published)', inv.theme_id || ''];
+const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Host Email', 'Host WhatsApp', 'Device Limit', 'Custom Price (INR)', 'Current Unique Views', 'Design Theme', 'Hero Image (Drive File ID)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)', 'Status', 'Invitation Code'];
+const eventRow = [inv.type, inv.title, inv.names, inv.event_date, inv.event_time, inv.venue, inv.location, inv.map_link, inv.dress_code, inv.host, inv.email || '', inv.whatsapp || '', inv.device_limit || 10, inv.custom_price || 0, inv.unique_views || 0, inv.design_theme || 'classic-gold', inv.hero_image, inv.video_url, (galleryRes.data || []).map(g => g.image_url).join(', '), inv.status, inv.code || '(Not yet published)'];
 const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
-wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 25 }, { wch: 25 }, { wch: 20 }, { wch: 15 }, { wch: 15 }, { wch: 32 }, { wch: 48 }, { wch: 65 }, { wch: 15 }, { wch: 15 }, { wch: 20 }, { wch: 15 }];
+wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 25 }, { wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 20 }, { wch: 32 }, { wch: 48 }, { wch: 65 }, { wch: 20 }, { wch: 20 }];
 XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
+
 const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
 let storyData = [storyHeaders];
 (storyRes.data || []).forEach(s => storyData.push([s.year, s.title, s.description, s.image_url]));
 const wsStory = XLSX.utils.aoa_to_sheet(storyData);
 wsStory['!cols'] = [{ wch: 15 }, { wch: 25 }, { wch: 50 }, { wch: 32 }];
 XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
+
 const schedHeaders = ['Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
 let schedData = [schedHeaders];
 (schedRes.data || []).forEach(s => schedData.push([s.time_slot, s.activity, s.location]));
 const wsSched = XLSX.utils.aoa_to_sheet(schedData);
 wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
 XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
+
 if (rsvpRes.data && rsvpRes.data.length) {
 const rsvpHeaders = ['Guest Name', 'Attendance Status', 'Number of Attendees', 'Meal Preference', 'Personal Message', 'Response Timestamp'];
 const rsvpRows = rsvpRes.data.map(r => [r.guest_name, r.attendance, r.guests_count, r.meal_preference, r.message, r.created_at]);
@@ -2246,7 +2336,7 @@ toast(`${inv.names} exported ✦`);
 }
 
 /* ============================================================
-INQUIRY LOGIC
+🎬 INQUIRY LOGIC
 ============================================================ */
 function openInquiryModal() {
 document.getElementById('inquiryModal').classList.add('open');
@@ -2272,6 +2362,279 @@ if (!name) { toast('⚠️ Please fill in your name'); return; }
 const subject = `Inquiry: ${type} - ${name}`;
 const body = getInquiryPayload();
 window.location.href = `mailto:infoinvitationcardstudio@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/* ============================================================
+🎬 LIVE DEMO ENGINE
+============================================================ */
+const demoContainer = document.getElementById('demoContainer');
+const demoParticles = document.getElementById('demoParticles');
+const demoCtx = demoParticles.getContext('2d');
+let demoParticlesArr = [];
+function resizeDemoP() {
+if(!demoParticles) return;
+demoParticles.width = demoParticles.offsetWidth;
+demoParticles.height = demoParticles.offsetHeight;
+}
+resizeDemoP();
+window.addEventListener('resize', resizeDemoP);
+for (let i = 0; i < 40; i++) demoParticlesArr.push({ x: Math.random() * demoParticles.width, y: Math.random() * demoParticles.height, r: Math.random() * 3 + 1, vx: (Math.random() - .5) * .3, vy: -Math.random() * .5 - .2, o: Math.random() * .5 + .2 });
+function drawDemoP() {
+if (!demoContainer.style.display || demoContainer.style.display === 'none') return;
+demoCtx.clearRect(0, 0, demoParticles.width, demoParticles.height);
+demoParticlesArr.forEach(p => {
+p.x += p.vx; p.y += p.vy;
+if (p.y < -10) { p.y = demoParticles.height + 10; p.x = Math.random() * demoParticles.width }
+if (p.x < -10) p.x = demoParticles.width + 10; if (p.x > demoParticles.width + 10) p.x = -10;
+const g = demoCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+g.addColorStop(0, `rgba(245,230,200,${p.o})`); g.addColorStop(.4, `rgba(212,175,55,${p.o * .5})`); g.addColorStop(1, 'rgba(212,175,55,0)');
+demoCtx.fillStyle = g; demoCtx.beginPath(); demoCtx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); demoCtx.fill();
+});
+requestAnimationFrame(drawDemoP);
+}
+drawDemoP();
+const demoNamesText = "Deep & Chota Don";
+const demoHeroEl = document.getElementById('demoHeroNames');
+let demoHtml = '', demoDelay = 0;
+[...demoNamesText].forEach(c => {
+if (c === ' ') { demoHtml += ' '; demoDelay += .03 }
+else if (c === '&') { demoHtml += `<span class="letter" style="animation-delay:${demoDelay}s;color:var(--gold);font-family:var(--serif);font-style:italic">&</span>`; demoDelay += .06 }
+else { demoHtml += `<span class="letter" style="animation-delay:${demoDelay}s">${c}</span>`; demoDelay += .06 }
+});
+demoHeroEl.innerHTML = demoHtml;
+const demoSlideImages = [
+'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200',
+'https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=1200',
+'https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=1200',
+'https://images.pexels.com/photos/2253821/pexels-photo-2253821.jpeg?auto=compress&cs=tinysrgb&w=1200'
+];
+const demoSlideEl = document.getElementById('demoSlideshowEl');
+demoSlideEl.innerHTML = demoSlideImages.map((url, i) => `<div class="slide ${i === 0 ? 'active' : ''}" style="background-image:url('${url}')"></div>`).join('') + `
+<button class="slide-arrow prev" onclick="demoPrevSlide()">‹</button>
+<button class="slide-arrow next" onclick="demoNextSlide()">›</button>`;
+let demoSlideIdx = 0;
+function demoNextSlide() {
+const slides = demoSlideEl.querySelectorAll('.slide');
+if (!slides.length) return;
+slides[demoSlideIdx].classList.remove('active');
+demoSlideIdx = (demoSlideIdx + 1) % slides.length;
+slides[demoSlideIdx].classList.add('active');
+}
+function demoPrevSlide() {
+const slides = demoSlideEl.querySelectorAll('.slide');
+if (!slides.length) return;
+slides[demoSlideIdx].classList.remove('active');
+demoSlideIdx = (demoSlideIdx - 1 + slides.length) % slides.length;
+slides[demoSlideIdx].classList.add('active');
+}
+setInterval(demoNextSlide, 3000);
+const demoGalleryImages = [
+'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/2253821/pexels-photo-2253821.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/1519132/pexels-photo-1519132.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/1045543/pexels-photo-1045543.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/2253822/pexels-photo-2253822.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/1519133/pexels-photo-1519133.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/1045544/pexels-photo-1045544.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/2253823/pexels-photo-2253823.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/1519134/pexels-photo-1519134.jpeg?auto=compress&cs=tinysrgb&w=800',
+'https://images.pexels.com/photos/1045545/pexels-photo-1045545.jpeg?auto=compress&cs=tinysrgb&w=800'
+];
+let demoShowAll = false;
+function renderDemoGallery() {
+const grid = document.getElementById('demoGalleryGrid');
+const visible = demoShowAll ? demoGalleryImages : demoGalleryImages.slice(0, 10);
+const remaining = demoGalleryImages.length - 10;
+grid.innerHTML = visible.map(url => `<div class="gal-item"><img src="${url}" alt="" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a2e 0%,#D4AF37 100%)';this.style.display='none'"></div>`).join('') +
+(!demoShowAll && remaining > 0 ? `<div class="gal-more" onclick="showAllDemoGallery()"><div class="plus">+</div><div class="count">${remaining} more</div></div>` : '');
+}
+function showAllDemoGallery() { demoShowAll = true; renderDemoGallery(); }
+renderDemoGallery();
+const demoCCanvas = document.getElementById('demoConfetti'), demoCCtx = demoCCanvas.getContext('2d');
+let demoConfetti = [], demoCAnim = null;
+function startDemoConfetti() {
+demoCCanvas.width = window.innerWidth; demoCCanvas.height = window.innerHeight;
+demoConfetti = [];
+const colors = ['#D4AF37', '#F5E6C8', '#E8C872', '#B8941F', '#FFF5DC'];
+for (let i = 0; i < 150; i++) demoConfetti.push({ x: Math.random() * demoCCanvas.width, y: Math.random() * demoCCanvas.height - demoCCanvas.height, w: Math.random() * 8 + 4, h: Math.random() * 5 + 2, vx: (Math.random() - .5) * 3, vy: Math.random() * 3 + 2, r: Math.random() * 360, vr: (Math.random() - .5) * 10, c: colors[Math.floor(Math.random() * colors.length)] });
+function draw() {
+demoCCtx.clearRect(0, 0, demoCCanvas.width, demoCCanvas.height);
+demoConfetti.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > demoCCanvas.height) { p.y = -20; p.x = Math.random() * demoCCanvas.width } demoCCtx.save(); demoCCtx.translate(p.x, p.y); demoCCtx.rotate(p.r * Math.PI / 180); demoCCtx.fillStyle = p.c; demoCCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); demoCCtx.restore() });
+demoCAnim = requestAnimationFrame(draw);
+}
+draw();
+}
+function stopDemoConfetti() { if (demoCAnim) cancelAnimationFrame(demoCAnim); demoCCtx.clearRect(0, 0, demoCCanvas.width, demoCCanvas.height) }
+let demoSecs = 16, demoMins = 24, demoHrs = 8, demoDays = 42;
+setInterval(() => {
+demoSecs++;
+if (demoSecs >= 60) { demoSecs = 0; demoMins++; }
+if (demoMins >= 60) { demoMins = 0; demoHrs++; }
+if (demoHrs >= 24) { demoHrs = 0; demoDays++; }
+document.getElementById('demo-cd-s').textContent = String(demoSecs).padStart(2, '0');
+document.getElementById('demo-cd-m').textContent = String(demoMins).padStart(2, '0');
+document.getElementById('demo-cd-h').textContent = String(demoHrs).padStart(2, '0');
+document.getElementById('demo-cd-d').textContent = String(demoDays).padStart(2, '0');
+}, 1000);
+const demoIo = new IntersectionObserver(entries => {
+entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); demoIo.unobserve(e.target) } });
+}, { threshold: .15 });
+document.querySelectorAll('#demoContainer .reveal').forEach(el => demoIo.observe(el));
+document.getElementById('demoSubmit').addEventListener('click', () => {
+document.getElementById('demoConfirmOverlay').classList.add('open');
+startDemoConfetti();
+});
+document.getElementById('demoCloseConfirm').addEventListener('click', () => {
+document.getElementById('demoConfirmOverlay').classList.remove('open');
+stopDemoConfetti();
+});
+const DEMO_CODE = 'DCD-A3B9';
+const SECTIONS = [
+{ id: 'sec-gate', name: 'Login Gate', pause: 5000, action: 'typeCode' },
+{ id: 'sec-hero', name: 'Hero + Countdown', pause: 6000 },
+{ id: 'sec-slideshow', name: 'Slideshow', pause: 5000 },
+{ id: 'sec-story', name: 'Love Story', pause: 6000 },
+{ id: 'sec-details', name: 'Event Details', pause: 6000 },
+{ id: 'sec-gallery', name: 'Photo Gallery', pause: 5000 },
+{ id: 'sec-rsvp', name: 'RSVP Form', pause: 5000, action: 'submit' }
+];
+let demoIdx = 0;
+let demoStart = performance.now();
+let demoElapsed = 0;
+let demoRunning = true;
+let submitted = false;
+let codeTyped = false;
+const fillEl = document.getElementById('progressFill');
+const labelEl = document.getElementById('sceneLabel');
+const timeEl = document.getElementById('timeDisplay');
+const TOTAL_DURATION = SECTIONS.reduce((s, x) => s + x.pause + 1500, 0) + 3000;
+function scrollToSection(id, cb) {
+const el = document.getElementById(id);
+if (!el) { cb && cb(); return; }
+const target = el.offsetTop - 20;
+const start = demoContainer.scrollTop;
+const distance = target - start;
+const duration = 1500;
+const startTime = performance.now();
+function step(now) {
+const t = Math.min((now - startTime) / duration, 1);
+const ease = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+demoContainer.scrollTop = start + distance * ease;
+if (t < 1) requestAnimationFrame(step);
+else cb && cb();
+}
+requestAnimationFrame(step);
+}
+function typeCodeEffect(cb) {
+const input = document.getElementById('demoCodeInput');
+if (!input) { cb && cb(); return; }
+let i = 0;
+input.value = '';
+const interval = setInterval(() => {
+if (i < DEMO_CODE.length) {
+input.value += DEMO_CODE[i];
+i++;
+} else {
+clearInterval(interval);
+setTimeout(() => {
+const btn = document.getElementById('demoEnterBtn');
+btn.style.transform = 'scale(1.05)';
+btn.style.boxShadow = '0 0 30px rgba(212,175,55,.8)';
+setTimeout(() => {
+btn.style.transform = '';
+btn.style.boxShadow = '';
+cb && cb();
+}, 400);
+}, 500);
+}
+}, 120);
+}
+function runDemo() {
+if (!demoRunning) return;
+if (demoIdx >= SECTIONS.length) {
+setTimeout(() => {
+demoContainer.scrollTop = 0;
+demoIdx = 0;
+demoStart = performance.now();
+demoElapsed = 0;
+submitted = false;
+codeTyped = false;
+document.getElementById('demoCodeInput').value = '';
+document.getElementById('demoConfirmOverlay').classList.remove('open');
+stopDemoConfetti();
+runDemo();
+}, 2500);
+return;
+}
+const section = SECTIONS[demoIdx];
+labelEl.textContent = section.name;
+scrollToSection(section.id, () => {
+if (section.action === 'typeCode' && !codeTyped) {
+codeTyped = true;
+setTimeout(() => {
+typeCodeEffect(() => {
+setTimeout(() => { demoIdx++; runDemo(); }, 800);
+});
+}, 1500);
+return;
+}
+if (section.action === 'submit' && !submitted) {
+submitted = true;
+setTimeout(() => {
+document.getElementById('demoConfirmOverlay').classList.add('open');
+startDemoConfetti();
+}, 1500);
+}
+setTimeout(() => {
+if (section.action === 'submit') {
+setTimeout(() => {
+document.getElementById('demoConfirmOverlay').classList.remove('open');
+stopDemoConfetti();
+}, 1500);
+}
+demoIdx++;
+runDemo();
+}, section.pause);
+});
+}
+function updateProgress() {
+if (demoRunning && demoContainer.style.display !== 'none') {
+demoElapsed = performance.now() - demoStart;
+const progress = Math.min(demoElapsed / TOTAL_DURATION, 1);
+fillEl.style.width = (progress * 100) + '%';
+const totalSec = Math.floor(TOTAL_DURATION / 1000);
+const currSec = Math.floor(demoElapsed / 1000);
+timeEl.textContent = `0:${String(Math.min(currSec, totalSec)).padStart(2, '0')} / 0:${String(totalSec).padStart(2, '0')}`;
+}
+requestAnimationFrame(updateProgress);
+}
+function startDemoEngine() {
+demoContainer.style.display = 'block';
+document.body.style.overflow = 'hidden';
+demoRunning = true;
+demoIdx = 0;
+demoStart = performance.now();
+demoElapsed = 0;
+submitted = false;
+codeTyped = false;
+document.getElementById('demoCodeInput').value = '';
+document.getElementById('demoConfirmOverlay').classList.remove('open');
+stopDemoConfetti();
+setTimeout(() => {
+runDemo();
+updateProgress();
+}, 1000);
+}
+function openSampleModal() {
+startDemoEngine();
+}
+function closeDemo() {
+demoContainer.style.display = 'none';
+document.body.style.overflow = 'auto';
+demoRunning = false;
+stopDemoConfetti();
 }
 
 /* ============================================================
