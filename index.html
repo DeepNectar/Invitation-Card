@@ -23,7 +23,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--ink);color:var(--text);overflow-x:hidden;line-height:1.6;cursor:none;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)/></svg>")}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60% 50% at 20% 10%, rgba(212,175,55,.08), transparent 60%),radial-gradient(50% 40% at 85% 85%, rgba(245,230,200,.05), transparent 60%)}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
 .gold{color:var(--gold)}
@@ -383,6 +383,33 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .ai-chip{display:inline-block;padding:8px 16px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:50px;color:var(--text-dim);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .3s;margin:4px}
 .ai-chip:hover,.ai-chip.active{background:rgba(212,175,55,.15);border-color:var(--gold);color:var(--gold)}
 .ai-preview-box{background:rgba(102,126,234,.05);border:1px solid rgba(102,126,234,.3);border-radius:12px;padding:20px;margin:20px 0;min-height:200px;overflow:hidden}
+
+/* ============================================================
+   NEW LIVE DEMO STYLES (Added for Sample Invitation)
+   ============================================================ */
+.demo-progress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:9998}
+.demo-progress .fill{height:100%;background:linear-gradient(90deg,#D4AF37,#F5E6C8);width:0;transition:width .2s linear;box-shadow:0 0 12px rgba(212,175,55,.5)}
+.demo-hud{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:14px;background:rgba(11,11,15,.75);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.3);padding:8px 18px;border-radius:50px}
+.demo-hud .rec{display:flex;align-items:center;gap:7px;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:#e8a0a0}
+.demo-hud .rec .dot{width:8px;height:8px;border-radius:50%;background:#e8a0a0;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.demo-hud .label{font-size:.72rem;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;min-width:160px;text-align:center}
+.demo-hud .time{font-size:.7rem;color:var(--text-dim);font-family:monospace}
+@media (max-width:600px){.demo-hud{gap:8px;padding:6px 12px}.demo-hud .label{min-width:100px;font-size:.6rem}.demo-hud .time{font-size:.6rem}}
+.demo-gate{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--ink)}
+.demo-gate-visual{position:relative;overflow:hidden;background-image:url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1600');background-size:cover;background-position:center}
+.demo-gate-visual::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,11,15,.7),rgba(11,11,15,.3))}
+.demo-gate-form-wrap{display:flex;align-items:center;justify-content:center;padding:40px;background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%)}
+.demo-code-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(212,175,55,.95);color:var(--ink);padding:16px 24px;border-radius:12px;font-family:monospace;font-size:1.3rem;letter-spacing:.2em;z-index:50;opacity:0;animation:demoPopIn .6s forwards,demoFadeOut .6s 3.5s forwards;pointer-events:none}
+.demo-feature-hint{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);background:rgba(11,11,15,.95);color:var(--gold);padding:14px 24px;border-radius:12px;font-family:var(--sans);font-size:.85rem;letter-spacing:.1em;z-index:50;opacity:0;animation:demoPopIn .6s 4.5s forwards,demoFadeOut .6s 8.5s forwards;pointer-events:none;border:1px solid var(--line);text-align:center;white-space:nowrap}
+@keyframes demoPopIn{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes demoFadeOut{to{opacity:0}}
+.demo-video-container{margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.6);background:#000;aspect-ratio:16/9;max-width:900px}
+.demo-video-container video{width:100%;height:100%;object-fit:cover;display:block}
+.demo-video-hint{text-align:center;margin-top:15px;font-size:.8rem;color:var(--text-dim);font-style:italic;letter-spacing:.05em}
+.demo-music-hint{position:fixed;bottom:95px;right:20px;z-index:9998;background:rgba(11,11,15,.95);color:var(--gold);padding:10px 16px;border-radius:10px;font-size:.75rem;letter-spacing:.05em;border:1px solid var(--line);max-width:220px;text-align:center;opacity:0;animation:demoHintFade 8s ease forwards;pointer-events:none;line-height:1.4}
+.demo-music-hint::after{content:"";position:absolute;bottom:-6px;right:30px;width:12px;height:12px;background:rgba(11,11,15,.95);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+@keyframes demoHintFade{0%{opacity:0;transform:translateY(10px)}10%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-10px)}}
 </style>
 </head>
 <body>
@@ -436,20 +463,179 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 </div>
-<!-- SAMPLE DEMO MODAL -->
-<div class="modal" id="sampleModal">
-<div class="modal-card" style="max-width:900px;padding:20px">
-<button class="modal-close" onclick="closeSampleModal()">×</button>
-<h2 style="font-size:1.8rem;margin-bottom:15px">Sample <em>Invitation</em></h2>
-<p class="sub" style="margin-bottom:20px">Watch how your premium invitation will look and feel</p>
-<div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)">
-<video id="sampleVideo" controls playsinline style="width:100%;height:100%;object-fit:contain" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80">
-<source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video>
+<!-- SAMPLE DEMO MODAL (REPLACED WITH FULL LIVE DEMO ENGINE) -->
+<div class="modal" id="sampleModal" style="padding:0; background:var(--ink); align-items:flex-start;">
+    <div style="position:relative; width:100%; max-width:1200px; margin:0 auto; background:var(--ink); border-radius:0; overflow:hidden; box-shadow:0 0 50px rgba(0,0,0,.8);">
+        <!-- Demo Progress Bar -->
+        <div class="demo-progress"><div class="fill" id="progressFill"></div></div>
+        
+        <!-- Demo HUD -->
+        <div class="demo-hud">
+            <div class="rec"><span class="dot"></span> LIVE DEMO</div>
+            <div class="label" id="sceneLabel">Login Gate</div>
+            <div class="time" id="timeDisplay">0:00 / 1:00</div>
+        </div>
+
+        <!-- Floating Hint Bubble -->
+        <div class="demo-music-hint">💡 If music or video doesn't play, tap the floating <strong style="color:var(--gold)">♪ button</strong> in the corner</div>
+
+        <!-- Floating Music Toggle -->
+        <button class="music-toggle muted visible" id="demoMusicToggle" aria-label="Toggle background music" style="display:flex; z-index:9999;">
+            <div class="bars"><span></span><span></span><span></span><span></span></div>
+        </button>
+        <audio id="demoBgMusic" loop preload="auto"></audio>
+
+        <!-- Close Button for Demo -->
+        <button class="modal-close" onclick="closeSampleModal()" style="z-index:9999; top:15px; right:15px; background:rgba(11,11,15,.8);">×</button>
+
+        <!-- ===== SCENE 1: LOGIN GATE ===== -->
+        <div class="demo-gate" id="sec-gate">
+            <div class="demo-gate-visual"></div>
+            <div class="demo-gate-form-wrap">
+                <div class="gate-card">
+                    <h1>Welcome to <span>Our Day</span></h1>
+                    <p class="sub">A private celebration. Please enter your invitation code below.</p>
+                    <div class="field">
+                        <label>Invitation Code</label>
+                        <input type="text" id="demoCodeInput" placeholder="e.g. DCD-A3B9" readonly>
+                    </div>
+                    <button class="btn-gold" id="demoEnterBtn">Enter the Celebration</button>
+                    <div class="divider">OR</div>
+                    <button class="btn-ghost">🎬 Watch a Sample Invitation</button>
+                    <div class="gate-foot">By entering, you agree to keep this celebration a private affair.</div>
+                </div>
+                <div class="demo-code-hint">Code: DCD-A3B9</div>
+                <div class="demo-feature-hint">💡 Cinematic Video & Background Music are optional features</div>
+            </div>
+        </div>
+
+        <!-- ===== SCENE 2: HERO ===== -->
+        <section class="hero" id="sec-hero" style="min-height:80vh;">
+            <div class="hero-bg" style="background-image:url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=2000')"></div>
+            <canvas id="particles"></canvas>
+            <div class="hero-content">
+                <div class="hero-eyebrow eyebrow">Together with their families</div>
+                <h1 class="hero-names" id="heroNames"></h1>
+                <div class="hero-date"><span class="bar"></span>Saturday, the Thirty-First of January, 2026<span class="bar"></span></div>
+                <div class="countdown">
+                    <div class="cd-box"><div class="cd-num" id="cd-d">42</div><div class="cd-lbl">Days</div></div>
+                    <div class="cd-box"><div class="cd-num" id="cd-h">08</div><div class="cd-lbl">Hours</div></div>
+                    <div class="cd-box"><div class="cd-num" id="cd-m">24</div><div class="cd-lbl">Minutes</div></div>
+                    <div class="cd-box"><div class="cd-num" id="cd-s">16</div><div class="cd-lbl">Seconds</div></div>
+                </div>
+            </div>
+            <div class="scroll-ind">Scroll to begin</div>
+        </section>
+
+        <!-- ===== SCENE 3: SLIDESHOW ===== -->
+        <section class="sec" id="sec-slideshow">
+            <div class="sec-head reveal"><div class="eyebrow">Captured Moments</div><h2>A Cinematic <em>Journey</em></h2><div class="ornament">✦</div></div>
+            <div class="slideshow reveal" id="slideshowEl"></div>
+        </section>
+
+        <!-- ===== SCENE 4: STORY ===== -->
+        <section class="sec" id="sec-story">
+            <div class="sec-head reveal"><div class="eyebrow">Chapter One</div><h2>Our <em>Love Story</em></h2><div class="ornament">✦</div></div>
+            <div class="timeline">
+                <div class="tl-item reveal">
+                    <div class="tl-content"><div class="tl-year">2021</div><h3>Where It Began</h3><p>A chance meeting, a shared laugh, and the quiet certainty that something extraordinary had just begun.</p></div>
+                    <div class="tl-dot"></div>
+                    <div class="tl-img"><img src="https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-content"><div class="tl-year">2023</div><h3>The First Journey</h3><p>Mountains, midnight conversations, and the kind of silence only two people who truly understand each other can share.</p></div>
+                    <div class="tl-dot"></div>
+                    <div class="tl-img"><img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-content"><div class="tl-year">2025</div><h3>The Question</h3><p>Under a sky full of stars, with a ring and a promise — she said yes. We said always.</p></div>
+                    <div class="tl-dot"></div>
+                    <div class="tl-img"><img src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 5: VIDEO ===== -->
+        <section class="sec" id="sec-video">
+            <div class="sec-head reveal"><div class="eyebrow">Our Moment</div><h2>A Cinematic <em>Preview</em></h2><div class="ornament">✦</div></div>
+            <div class="demo-video-container reveal">
+                <video id="demoVideo" controls playsinline poster="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="demo-video-hint reveal">🎬 Short cinematic preview · Tap the floating ♪ button if music doesn't auto-play</div>
+        </section>
+
+        <!-- ===== SCENE 6: DETAILS ===== -->
+        <section class="sec" id="sec-details">
+            <div class="sec-head reveal"><div class="eyebrow">The Celebration</div><h2>Event <em>Details</em></h2><div class="ornament">✦</div></div>
+            <div class="details-grid">
+                <div class="detail-card reveal"><div class="detail-icon">✦</div><h3>The Date</h3><p>Saturday, January 31st, 2026</p><span class="hl">5:00 PM Onwards</span></div>
+                <div class="detail-card reveal"><div class="detail-icon">❖</div><h3>The Venue</h3><p>The Grand Palace Estate</p><span class="hl">Udaipur, Rajasthan</span><a href="https://maps.google.com/?q=City+Palace+Udaipur" target="_blank" class="map-link">Get Directions ↗</a></div>
+                <div class="detail-card reveal"><div class="detail-icon">✧</div><h3>Dress Code</h3><p>Black Tie & Traditional Elegance</p><span class="hl">Champagne · Ivory · Gold</span></div>
+                <div class="detail-card reveal"><div class="detail-icon">🎩</div><h3>Hosted By</h3><p>The Sharma & Verma Families</p><span class="hl">With Love</span></div>
+            </div>
+            <div class="schedule reveal">
+                <div class="sec-head" style="margin-top:80px;margin-bottom:40px"><div class="eyebrow">The Evening</div><h2 style="font-size:2rem">Schedule of <em>Events</em></h2></div>
+                <div class="sch-row"><div class="sch-time">4:00 PM</div><div class="sch-event">Guest Arrival & Welcome Drinks</div><div class="sch-loc">The Courtyard</div></div>
+                <div class="sch-row"><div class="sch-time">5:00 PM</div><div class="sch-event">The Wedding Ceremony</div><div class="sch-loc">The Garden Pavilion</div></div>
+                <div class="sch-row"><div class="sch-time">6:30 PM</div><div class="sch-event">Cocktails & Photographs</div><div class="sch-loc">The Terrace</div></div>
+                <div class="sch-row"><div class="sch-time">8:00 PM</div><div class="sch-event">Grand Dinner & Toasts</div><div class="sch-loc">The Ballroom</div></div>
+                <div class="sch-row"><div class="sch-time">10:00 PM</div><div class="sch-event">Dance & Celebration</div><div class="sch-loc">The Ballroom</div></div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 7: GALLERY ===== -->
+        <section class="sec" id="sec-gallery">
+            <div class="sec-head reveal"><div class="eyebrow">Moments</div><h2>Photo <em>Gallery</em></h2><div class="ornament">✦</div></div>
+            <div class="gallery reveal" id="galleryGrid"></div>
+        </section>
+
+        <!-- ===== SCENE 8: RSVP ===== -->
+        <section class="sec" id="sec-rsvp">
+            <div class="sec-head reveal"><div class="eyebrow">Your Presence</div><h2>Kindly <em>Respond</em></h2><div class="ornament">✦</div></div>
+            <div class="rsvp-wrap reveal">
+                <div class="rsvp-card">
+                    <div class="field"><label>Full Name</label><input type="text" value="Arya Sharma" readonly></div>
+                    <div class="field-row">
+                        <div class="field"><label>Will you attend?</label><select><option>Joyfully Accept</option></select></div>
+                        <div class="field"><label>Number of Guests</label><select><option>2 Guests</option></select></div>
+                    </div>
+                    <div class="field"><label>Meal Preference</label><select><option>Vegetarian</option></select></div>
+                    <div class="field"><label>A Note for the Hosts</label><textarea readonly>Cannot wait to celebrate with you both! 💛</textarea></div>
+                    <button class="btn-gold" id="demoSubmit">Send with Love</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="foot">
+            <div class="foot-names">Deep & Chota Don</div>
+            <div class="foot-date">31 · 01 · 2026 — Udaipur</div>
+            <button class="share-btn">✦ Share this Invitation</button>
+            <div class="foot-copy">CRAFTED WITH LOVE · MMXXVI</div>
+        </footer>
+
+        <!-- ===== SUCCESS OVERLAY ===== -->
+        <div class="confirm-overlay" id="confirmOverlay" style="z-index:310;">
+            <canvas id="confetti"></canvas>
+            <div class="confirm-card">
+                <div class="confirm-icon">✓</div>
+                <h2>Thank <em>You</em></h2>
+                <p>Dear Arya, your joyfully accepted response has been received. We can't wait to celebrate with you.</p>
+                <div class="confirm-details">
+                    <div class="row"><span>Status</span><span>Attending</span></div>
+                    <div class="row"><span>Guests</span><span>2</span></div>
+                    <div class="row"><span>Meal</span><span>Vegetarian</span></div>
+                    <div class="row"><span>Your Note</span><span style="max-width:60%;text-align:right">"Cannot wait to celebrate with you both! 💛"</span></div>
+                </div>
+                <button class="btn-gold" id="closeConfirm">Continue</button>
+            </div>
+        </div>
+    </div>
 </div>
-</div>
-</div>
+
 <!-- INQUIRY MODAL -->
 <div class="modal" id="inquiryModal">
 <div class="modal-card" style="max-width:550px">
@@ -511,23 +697,23 @@ Your browser does not support the video tag.
 </nav>
 <section class="hero" id="home">
 <div class="hero-bg" id="heroBg"></div>
-<canvas id="particles"></canvas>
+<canvas id="particlesMain"></canvas>
 <div class="hero-content">
 <div class="hero-eyebrow eyebrow" id="heroEyebrow">Together with their families</div>
-<h1 class="hero-names" id="heroNames"></h1>
+<h1 class="hero-names" id="heroNamesMain"></h1>
 <div class="hero-date" id="heroDate"></div>
 <div class="countdown" id="countdown">
-<div class="cd-box"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Days</div></div>
-<div class="cd-box"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Hours</div></div>
-<div class="cd-box"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Minutes</div></div>
-<div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Seconds</div></div>
+<div class="cd-box"><div class="cd-num" id="cd-d-main">00</div><div class="cd-lbl">Days</div></div>
+<div class="cd-box"><div class="cd-num" id="cd-h-main">00</div><div class="cd-lbl">Hours</div></div>
+<div class="cd-box"><div class="cd-num" id="cd-m-main">00</div><div class="cd-lbl">Minutes</div></div>
+<div class="cd-box"><div class="cd-num" id="cd-s-main">00</div><div class="cd-lbl">Seconds</div></div>
 </div>
 </div>
 <div class="scroll-ind">Scroll to begin</div>
 </section>
 <section class="sec" id="slideshow">
 <div class="sec-head reveal"><div class="eyebrow">Captured Moments</div><h2>A Cinematic <em>Journey</em></h2><div class="ornament">✦</div></div>
-<div class="slideshow reveal" id="slideshowEl"></div>
+<div class="slideshow reveal" id="slideshowElMain"></div>
 </section>
 <section class="sec" id="story">
 <div class="sec-head reveal"><div class="eyebrow">Chapter One</div><h2>Our <em>Story</em></h2><div class="ornament">✦</div></div>
@@ -541,7 +727,7 @@ Your browser does not support the video tag.
 </section>
 <section class="sec" id="gallery">
 <div class="sec-head reveal"><div class="eyebrow">Moments</div><h2>Photo <em>Gallery</em></h2><div class="ornament">✦</div></div>
-<div class="gallery reveal" id="galleryGrid"></div>
+<div class="gallery reveal" id="galleryGridMain"></div>
 </section>
 <section class="sec" id="rsvp">
 <div class="sec-head reveal"><div class="eyebrow">Your Presence</div><h2>Kindly <em>Respond</em></h2><div class="ornament">✦</div></div>
@@ -1043,14 +1229,14 @@ Your browser does not support the video tag.
 </div>
 </div>
 <div class="lightbox" id="lightbox"><button class="lb-close" id="lbClose">×</button><img id="lbImg" src="" alt=""></div>
-<div class="confirm-overlay" id="confirmOverlay">
-<canvas id="confetti"></canvas>
+<div class="confirm-overlay" id="mainConfirmOverlay">
+<canvas id="mainConfetti"></canvas>
 <div class="confirm-card">
 <div class="confirm-icon">✓</div>
 <h2>Thank <em>You</em></h2>
-<p id="confirmMsg">Your response has been received with gratitude.</p>
-<div class="confirm-details" id="confirmDetails"></div>
-<button class="btn-gold" id="closeConfirm">Continue</button>
+<p id="mainConfirmMsg">Your response has been received with gratitude.</p>
+<div class="confirm-details" id="mainConfirmDetails"></div>
+<button class="btn-gold" id="mainCloseConfirm">Continue</button>
 </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1068,112 +1254,107 @@ const bgMusic = document.getElementById('bgMusic');
 const musicToggle = document.getElementById('musicToggle');
 let musicEnabled = true;
 let musicInitialized = false;
-
 function initBackgroundMusic(musicUrl) {
-    if (!musicUrl || musicUrl.trim() === '') {
-        musicToggle.classList.remove('visible');
-        return;
-    }
-    bgMusic.src = musicUrl;
-    bgMusic.volume = 0.5;
-    bgMusic.loop = true;
-    musicToggle.classList.add('visible');
-    musicToggle.classList.add('playing');
-    musicToggle.classList.remove('muted');
-    musicInitialized = true;
-    // Attempt autoplay — will work because this is triggered by user's button click
-    const playPromise = bgMusic.play();
-    if (playPromise !== undefined) {
-        playPromise.catch(err => {
-            console.log('Autoplay blocked, user must toggle:', err);
-            musicToggle.classList.add('muted');
-            musicToggle.classList.remove('playing');
-        });
-    }
+if (!musicUrl || musicUrl.trim() === '') {
+musicToggle.classList.remove('visible');
+return;
 }
-
+bgMusic.src = musicUrl;
+bgMusic.volume = 0.5;
+bgMusic.loop = true;
+musicToggle.classList.add('visible');
+musicToggle.classList.add('playing');
+musicToggle.classList.remove('muted');
+musicInitialized = true;
+// Attempt autoplay — will work because this is triggered by user's button click
+const playPromise = bgMusic.play();
+if (playPromise !== undefined) {
+playPromise.catch(err => {
+console.log('Autoplay blocked, user must toggle:', err);
+musicToggle.classList.add('muted');
+musicToggle.classList.remove('playing');
+});
+}
+}
 function toggleMusic() {
-    if (!musicInitialized) return;
-    if (bgMusic.paused) {
-        bgMusic.play().then(() => {
-            musicToggle.classList.add('playing');
-            musicToggle.classList.remove('muted');
-            musicEnabled = true;
-        }).catch(err => console.log('Play error:', err));
-    } else {
-        bgMusic.pause();
-        musicToggle.classList.remove('playing');
-        musicToggle.classList.add('muted');
-        musicEnabled = false;
-    }
+if (!musicInitialized) return;
+if (bgMusic.paused) {
+bgMusic.play().then(() => {
+musicToggle.classList.add('playing');
+musicToggle.classList.remove('muted');
+musicEnabled = true;
+}).catch(err => console.log('Play error:', err));
+} else {
+bgMusic.pause();
+musicToggle.classList.remove('playing');
+musicToggle.classList.add('muted');
+musicEnabled = false;
 }
-
+}
 musicToggle.addEventListener('click', toggleMusic);
-
 function stopBackgroundMusic() {
-    bgMusic.pause();
-    bgMusic.currentTime = 0;
-    bgMusic.src = '';
-    musicToggle.classList.remove('visible');
-    musicToggle.classList.remove('playing');
-    musicToggle.classList.remove('muted');
-    musicInitialized = false;
+bgMusic.pause();
+bgMusic.currentTime = 0;
+bgMusic.src = '';
+musicToggle.classList.remove('visible');
+musicToggle.classList.remove('playing');
+musicToggle.classList.remove('muted');
+musicInitialized = false;
 }
-
 /* ============================================================
-🔐 HIDDEN GESTURE: 3-SECOND LONG PRESS ON "Welcome to Our Day"
+🔐 HIDDEN GESTURE: 3-SECOND LONG PRESS ON "Welcome to Our Day" x3 TIMES
 ============================================================ */
 (function setupLongPress() {
-    const gateTitle = document.getElementById('gateTitle');
-    const ring = document.getElementById('longPressRing');
-    if (!gateTitle || !ring) return;
-    let pressTimer = null;
-    let isPressed = false;
-    const HOLD_DURATION = 3000; // 3 seconds
-
-    function startPress(e) {
-        // Prevent default to avoid text selection on mobile
-        if (e.type === 'touchstart') {
-            // Don't prevent default on touchstart to allow scroll elsewhere
-        }
-        isPressed = true;
-        ring.classList.add('active');
-        pressTimer = setTimeout(() => {
-            if (isPressed) {
-                ring.classList.remove('active');
-                // Vibrate if available (mobile feedback)
-                if (navigator.vibrate) navigator.vibrate(50);
-                openAdminModal();
-                toast('🔐 Admin access unlocked ✦');
-            }
-            isPressed = false;
-        }, HOLD_DURATION);
-    }
-
-    function cancelPress() {
-        isPressed = false;
-        ring.classList.remove('active');
-        if (pressTimer) {
-            clearTimeout(pressTimer);
-            pressTimer = null;
-        }
-    }
-
-    // Mouse events (desktop)
-    gateTitle.addEventListener('mousedown', startPress);
-    gateTitle.addEventListener('mouseup', cancelPress);
-    gateTitle.addEventListener('mouseleave', cancelPress);
-    gateTitle.addEventListener('contextmenu', (e) => e.preventDefault());
-
-    // Touch events (mobile)
-    gateTitle.addEventListener('touchstart', (e) => {
-        startPress(e);
-    }, { passive: true });
-    gateTitle.addEventListener('touchend', cancelPress);
-    gateTitle.addEventListener('touchcancel', cancelPress);
-    gateTitle.addEventListener('touchmove', cancelPress);
+const gateTitle = document.getElementById('gateTitle');
+const ring = document.getElementById('longPressRing');
+if (!gateTitle || !ring) return;
+let pressTimer = null;
+let isPressed = false;
+let tapCount = 0; // Track number of successful 3-second holds
+const HOLD_DURATION = 3000; // 3 seconds
+function startPress(e) {
+isPressed = true;
+ring.classList.add('active');
+pressTimer = setTimeout(() => {
+if (isPressed) {
+ring.classList.remove('active');
+tapCount++;
+// Vibrate if available (mobile feedback)
+if (navigator.vibrate) navigator.vibrate(50);
+if (tapCount >= 3) {
+tapCount = 0; // Reset counter
+openAdminModal();
+toast('🔐 Admin access unlocked ✦');
+} else {
+toast(`🔒 Hold again (${tapCount}/3) ✦`);
+}
+}
+isPressed = false;
+}, HOLD_DURATION);
+}
+function cancelPress() {
+isPressed = false;
+ring.classList.remove('active');
+if (pressTimer) {
+clearTimeout(pressTimer);
+pressTimer = null;
+}
+// Optional: reset count if they release too early? 
+// Usually better to keep count unless they restart page.
+}
+// Mouse events (desktop)
+gateTitle.addEventListener('mousedown', startPress);
+gateTitle.addEventListener('mouseup', cancelPress);
+gateTitle.addEventListener('mouseleave', cancelPress);
+gateTitle.addEventListener('contextmenu', (e) => e.preventDefault());
+// Touch events (mobile)
+gateTitle.addEventListener('touchstart', (e) => {
+startPress(e);
+}, { passive: true });
+gateTitle.addEventListener('touchend', cancelPress);
+gateTitle.addEventListener('touchcancel', cancelPress);
+gateTitle.addEventListener('touchmove', cancelPress);
 })();
-
 const DESIGNS = [
 { id: 'classic', name: 'Classic Elegant', emoji: '✨', description: 'Centered, ornamental dividers, rounded cards',
 preview: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)',
@@ -1268,39 +1449,39 @@ return `https://drive.google.com/thumbnail?id=${input}&sz=w1000`;
 }
 return input;
 }
-const pCanvas = document.getElementById('particles'), pCtx = pCanvas.getContext('2d');
-let particles = [];
-function resizeP() { pCanvas.width = pCanvas.offsetWidth; pCanvas.height = pCanvas.offsetHeight }
-resizeP(); window.addEventListener('resize', resizeP);
-for (let i = 0; i < 40; i++) particles.push({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, r: Math.random() * 3 + 1, vx: (Math.random() - .5) * .3, vy: -Math.random() * .5 - .2, o: Math.random() * .5 + .2 });
-function drawP() {
-pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-particles.forEach(p => {
+const pCanvasMain = document.getElementById('particlesMain'), pCtxMain = pCanvasMain.getContext('2d');
+let particlesMain = [];
+function resizePM() { pCanvasMain.width = pCanvasMain.offsetWidth; pCanvasMain.height = pCanvasMain.offsetHeight }
+resizePM(); window.addEventListener('resize', resizePM);
+for (let i = 0; i < 40; i++) particlesMain.push({ x: Math.random() * pCanvasMain.width, y: Math.random() * pCanvasMain.height, r: Math.random() * 3 + 1, vx: (Math.random() - .5) * .3, vy: -Math.random() * .5 - .2, o: Math.random() * .5 + .2 });
+function drawPM() {
+pCtxMain.clearRect(0, 0, pCanvasMain.width, pCanvasMain.height);
+particlesMain.forEach(p => {
 p.x += p.vx; p.y += p.vy;
-if (p.y < -10) { p.y = pCanvas.height + 10; p.x = Math.random() * pCanvas.width }
-if (p.x < -10) p.x = pCanvas.width + 10; if (p.x > pCanvas.width + 10) p.x = -10;
-const g = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+if (p.y < -10) { p.y = pCanvasMain.height + 10; p.x = Math.random() * pCanvasMain.width }
+if (p.x < -10) p.x = pCanvasMain.width + 10; if (p.x > pCanvasMain.width + 10) p.x = -10;
+const g = pCtxMain.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
 g.addColorStop(0, `rgba(245,230,200,${p.o})`); g.addColorStop(.4, `rgba(212,175,55,${p.o * .5})`); g.addColorStop(1, 'rgba(212,175,55,0)');
-pCtx.fillStyle = g; pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); pCtx.fill();
+pCtxMain.fillStyle = g; pCtxMain.beginPath(); pCtxMain.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); pCtxMain.fill();
 });
-requestAnimationFrame(drawP);
+requestAnimationFrame(drawPM);
 }
-drawP();
+drawPM();
 let currentEventDate = null;
 function updateCD() {
 if (!currentEventDate) return;
 const now = Date.now(), d = currentEventDate - now;
-if (d < 0) { ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(i => document.getElementById(i).textContent = '00'); return }
-document.getElementById('cd-d').textContent = String(Math.floor(d / 86400000)).padStart(2, '0');
-document.getElementById('cd-h').textContent = String(Math.floor(d % 86400000 / 3600000)).padStart(2, '0');
-document.getElementById('cd-m').textContent = String(Math.floor(d % 3600000 / 60000)).padStart(2, '0');
-document.getElementById('cd-s').textContent = String(Math.floor(d % 60000 / 1000)).padStart(2, '0');
+if (d < 0) { ['cd-d-main', 'cd-h-main', 'cd-m-main', 'cd-s-main'].forEach(i => document.getElementById(i).textContent = '00'); return }
+document.getElementById('cd-d-main').textContent = String(Math.floor(d / 86400000)).padStart(2, '0');
+document.getElementById('cd-h-main').textContent = String(Math.floor(d % 86400000 / 3600000)).padStart(2, '0');
+document.getElementById('cd-m-main').textContent = String(Math.floor(d % 3600000 / 60000)).padStart(2, '0');
+document.getElementById('cd-s-main').textContent = String(Math.floor(d % 60000 / 1000)).padStart(2, '0');
 }
 setInterval(updateCD, 1000);
 let slideIndex = 0, slideInterval = null, slideImages = [];
 function initSlideshow(images) {
 slideImages = images || []; slideIndex = 0;
-const el = document.getElementById('slideshowEl');
+const el = document.getElementById('slideshowElMain');
 if (slideImages.length === 0) {
 el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-dim);font-style:italic">No images yet</div>';
 return;
@@ -1313,7 +1494,7 @@ el.addEventListener('mouseenter', stopSlideshow);
 el.addEventListener('mouseleave', startSlideshow);
 }
 function changeSlide(dir) { slideIndex = (slideIndex + dir + slideImages.length) % slideImages.length; updateSlides(); }
-function updateSlides() { document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === slideIndex)); }
+function updateSlides() { document.querySelectorAll('#slideshowElMain .slide').forEach((s, i) => s.classList.toggle('active', i === slideIndex)); }
 function startSlideshow() { stopSlideshow(); if (slideImages.length > 1) slideInterval = setInterval(() => changeSlide(1), 5000); }
 function stopSlideshow() { if (slideInterval) { clearInterval(slideInterval); slideInterval = null } }
 function getEventMessage(inv, format = 'plain') {
@@ -1484,7 +1665,7 @@ document.body.classList.add(`design-${design}`, `tpl-${design}`);
 document.getElementById('siteLogo').textContent = inv.names;
 document.getElementById('heroBg').style.backgroundImage = `url('${parseDriveUrl(inv.hero_image)}')`;
 document.getElementById('heroEyebrow').textContent = `A ${inv.type} Celebration`;
-const heroEl = document.getElementById('heroNames');
+const heroEl = document.getElementById('heroNamesMain');
 let html = '', delay = 0;
 [...inv.names].forEach(c => {
 if (c === ' ') { html += ' '; delay += .03 }
@@ -1560,16 +1741,15 @@ if (inv.video_url && (inv.video_url.includes('catbox.moe') || inv.video_url.incl
 vidSec.innerHTML = `<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div>`;
 } else vidSec.innerHTML = '';
 const gallerySection = document.getElementById('gallery');
-const galleryGrid = document.getElementById('galleryGrid');
+const galleryGrid = document.getElementById('galleryGridMain');
 if (allGalleryImages.length === 0) galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
 else { gallerySection.style.display = 'block'; renderGallery(showAllImages); }
 document.getElementById('footNames').textContent = inv.names;
 document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()} — ${inv.location || inv.venue}`;
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
 // 🎵 START BACKGROUND MUSIC
 if (inv.background_music) {
-    initBackgroundMusic(inv.background_music);
+initBackgroundMusic(inv.background_music);
 }
 }
 /* ============================================================
@@ -1588,7 +1768,7 @@ document.body.className = 'tpl-custom-ai';
 document.getElementById('siteLogo').textContent = inv.names;
 document.getElementById('heroBg').style.backgroundImage = `url('${parseDriveUrl(inv.hero_image)}')`;
 document.getElementById('heroEyebrow').textContent = `A ${inv.type} Celebration`;
-const heroEl = document.getElementById('heroNames');
+const heroEl = document.getElementById('heroNamesMain');
 let html = '', delay = 0;
 [...inv.names].forEach(c => {
 if (c === ' ') { html += ' '; delay += .03 }
@@ -1664,7 +1844,7 @@ if (inv.video_url && (inv.video_url.includes('catbox.moe') || inv.video_url.incl
 vidSec.innerHTML = `<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div>`;
 } else vidSec.innerHTML = '';
 const gallerySection = document.getElementById('gallery');
-const galleryGrid = document.getElementById('galleryGrid');
+const galleryGrid = document.getElementById('galleryGridMain');
 if (allGalleryImages.length === 0) galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
 else { gallerySection.style.display = 'block'; renderGallery(showAllImages); }
 document.getElementById('footNames').textContent = inv.names;
@@ -1672,7 +1852,7 @@ document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocal
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 function renderGallery(showAll) {
-const galleryGrid = document.getElementById('galleryGrid');
+const galleryGrid = document.getElementById('galleryGridMain');
 const MAX_VISIBLE = 10;
 const imagesToShow = showAll ? allGalleryImages : allGalleryImages.slice(0, MAX_VISIBLE);
 const remaining = allGalleryImages.length - MAX_VISIBLE;
@@ -1856,31 +2036,31 @@ e.target.reset();
 toggleGuestFields();
 });
 function showConfirmation(d) {
-document.getElementById('confirmMsg').textContent = d.attend === 'yes' ? `Dear ${d.name}, your joyfully accepted response has been received.` : `Dear ${d.name}, we're sorry you can't join us.`;
+document.getElementById('mainConfirmMsg').textContent = d.attend === 'yes' ? `Dear ${d.name}, your joyfully accepted response has been received.` : `Dear ${d.name}, we're sorry you can't join us.`;
 let detailsHtml = `<div class="row"><span>Status</span><span>${d.attend === 'yes' ? 'Attending' : 'Declined'}</span></div>`;
 if (d.attend === 'yes') detailsHtml += `<div class="row"><span>Guests</span><span>${d.guests}</span></div>`;
 if (d.msg) detailsHtml += `<div class="row"><span>Your Note</span><span style="max-width:60%;text-align:right">"${d.msg}"</span></div>`;
-document.getElementById('confirmDetails').innerHTML = detailsHtml;
-document.getElementById('confirmOverlay').classList.add('open');
-startConfetti();
+document.getElementById('mainConfirmDetails').innerHTML = detailsHtml;
+document.getElementById('mainConfirmOverlay').classList.add('open');
+startConfettiMain();
 }
-document.getElementById('closeConfirm').addEventListener('click', () => { document.getElementById('confirmOverlay').classList.remove('open'); stopConfetti() });
-const cCanvas = document.getElementById('confetti'), cCtx = cCanvas.getContext('2d');
-let confetti = [], cAnim = null;
-function resizeC() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight }
-function startConfetti() {
-resizeC(); confetti = [];
+document.getElementById('mainCloseConfirm').addEventListener('click', () => { document.getElementById('mainConfirmOverlay').classList.remove('open'); stopConfettiMain() });
+const cCanvasMain = document.getElementById('mainConfetti'), cCtxMain = cCanvasMain.getContext('2d');
+let confettiMain = [], cAnimMain = null;
+function resizeCM() { cCanvasMain.width = window.innerWidth; cCanvasMain.height = window.innerHeight }
+function startConfettiMain() {
+resizeCM(); confettiMain = [];
 const colors = ['#D4AF37', '#F5E6C8', '#E8C872', '#B8941F', '#FFF5DC'];
-for (let i = 0; i < 150; i++) confetti.push({ x: Math.random() * cCanvas.width, y: Math.random() * cCanvas.height - cCanvas.height, w: Math.random() * 8 + 4, h: Math.random() * 5 + 2, vx: (Math.random() - .5) * 3, vy: Math.random() * 3 + 2, r: Math.random() * 360, vr: (Math.random() - .5) * 10, c: colors[Math.floor(Math.random() * colors.length)] });
+for (let i = 0; i < 150; i++) confettiMain.push({ x: Math.random() * cCanvasMain.width, y: Math.random() * cCanvasMain.height - cCanvasMain.height, w: Math.random() * 8 + 4, h: Math.random() * 5 + 2, vx: (Math.random() - .5) * 3, vy: Math.random() * 3 + 2, r: Math.random() * 360, vr: (Math.random() - .5) * 10, c: colors[Math.floor(Math.random() * colors.length)] });
 function draw() {
-cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-confetti.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > cCanvas.height) { p.y = -20; p.x = Math.random() * cCanvas.width } cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.r * Math.PI / 180); cCtx.fillStyle = p.c; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtx.restore() });
-cAnim = requestAnimationFrame(draw);
+cCtxMain.clearRect(0, 0, cCanvasMain.width, cCanvasMain.height);
+confettiMain.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > cCanvasMain.height) { p.y = -20; p.x = Math.random() * cCanvasMain.width } cCtxMain.save(); cCtxMain.translate(p.x, p.y); cCtxMain.rotate(p.r * Math.PI / 180); cCtxMain.fillStyle = p.c; cCtxMain.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtxMain.restore() });
+cAnimMain = requestAnimationFrame(draw);
 }
 draw();
 }
-function stopConfetti() { if (cAnim) cancelAnimationFrame(cAnim); cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height) }
-window.addEventListener('resize', resizeC);
+function stopConfettiMain() { if (cAnimMain) cancelAnimationFrame(cAnimMain); cCtxMain.clearRect(0, 0, cCanvasMain.width, cCanvasMain.height) }
+window.addEventListener('resize', resizeCM);
 let currentShareInv = null;
 function openShareModal(inv) {
 currentShareInv = inv;
@@ -1927,14 +2107,21 @@ function sendHostViewWhatsApp() {
 if (!currentHostViewInv.whatsapp) { toast('⚠️ No WhatsApp set'); return; }
 const phone = currentHostViewInv.whatsapp.replace(/[^0-9]/g, '');
 const link = document.getElementById('hostViewLinkDisplay').textContent;
-const msg = `Hi! Please select your preferred card template + color theme for your invitation. You'll see 6 different card templates with UNIQUE layouts + animations + 25 color themes + AI Design Studio with LIVE preview:\n${link}\nThis is a one-time link.`;
+const msg = `Hi! Please select your preferred card template + color theme for your invitation. You'll see 6 different card templates with UNIQUE layouts + animations + 25 color themes + AI Design Studio with LIVE preview:
+${link}
+This is a one-time link.`;
 window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 function sendHostViewEmail() {
 if (!currentHostViewInv.email) { toast('⚠️ No email set'); return; }
 const link = document.getElementById('hostViewLinkDisplay').textContent;
 const subject = `Select Your Design - ${currentHostViewInv.names}`;
-const body = `Hello,\n\nPlease select your preferred card template + color theme for your invitation:\n${link}\n\nYou'll see 6 different card templates (each with a UNIQUE layout structure & animation style), 25 color themes, and an AI Design Studio to create custom templates — all with a FULL LIVE preview.\n\nThis is a one-time link.\n\nThank you!`;
+const body = `Hello,
+Please select your preferred card template + color theme for your invitation:
+${link}
+You'll see 6 different card templates (each with a UNIQUE layout structure & animation style), 25 color themes, and an AI Design Studio to create custom templates — all with a FULL LIVE preview.
+This is a one-time link.
+Thank you!`;
 window.location.href = `mailto:${currentHostViewInv.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 let aiSelectedKeywords = [];
@@ -2535,7 +2722,19 @@ currentPaymentInv = inv;
 await db.from('invitations').update({ status: 'waiting_for_payment' }).eq('id', id);
 const d = new Date(inv.event_date + 'T' + inv.event_time);
 const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-const paymentMsg = `🎉 *PAYMENT REQUEST* 🎉\n\nHello ${inv.host || 'Host'},\n\nYour invitation has been created and is ready for review.\n\n📋 *Event Details:*\n• Event: ${inv.type}\n• Names: ${inv.names}\n• Date: ${dateStr}\n• Venue: ${inv.venue}\n\n💰 *Payment Details:*\n• Amount: ₹${(inv.custom_price || 0).toLocaleString('en-IN')}\n• Device Limit: ${inv.device_limit || 10} devices\n\nPlease confirm payment to proceed with publishing your invitation.\n\nThank you! ✨`;
+const paymentMsg = `🎉 *PAYMENT REQUEST* 🎉
+Hello ${inv.host || 'Host'},
+Your invitation has been created and is ready for review.
+📋 *Event Details:*
+• Event: ${inv.type}
+• Names: ${inv.names}
+• Date: ${dateStr}
+• Venue: ${inv.venue}
+💰 *Payment Details:*
+• Amount: ₹${(inv.custom_price || 0).toLocaleString('en-IN')}
+• Device Limit: ${inv.device_limit || 10} devices
+Please confirm payment to proceed with publishing your invitation.
+Thank you! ✨`;
 document.getElementById('paymentHostPhone').textContent = inv.whatsapp ? `📱 ${inv.whatsapp}` : '⚠️ No WhatsApp set';
 document.getElementById('paymentRequestPreview').textContent = paymentMsg;
 document.getElementById('paymentRequestModal').classList.add('open');
@@ -2557,7 +2756,18 @@ if (error || !data.success) { toast('⚠️ Error: ' + (error?.message || data?.
 const { data: inv } = await db.from('invitations').select('*').eq('id', id).single();
 currentPaymentInv = inv;
 const baseUrl = window.location.origin + window.location.pathname;
-const receivedMsg = `✅ *PAYMENT RECEIVED - INVITATION PUBLISHED* ✅\n\nCongratulations! Your invitation is now live.\n\n🔑 *Your Invitation Code:*\n${inv.code}\n\n🔗 *Invitation Link:*\n${baseUrl}\n\n📋 *How to Share:*\n1. Share the link above with your guests\n2. Guests enter the code to view the invitation\n3. Each device can view multiple times\n\n🎉 Your invitation is ready to be shared!\n\nThank you for choosing Invitation Studio ✨`;
+const receivedMsg = `✅ *PAYMENT RECEIVED - INVITATION PUBLISHED* ✅
+Congratulations! Your invitation is now live.
+🔑 *Your Invitation Code:*
+${inv.code}
+🔗 *Invitation Link:*
+${baseUrl}
+📋 *How to Share:*
+1. Share the link above with your guests
+2. Guests enter the code to view the invitation
+3. Each device can view multiple times
+🎉 Your invitation is ready to be shared!
+Thank you for choosing Invitation Studio ✨`;
 document.getElementById('paymentReceivedPhone').textContent = inv.whatsapp ? `📱 ${inv.whatsapp}` : '⚠️ No WhatsApp set';
 document.getElementById('paymentReceivedPreview').textContent = receivedMsg;
 document.getElementById('paymentReceivedModal').classList.add('open');
@@ -3259,7 +3469,12 @@ const email = document.getElementById('inq-email').value;
 const phone = document.getElementById('inq-phone').value;
 const type = document.getElementById('inq-type').value;
 const message = document.getElementById('inq-message').value;
-return `Hello, I am ${name}.\n\nI have an inquiry regarding: *${type}*\n\n📧 Email: ${email}\n📞 Phone: ${phone}\n\n💬 Message:\n${message}`;
+return `Hello, I am ${name}.
+I have an inquiry regarding: *${type}*
+📧 Email: ${email}
+📞 Phone: ${phone}
+💬 Message:
+${message}`;
 }
 function sendInquiryWhatsApp(number) {
 const name = document.getElementById('inq-name').value;
@@ -3274,15 +3489,347 @@ window.location.href = `mailto:infoinvitationcardstudio@gmail.com?subject=${enco
 }
 function openSampleModal() {
 document.getElementById('sampleModal').classList.add('open');
-const video = document.getElementById('sampleVideo');
-if (video) { video.currentTime = 0; video.play().catch(() => {}); }
+startDemoEngine();
 }
 function closeSampleModal() {
 document.getElementById('sampleModal').classList.remove('open');
-const video = document.getElementById('sampleVideo');
-if (video) { video.pause(); video.currentTime = 0; }
+stopDemoEngine();
 }
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ============================================================
+   NEW LIVE DEMO ENGINE SCRIPT
+   ============================================================ */
+let demoRunning = false;
+let demoIdx = 0;
+let demoStart = performance.now();
+let demoElapsed = 0;
+let submitted = false;
+let codeTyped = false;
+
+const DEMO_CODE = 'DCD-A3B9';
+const SECTIONS = [
+  { id: 'sec-gate', name: 'Login Gate', pause: 5000, action: 'typeCode' },
+  { id: 'sec-hero', name: 'Hero + Countdown', pause: 6000 },
+  { id: 'sec-slideshow', name: 'Slideshow', pause: 5000 },
+  { id: 'sec-story', name: 'Love Story', pause: 6000 },
+  { id: 'sec-video', name: 'Cinematic Video', pause: 10000 },
+  { id: 'sec-details', name: 'Event Details', pause: 6000 },
+  { id: 'sec-gallery', name: 'Photo Gallery', pause: 5000 },
+  { id: 'sec-rsvp', name: 'RSVP Form', pause: 5000, action: 'submit' }
+];
+
+const TOTAL_DURATION = SECTIONS.reduce((s, x) => s + x.pause + 1500, 0) + 3000;
+
+function scrollToSection(id, cb) {
+  const el = document.getElementById(id);
+  if (!el) { cb && cb(); return; }
+  const target = el.offsetTop - 20;
+  const start = window.scrollY;
+  const distance = target - start;
+  const duration = 1500;
+  const startTime = performance.now();
+  function step(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const ease = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    window.scrollTo(0, start + distance * ease);
+    if (t < 1) requestAnimationFrame(step);
+    else cb && cb();
+  }
+  requestAnimationFrame(step);
+}
+
+function typeCodeEffect(cb) {
+  const input = document.getElementById('demoCodeInput');
+  if (!input) { cb && cb(); return; }
+  let i = 0;
+  input.value = '';
+  const interval = setInterval(() => {
+    if (i < DEMO_CODE.length) {
+      input.value += DEMO_CODE[i];
+      i++;
+    } else {
+      clearInterval(interval);
+      setTimeout(() => {
+        const btn = document.getElementById('demoEnterBtn');
+        btn.style.transform = 'scale(1.05)';
+        btn.style.boxShadow = '0 0 30px rgba(212,175,55,.8)';
+        setTimeout(() => {
+          btn.style.transform = '';
+          btn.style.boxShadow = '';
+          cb && cb();
+        }, 400);
+      }, 500);
+    }
+  }, 120);
+}
+
+function runDemo() {
+  if (!demoRunning) return;
+  if (demoIdx >= SECTIONS.length) {
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      demoIdx = 0;
+      demoStart = performance.now();
+      demoElapsed = 0;
+      submitted = false;
+      codeTyped = false;
+      document.getElementById('demoCodeInput').value = '';
+      document.getElementById('confirmOverlay').classList.remove('open');
+      stopConfetti();
+      const vid = document.getElementById('demoVideo');
+      if(vid) vid.pause();
+      runDemo();
+    }, 2500);
+    return;
+  }
+  const section = SECTIONS[demoIdx];
+  document.getElementById('sceneLabel').textContent = section.name;
+  scrollToSection(section.id, () => {
+    if (section.action === 'typeCode' && !codeTyped) {
+      codeTyped = true;
+      setTimeout(() => {
+        typeCodeEffect(() => {
+          setTimeout(() => { demoIdx++; runDemo(); }, 800);
+        });
+      }, 1500);
+      return;
+    }
+    if (section.action === 'submit' && !submitted) {
+      submitted = true;
+      setTimeout(() => {
+        document.getElementById('confirmOverlay').classList.add('open');
+        startConfetti();
+      }, 1500);
+    }
+    // Auto-play video when reaching video section
+    if (section.id === 'sec-video') {
+      const vid = document.getElementById('demoVideo');
+      if (vid) {
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      }
+    }
+    setTimeout(() => {
+      if (section.action === 'submit') {
+        setTimeout(() => {
+          document.getElementById('confirmOverlay').classList.remove('open');
+          stopConfetti();
+        }, 1500);
+      }
+      demoIdx++;
+      runDemo();
+    }, section.pause);
+  });
+}
+
+function updateProgress() {
+  if (demoRunning) {
+    demoElapsed = performance.now() - demoStart;
+    const progress = Math.min(demoElapsed / TOTAL_DURATION, 1);
+    document.getElementById('progressFill').style.width = (progress * 100) + '%';
+    const totalSec = Math.floor(TOTAL_DURATION / 1000);
+    const currSec = Math.floor(demoElapsed / 1000);
+    document.getElementById('timeDisplay').textContent = `0:${String(Math.min(currSec, totalSec)).padStart(2, '0')} / 0:${String(totalSec).padStart(2, '0')}`;
+  }
+  requestAnimationFrame(updateProgress);
+}
+
+function startConfetti() {
+  const cCanvas = document.getElementById('confetti'), cCtx = cCanvas.getContext('2d');
+  let confetti = [], cAnim = null;
+  cCanvas.width = cCanvas.offsetWidth; cCanvas.height = cCanvas.offsetHeight;
+  confetti = [];
+  const colors = ['#D4AF37', '#F5E6C8', '#E8C872', '#B8941F', '#FFF5DC'];
+  for (let i = 0; i < 150; i++) confetti.push({ x: Math.random() * cCanvas.width, y: Math.random() * cCanvas.height - cCanvas.height, w: Math.random() * 8 + 4, h: Math.random() * 5 + 2, vx: (Math.random() - .5) * 3, vy: Math.random() * 3 + 2, r: Math.random() * 360, vr: (Math.random() - .5) * 10, c: colors[Math.floor(Math.random() * colors.length)] });
+  function draw() {
+    cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+    confetti.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > cCanvas.height) { p.y = -20; p.x = Math.random() * cCanvas.width } cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.r * Math.PI / 180); cCtx.fillStyle = p.c; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtx.restore() });
+    cAnim = requestAnimationFrame(draw);
+  }
+  draw();
+}
+function stopConfetti() { 
+  const cCanvas = document.getElementById('confetti'), cCtx = cCanvas.getContext('2d');
+  cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+}
+
+/* ============================================================
+   🎵 DEMO BACKGROUND MUSIC
+   ============================================================ */
+const demoBgMusic = document.getElementById('demoBgMusic');
+const demoMusicToggle = document.getElementById('demoMusicToggle');
+
+// Reliable copyright-free demo track
+demoBgMusic.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+demoBgMusic.volume = 0.4;
+
+function autoStartDemoMusic() {
+  demoBgMusic.muted = true;
+  const playPromise = demoBgMusic.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      console.log('🎵 Demo Music auto-started (muted)');
+    }).catch(err => {
+      console.log('Demo Autoplay blocked:', err);
+    });
+  }
+}
+
+function unmuteOnInteraction() {
+  if (!demoBgMusic.muted) return;
+  demoBgMusic.muted = false;
+  demoMusicToggle.classList.remove('muted');
+  console.log('🎵 Demo Music unmuted on user interaction');
+  document.removeEventListener('click', unmuteOnInteraction);
+  document.removeEventListener('touchstart', unmuteOnInteraction);
+  document.removeEventListener('scroll', unmuteOnInteraction);
+  document.removeEventListener('keydown', unmuteOnInteraction);
+  document.removeEventListener('mousemove', unmuteOnInteraction);
+}
+
+demoMusicToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (demoBgMusic.paused) {
+    demoBgMusic.play();
+    demoBgMusic.muted = false;
+    demoMusicToggle.classList.remove('muted');
+  } else if (demoBgMusic.muted) {
+    demoBgMusic.muted = false;
+    demoMusicToggle.classList.remove('muted');
+  } else {
+    demoBgMusic.pause();
+    demoMusicToggle.classList.add('muted');
+  }
+});
+
+function startDemoEngine() {
+  demoRunning = true;
+  demoIdx = 0;
+  demoStart = performance.now();
+  demoElapsed = 0;
+  submitted = false;
+  codeTyped = false;
+  
+  // Init Demo Hero Names
+  const namesText = "Deep & Chota Don";
+  const heroEl = document.getElementById('heroNames');
+  let html = '', delay = 0;
+  [...namesText].forEach(c => {
+    if (c === ' ') { html += ' '; delay += .03 }
+    else if (c === '&') { html += `<span class="letter" style="animation-delay:${delay}s;color:var(--gold);font-family:var(--serif);font-style:italic">&</span>`; delay += .06 }
+    else { html += `<span class="letter" style="animation-delay:${delay}s">${c}</span>`; delay += .06 }
+  });
+  heroEl.innerHTML = html;
+
+  // Init Demo Particles
+  const pCanvas = document.getElementById('particles'), pCtx = pCanvas.getContext('2d');
+  let particles = [];
+  function resizeP() { pCanvas.width = pCanvas.offsetWidth; pCanvas.height = pCanvas.offsetHeight }
+  resizeP(); window.addEventListener('resize', resizeP);
+  for (let i = 0; i < 40; i++) particles.push({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, r: Math.random() * 3 + 1, vx: (Math.random() - .5) * .3, vy: -Math.random() * .5 - .2, o: Math.random() * .5 + .2 });
+  function drawP() {
+    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = pCanvas.height + 10; p.x = Math.random() * pCanvas.width }
+      if (p.x < -10) p.x = pCanvas.width + 10; if (p.x > pCanvas.width + 10) p.x = -10;
+      const g = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      g.addColorStop(0, `rgba(245,230,200,${p.o})`); g.addColorStop(.4, `rgba(212,175,55,${p.o * .5})`); g.addColorStop(1, 'rgba(212,175,55,0)');
+      pCtx.fillStyle = g; pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); pCtx.fill();
+    });
+    if(demoRunning) requestAnimationFrame(drawP);
+  }
+  drawP();
+
+  // Init Demo Countdown
+  let secs = 16, mins = 24, hrs = 8, days = 42;
+  setInterval(() => {
+    if(!demoRunning) return;
+    secs++;
+    if (secs >= 60) { secs = 0; mins++; }
+    if (mins >= 60) { mins = 0; hrs++; }
+    if (hrs >= 24) { hrs = 0; days++; }
+    document.getElementById('cd-s').textContent = String(secs).padStart(2, '0');
+    document.getElementById('cd-m').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-h').textContent = String(hrs).padStart(2, '0');
+    document.getElementById('cd-d').textContent = String(days).padStart(2, '0');
+  }, 1000);
+
+  // Init Demo Slideshow
+  const slideImages = [
+    'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    'https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    'https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    'https://images.pexels.com/photos/2253821/pexels-photo-2253821.jpeg?auto=compress&cs=tinysrgb&w=1200'
+  ];
+  const slideEl = document.getElementById('slideshowEl');
+  slideEl.innerHTML = slideImages.map((url, i) => `<div class="slide ${i === 0 ? 'active' : ''}" style="background-image:url('${url}')"></div>`).join('') + `
+    <button class="slide-arrow prev">‹</button>
+    <button class="slide-arrow next">›</button>`;
+  let slideIdx = 0;
+  function nextSlide() {
+    if(!demoRunning) return;
+    const slides = slideEl.querySelectorAll('.slide');
+    slides[slideIdx].classList.remove('active');
+    slideIdx = (slideIdx + 1) % slides.length;
+    slides[slideIdx].classList.add('active');
+  }
+  setInterval(nextSlide, 3000);
+
+  // Init Demo Gallery
+  const galleryImages = [
+    'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/2253821/pexels-photo-2253821.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1519132/pexels-photo-1519132.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1045543/pexels-photo-1045543.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/2253822/pexels-photo-2253822.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1519133/pexels-photo-1519133.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1045544/pexels-photo-1045544.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/2253823/pexels-photo-2253823.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1519134/pexels-photo-1519134.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1045545/pexels-photo-1045545.jpeg?auto=compress&cs=tinysrgb&w=800'
+  ];
+  let showAll = false;
+  function renderGallery() {
+    const grid = document.getElementById('galleryGrid');
+    const visible = showAll ? galleryImages : galleryImages.slice(0, 10);
+    const remaining = galleryImages.length - 10;
+    grid.innerHTML = visible.map(url => `<div class="gal-item"><img src="${url}" alt="" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a2e 0%,#D4AF37 100%)';this.style.display='none'"></div>`).join('') +
+      (!showAll && remaining > 0 ? `<div class="gal-more" onclick="showAllGallery()"><div class="plus">+</div><div class="count">${remaining} more</div></div>` : '');
+  }
+  window.showAllGallery = function() { showAll = true; renderGallery(); }
+  renderGallery();
+
+  // Scroll Reveal for Demo
+  const ioDemo = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ioDemo.unobserve(e.target) } });
+  }, { threshold: .15 });
+  document.querySelectorAll('#sampleModal .reveal').forEach(el => ioDemo.observe(el));
+
+  autoStartDemoMusic();
+  document.addEventListener('click', unmuteOnInteraction);
+  document.addEventListener('touchstart', unmuteOnInteraction);
+  document.addEventListener('scroll', unmuteOnInteraction);
+  document.addEventListener('keydown', unmuteOnInteraction);
+  document.addEventListener('mousemove', unmuteOnInteraction);
+
+  runDemo();
+  updateProgress();
+}
+
+function stopDemoEngine() {
+  demoRunning = false;
+  demoBgMusic.pause();
+  demoBgMusic.currentTime = 0;
+  document.removeEventListener('click', unmuteOnInteraction);
+  document.removeEventListener('touchstart', unmuteOnInteraction);
+  document.removeEventListener('scroll', unmuteOnInteraction);
+  document.removeEventListener('keydown', unmuteOnInteraction);
+  document.removeEventListener('mousemove', unmuteOnInteraction);
+}
 </script>
 </body>
 </html>
