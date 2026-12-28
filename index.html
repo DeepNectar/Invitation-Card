@@ -2127,9 +2127,8 @@ const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric'
 const storyBlock = buildStoryBlock(hostViewData.story, theme, design.id);
 const detailsBlock = buildDetailsBlock(inv, dateStr, theme, design.id);
 const scheduleBlock = buildScheduleBlock(hostViewData.schedule, theme, design.id);
-const videoBlock = buildVideoBlock(inv, theme, design.id);
-const galleryBlock = buildGalleryBlock(hostViewData.gallery, theme, design.id);
-const footerBlock = buildFooterBlock(inv, d, theme, design.id);
+const galleryBlock = buildGalleryBlock(hostViewData.gallery, theme);
+const footerBlock = buildFooterBlock(inv, d, theme);
 let previewHtml = '';
 if (design.id === 'classic') {
 previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%;font-family:'Cormorant Garamond',serif">
@@ -2145,7 +2144,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="margin-top:15px;font-size:.85rem;color:${theme.text}aa">${inv.event_time}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'editorial') {
@@ -2171,7 +2170,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div>${storyBlock || '<p style="color:'+theme.text+'88;font-style:italic">No story entries yet</p>'}</div>
 </div>
 </div>
-${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'minimal') {
@@ -2195,7 +2194,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 </div>
 ${storyBlock || '<p style="text-align:center;color:'+theme.text+'66;font-style:italic;font-weight:300;letter-spacing:.1em">No story entries yet</p>'}
 </div>
-${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'royal') {
@@ -2220,7 +2219,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="margin-top:10px;font-size:.85rem;color:${theme.text}aa">${inv.event_time}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'modern') {
@@ -2244,7 +2243,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 </div>
 ${storyBlock || '<p style="color:'+theme.text+'88;font-style:italic">No story entries yet</p>'}
 </div>
-${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'cinematic') {
@@ -2280,7 +2279,7 @@ previewHtml = `<div style="background:#000;color:${theme.text};min-height:100%;f
 ${storyBlock || '<p style="text-align:center;color:'+theme.text+'66;font-style:italic">No story entries yet</p>'}
 </div>
 </div>
-${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'bohemian') {
@@ -2297,7 +2296,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="font-family:'Lora',serif;font-size:1.1rem;letter-spacing:.15em;color:${theme.text};font-style:italic">${dateStr}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'artdeco') {
@@ -2318,7 +2317,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="font-family:'Montserrat',sans-serif;font-size:1rem;letter-spacing:.3em;color:${theme.text};text-transform:uppercase;font-weight:600">${dateStr}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'rustic') {
@@ -2335,7 +2334,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="font-family:'Lora',serif;font-size:1.1rem;letter-spacing:.2em;color:${theme.text}">${dateStr}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'floral') {
@@ -2354,7 +2353,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;letter-spacing:.2em;color:${theme.text}">${dateStr}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'vintage') {
@@ -2374,7 +2373,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="font-family:'Playfair Display',serif;font-size:1rem;letter-spacing:.2em;color:${theme.text}">${dateStr}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'tropical') {
@@ -2391,7 +2390,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;letter-spacing:.15em;color:${theme.text};font-weight:500">${dateStr}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 previewHtml += `
@@ -2624,123 +2623,26 @@ html += `
 html += `</div>`;
 return html;
 }
-function buildVideoBlock(inv, theme, designId) {
-if (!inv.video_url || !(inv.video_url.includes('catbox.moe') || inv.video_url.includes('.mp4'))) return '';
-const isArtDeco = designId === 'artdeco';
-const isRoyal = designId === 'royal';
-const isModern = designId === 'modern';
-const isCinematic = designId === 'cinematic';
-const isMinimal = designId === 'minimal';
-const isFloral = designId === 'floral';
-const isBohemian = designId === 'bohemian';
-const isRustic = designId === 'rustic';
-const isVintage = designId === 'vintage';
-const isTropical = designId === 'tropical';
-let containerStyle = 'margin:60px auto;max-width:850px;overflow:hidden;';
-let videoStyle = 'width:100%;display:block;background:#000;';
-let titleHtml = '';
-if (isCinematic) {
-containerStyle += 'border-top:3px solid #000;border-bottom:3px solid #000;box-shadow:0 30px 60px rgba(0,0,0,.8);';
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">A Cinematic Preview</div><h2 style="font-family:'Cinzel',serif;font-size:1.8rem;letter-spacing:.15em;text-transform:uppercase;color:${theme.text}">Our Moment</h2></div>`;
-} else if (isArtDeco) {
-containerStyle += `border:2px solid ${theme.primary};box-shadow:0 20px 50px rgba(0,0,0,.6);`;
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:700">Featured Film</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:${theme.text}">Our Moment</h2></div>`;
-} else if (isRoyal) {
-containerStyle += `border:2px solid ${theme.primary};box-shadow:0 20px 50px rgba(0,0,0,.6);`;
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:600">Chitra Vivah</div><h2 style="font-family:'Cinzel',serif;font-size:1.8rem;font-weight:600;letter-spacing:.1em;color:${theme.text}">Our Moment</h2></div>`;
-} else if (isModern) {
-containerStyle += `border-left:5px solid ${theme.primary};box-shadow:0 20px 50px rgba(0,0,0,.6);`;
-titleHtml = `<div style="margin-bottom:30px;padding-left:20px;border-left:4px solid ${theme.primary}"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:10px;font-weight:700">Featured Video</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;color:${theme.text}">Our Moment</h2></div>`;
-} else if (isMinimal) {
-containerStyle += 'border:1px solid rgba(255,255,255,0.1);';
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:300">Our Moment</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:${theme.text}">Featured Video</h2></div>`;
-} else if (isFloral) {
-containerStyle += 'border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.4);';
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:1.5rem;margin-bottom:10px">🌸</div><h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Our Moment</h2></div>`;
-} else if (isBohemian || isRustic) {
-containerStyle += 'border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);';
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:1.5rem;margin-bottom:10px">🌿</div><h2 style="font-family:'Sacramento',cursive;font-size:2.5rem;color:${theme.text}">Our Moment</h2></div>`;
-} else if (isVintage) {
-containerStyle += `border:1px solid ${theme.primary}60;box-shadow:0 20px 50px rgba(0,0,0,.5);`;
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-style:italic">A Cinematic Memory</div><h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:${theme.text}">Our Moment</h2></div>`;
-} else if (isTropical) {
-containerStyle += 'border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);';
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:1.5rem;margin-bottom:10px">🌴</div><h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Our Moment</h2></div>`;
-} else {
-containerStyle += 'border-radius:18px;border:1px solid rgba(212,175,55,.18);box-shadow:0 30px 60px rgba(0,0,0,.6);';
-titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Our Moment</div><h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">A Cinematic <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Preview</em></h2></div>`;
-}
-return `<div style="padding:60px 20px;max-width:900px;margin:0 auto">${titleHtml}<div style="${containerStyle}"><video ${videoStyle} controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div></div>`;
-}
-function buildGalleryBlock(gallery, theme, designId = 'classic') {
+function buildGalleryBlock(gallery, theme) {
 if (!gallery || gallery.length === 0) return '';
-const isArtDeco = designId === 'artdeco';
-const isModern = designId === 'modern';
-const isMinimal = designId === 'minimal';
-const isFloral = designId === 'floral';
-const isTropical = designId === 'tropical';
-const isVintage = designId === 'vintage';
-const isBohemian = designId === 'bohemian';
-const isRustic = designId === 'rustic';
-const isCinematic = designId === 'cinematic';
-let titleHtml = '';
-let gridStyle = 'display:grid;gap:10px;';
-let itemStyle = '';
-if (isArtDeco) {
-titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:700">Captured Moments</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:${theme.text}">Gallery</h2><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:2px;background:${theme.primary}"></div><div style="color:${theme.primary};font-size:1rem">◆</div><div style="width:60px;height:2px;background:${theme.primary}"></div></div></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(160px,1fr));';
-itemStyle = `aspect-ratio:1/1;border:1px solid ${theme.primary}40;border-radius:0;`;
-} else if (isModern) {
-titleHtml = `<div style="text-align:left;margin-bottom:40px;padding-left:20px;border-left:4px solid ${theme.primary}"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:10px;font-weight:700">Moments</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;color:${theme.text}">Gallery</h2></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(180px,1fr));';
-itemStyle = 'aspect-ratio:4/3;border-radius:0;';
-} else if (isMinimal) {
-titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:300">Moments</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:${theme.text}">Gallery</h2><div style="width:60px;height:1px;background:${theme.primary};margin:20px auto"></div></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;';
-itemStyle = 'aspect-ratio:1/1;border-radius:0;';
-} else if (isFloral) {
-titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:1.5rem;margin-bottom:10px">🌸</div><h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Gallery</h2><div style="width:80px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(180px,1fr));';
-itemStyle = 'aspect-ratio:4/3;border-radius:12px;';
-} else if (isTropical) {
-titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:1.5rem;margin-bottom:10px">🌴</div><h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Gallery</h2><div style="width:80px;height:3px;background:${theme.primary};margin:15px auto;border-radius:2px"></div></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(180px,1fr));';
-itemStyle = 'aspect-ratio:4/3;border-radius:12px;';
-} else if (isVintage) {
-titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-style:italic">Moments</div><h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:${theme.text}">Gallery</h2><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(170px,1fr));';
-itemStyle = `aspect-ratio:4/3;border:1px solid ${theme.primary}40;border-radius:4px;`;
-} else if (isBohemian || isRustic) {
-titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:1.5rem;margin-bottom:10px">🌿</div><h2 style="font-family:'Sacramento',cursive;font-size:2.5rem;color:${theme.text}">Gallery</h2><div style="width:60px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(170px,1fr));';
-itemStyle = 'aspect-ratio:4/3;border-radius:8px;';
-} else if (isCinematic) {
-titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Moments</div><h2 style="font-family:'Cinzel',serif;font-size:2rem;letter-spacing:.15em;text-transform:uppercase;font-weight:400;color:${theme.text}">Gallery</h2><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:25px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(180px,1fr));';
-itemStyle = 'aspect-ratio:16/9;border-radius:0;';
-} else {
-titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Moments</div><h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">Photo <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Gallery</em></h2><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}30"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}30"></div></div></div>`;
-gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(150px,1fr));';
-itemStyle = 'aspect-ratio:4/3;border-radius:8px;';
-}
-let html = `<div style="padding:60px 20px;max-width:1000px;margin:0 auto">${titleHtml}<div style="${gridStyle}">`;
+let html = `<div style="padding:60px 20px;max-width:1000px;margin:0 auto">`;
+html += `<div style="text-align:center;margin-bottom:40px">
+<div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Moments</div>
+<h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">Photo <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Gallery</em></h2>
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}30"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}30"></div></div>
+</div>`;
+html += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">`;
 gallery.slice(0, 8).forEach(url => {
 const imgUrl = parseDriveUrl(url);
-html += `<div style="${itemStyle}overflow:hidden;border:1px solid ${theme.primary}30;background:#000"><img src="${imgUrl}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"></div>`;
+html += `<div style="aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:1px solid ${theme.primary}30;background:#000"><img src="${imgUrl}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"></div>`;
 });
 html += `</div></div>`;
 return html;
 }
-function buildFooterBlock(inv, d, theme, designId = 'classic') {
-const isVintage = designId === 'vintage';
-const isFloral = designId === 'floral';
-const isTropical = designId === 'tropical';
-const isBohemian = designId === 'bohemian';
-const isRustic = designId === 'rustic';
-const nameFont = isVintage ? "'Playfair Display',serif;font-style:italic;" : (isFloral || isTropical || isBohemian || isRustic ? "'Dancing Script',cursive;" : "'Dancing Script',cursive;");
+function buildFooterBlock(inv, d, theme) {
 return `
 <div style="padding:50px 20px;text-align:center;border-top:1px solid ${theme.primary}20;margin-top:40px">
-<div style="font-family:${nameFont}font-size:2.2rem;color:${theme.primary};margin-bottom:12px">${inv.names}</div>
+<div style="font-family:'Dancing Script',cursive;font-size:2.2rem;color:${theme.primary};margin-bottom:12px">${inv.names}</div>
 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:${theme.text}80;font-size:1rem">${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()}</div>
 </div>`;
 }
