@@ -6,7 +6,7 @@
 <title>Invitation Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700;800;900&family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700;800;900&family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Oswald:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Sacramento&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -23,7 +23,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--ink);color:var(--text);overflow-x:hidden;line-height:1.6;cursor:none;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)/></svg>")}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60% 50% at 20% 10%, rgba(212,175,55,.08), transparent 60%),radial-gradient(50% 40% at 85% 85%, rgba(245,230,200,.05), transparent 60%)}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
 .gold{color:var(--gold)}
@@ -85,7 +85,6 @@ a{color:inherit;text-decoration:none}
 @media (max-width:900px){.sample-play-btn{display:none}}
 .admin-link{background:none;border:none;color:var(--gold);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;cursor:none;font-family:var(--sans);padding:5px 10px;transition:opacity .3s}
 .admin-link:hover{opacity:0.7}
-/* Long-press progress ring on gate title */
 .long-press-ring{position:absolute;top:-20px;right:-20px;width:40px;height:40px;pointer-events:none;opacity:0;transition:opacity .3s}
 .long-press-ring.active{opacity:1}
 .long-press-ring svg{transform:rotate(-90deg)}
@@ -104,7 +103,6 @@ nav.top.scrolled{padding:12px 5%}
 .nav-logout:hover{border-color:var(--gold);color:var(--gold)}
 .nav-toggle{display:none;background:none;border:none;color:var(--gold);font-size:1.4rem;cursor:none}
 @media (max-width:900px){.nav-links{position:fixed;top:70px;right:-100%;flex-direction:column;background:rgba(11,11,15,.95);padding:40px 30px;width:260px;height:calc(100vh - 70px);border-left:1px solid var(--line);transition:right .4s;gap:25px;align-items:flex-start}.nav-links.open{right:0}.nav-toggle{display:block}}
-/* Floating Music Toggle */
 .music-toggle{position:fixed;bottom:30px;right:30px;z-index:60;width:56px;height:56px;border-radius:50%;background:rgba(11,11,15,.7);backdrop-filter:blur(15px);border:1px solid var(--gold);color:var(--gold);font-size:1.4rem;cursor:none;display:none;align-items:center;justify-content:center;transition:all .3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .music-toggle.visible{display:flex}
 .music-toggle:hover{transform:scale(1.1);background:var(--gold);color:var(--ink)}
@@ -383,33 +381,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .ai-chip{display:inline-block;padding:8px 16px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:50px;color:var(--text-dim);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .3s;margin:4px}
 .ai-chip:hover,.ai-chip.active{background:rgba(212,175,55,.15);border-color:var(--gold);color:var(--gold)}
 .ai-preview-box{background:rgba(102,126,234,.05);border:1px solid rgba(102,126,234,.3);border-radius:12px;padding:20px;margin:20px 0;min-height:200px;overflow:hidden}
-
-/* ============================================================
-   NEW LIVE DEMO STYLES (Added for Sample Invitation)
-   ============================================================ */
-.demo-progress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:9998}
-.demo-progress .fill{height:100%;background:linear-gradient(90deg,#D4AF37,#F5E6C8);width:0;transition:width .2s linear;box-shadow:0 0 12px rgba(212,175,55,.5)}
-.demo-hud{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:14px;background:rgba(11,11,15,.75);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.3);padding:8px 18px;border-radius:50px}
-.demo-hud .rec{display:flex;align-items:center;gap:7px;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:#e8a0a0}
-.demo-hud .rec .dot{width:8px;height:8px;border-radius:50%;background:#e8a0a0;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.3}}
-.demo-hud .label{font-size:.72rem;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;min-width:160px;text-align:center}
-.demo-hud .time{font-size:.7rem;color:var(--text-dim);font-family:monospace}
-@media (max-width:600px){.demo-hud{gap:8px;padding:6px 12px}.demo-hud .label{min-width:100px;font-size:.6rem}.demo-hud .time{font-size:.6rem}}
-.demo-gate{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--ink)}
-.demo-gate-visual{position:relative;overflow:hidden;background-image:url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1600');background-size:cover;background-position:center}
-.demo-gate-visual::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,11,15,.7),rgba(11,11,15,.3))}
-.demo-gate-form-wrap{display:flex;align-items:center;justify-content:center;padding:40px;background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%)}
-.demo-code-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(212,175,55,.95);color:var(--ink);padding:16px 24px;border-radius:12px;font-family:monospace;font-size:1.3rem;letter-spacing:.2em;z-index:50;opacity:0;animation:demoPopIn .6s forwards,demoFadeOut .6s 3.5s forwards;pointer-events:none}
-.demo-feature-hint{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);background:rgba(11,11,15,.95);color:var(--gold);padding:14px 24px;border-radius:12px;font-family:var(--sans);font-size:.85rem;letter-spacing:.1em;z-index:50;opacity:0;animation:demoPopIn .6s 4.5s forwards,demoFadeOut .6s 8.5s forwards;pointer-events:none;border:1px solid var(--line);text-align:center;white-space:nowrap}
-@keyframes demoPopIn{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes demoFadeOut{to{opacity:0}}
-.demo-video-container{margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.6);background:#000;aspect-ratio:16/9;max-width:900px}
-.demo-video-container video{width:100%;height:100%;object-fit:cover;display:block}
-.demo-video-hint{text-align:center;margin-top:15px;font-size:.8rem;color:var(--text-dim);font-style:italic;letter-spacing:.05em}
-.demo-music-hint{position:fixed;bottom:95px;right:20px;z-index:9998;background:rgba(11,11,15,.95);color:var(--gold);padding:10px 16px;border-radius:10px;font-size:.75rem;letter-spacing:.05em;border:1px solid var(--line);max-width:220px;text-align:center;opacity:0;animation:demoHintFade 8s ease forwards;pointer-events:none;line-height:1.4}
-.demo-music-hint::after{content:"";position:absolute;bottom:-6px;right:30px;width:12px;height:12px;background:rgba(11,11,15,.95);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
-@keyframes demoHintFade{0%{opacity:0;transform:translateY(10px)}10%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-10px)}}
 </style>
 </head>
 <body>
@@ -423,7 +394,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <div class="loader-mark">I N V I T E</div>
 <div class="loader-bar"></div>
 </div>
-<!-- PUBLIC LOGIN GATE -->
 <div id="gate">
 <div class="gate-visual">
 <button class="sample-play-btn" onclick="openSampleModal()" aria-label="Watch sample invitation">
@@ -463,180 +433,19 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 </div>
-<!-- SAMPLE DEMO MODAL (REPLACED WITH FULL LIVE DEMO ENGINE) -->
-<div class="modal" id="sampleModal" style="padding:0; background:var(--ink); align-items:flex-start;">
-    <div style="position:relative; width:100%; max-width:1200px; margin:0 auto; background:var(--ink); border-radius:0; overflow:hidden; box-shadow:0 0 50px rgba(0,0,0,.8);">
-        <!-- Demo Progress Bar -->
-        <div class="demo-progress"><div class="fill" id="progressFill"></div></div>
-        
-        <!-- Demo HUD -->
-        <div class="demo-hud">
-            <div class="rec"><span class="dot"></span> LIVE DEMO</div>
-            <div class="label" id="sceneLabel">Login Gate</div>
-            <div class="time" id="timeDisplay">0:00 / 1:00</div>
-        </div>
-
-        <!-- Floating Hint Bubble -->
-        <div class="demo-music-hint">💡 If music or video doesn't play, tap the floating <strong style="color:var(--gold)">♪ button</strong> in the corner</div>
-
-        <!-- Floating Music Toggle -->
-        <button class="music-toggle muted visible" id="demoMusicToggle" aria-label="Toggle background music" style="display:flex; z-index:9999;">
-            <div class="bars"><span></span><span></span><span></span><span></span></div>
-        </button>
-        <audio id="demoBgMusic" loop preload="auto"></audio>
-
-        <!-- Close Button for Demo -->
-        <button class="modal-close" onclick="closeSampleModal()" style="z-index:9999; top:15px; right:15px; background:rgba(11,11,15,.8);">×</button>
-
-        <!-- ===== SCENE 1: LOGIN GATE ===== -->
-        <div class="demo-gate" id="sec-gate">
-            <div class="demo-gate-visual"></div>
-            <div class="demo-gate-form-wrap">
-                <div class="gate-card">
-                    <h1>Welcome to <span>Our Day</span></h1>
-                    <p class="sub">A private celebration. Please enter your invitation code below.</p>
-                    <div class="field">
-                        <label>Invitation Code</label>
-                        <input type="text" id="demoCodeInput" placeholder="e.g. DCD-A3B9" readonly>
-                    </div>
-                    <button class="btn-gold" id="demoEnterBtn">Enter the Celebration</button>
-                    <div class="divider">OR</div>
-                    <button class="btn-ghost">🎬 Watch a Sample Invitation</button>
-                    <div class="gate-foot">By entering, you agree to keep this celebration a private affair.</div>
-                </div>
-                <div class="demo-code-hint">Code: DCD-A3B9</div>
-                <div class="demo-feature-hint">💡 Cinematic Video & Background Music are optional features</div>
-            </div>
-        </div>
-
-        <!-- ===== SCENE 2: HERO ===== -->
-        <section class="hero" id="sec-hero" style="min-height:80vh;">
-            <div class="hero-bg" style="background-image:url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=2000')"></div>
-            <canvas id="particles"></canvas>
-            <div class="hero-content">
-                <div class="hero-eyebrow eyebrow">Together with their families</div>
-                <h1 class="hero-names" id="heroNames"></h1>
-                <div class="hero-date"><span class="bar"></span>Saturday, the Thirty-First of January, 2026<span class="bar"></span></div>
-                <div class="countdown">
-                    <div class="cd-box"><div class="cd-num" id="cd-d">42</div><div class="cd-lbl">Days</div></div>
-                    <div class="cd-box"><div class="cd-num" id="cd-h">08</div><div class="cd-lbl">Hours</div></div>
-                    <div class="cd-box"><div class="cd-num" id="cd-m">24</div><div class="cd-lbl">Minutes</div></div>
-                    <div class="cd-box"><div class="cd-num" id="cd-s">16</div><div class="cd-lbl">Seconds</div></div>
-                </div>
-            </div>
-            <div class="scroll-ind">Scroll to begin</div>
-        </section>
-
-        <!-- ===== SCENE 3: SLIDESHOW ===== -->
-        <section class="sec" id="sec-slideshow">
-            <div class="sec-head reveal"><div class="eyebrow">Captured Moments</div><h2>A Cinematic <em>Journey</em></h2><div class="ornament">✦</div></div>
-            <div class="slideshow reveal" id="slideshowEl"></div>
-        </section>
-
-        <!-- ===== SCENE 4: STORY ===== -->
-        <section class="sec" id="sec-story">
-            <div class="sec-head reveal"><div class="eyebrow">Chapter One</div><h2>Our <em>Love Story</em></h2><div class="ornament">✦</div></div>
-            <div class="timeline">
-                <div class="tl-item reveal">
-                    <div class="tl-content"><div class="tl-year">2021</div><h3>Where It Began</h3><p>A chance meeting, a shared laugh, and the quiet certainty that something extraordinary had just begun.</p></div>
-                    <div class="tl-dot"></div>
-                    <div class="tl-img"><img src="https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
-                </div>
-                <div class="tl-item reveal">
-                    <div class="tl-content"><div class="tl-year">2023</div><h3>The First Journey</h3><p>Mountains, midnight conversations, and the kind of silence only two people who truly understand each other can share.</p></div>
-                    <div class="tl-dot"></div>
-                    <div class="tl-img"><img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
-                </div>
-                <div class="tl-item reveal">
-                    <div class="tl-content"><div class="tl-year">2025</div><h3>The Question</h3><p>Under a sky full of stars, with a ring and a promise — she said yes. We said always.</p></div>
-                    <div class="tl-dot"></div>
-                    <div class="tl-img"><img src="https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=900" alt=""></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== SCENE 5: VIDEO ===== -->
-        <section class="sec" id="sec-video">
-            <div class="sec-head reveal"><div class="eyebrow">Our Moment</div><h2>A Cinematic <em>Preview</em></h2><div class="ornament">✦</div></div>
-            <div class="demo-video-container reveal">
-                <video id="demoVideo" controls playsinline poster="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200">
-                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-            <div class="demo-video-hint reveal">🎬 Short cinematic preview · Tap the floating ♪ button if music doesn't auto-play</div>
-        </section>
-
-        <!-- ===== SCENE 6: DETAILS ===== -->
-        <section class="sec" id="sec-details">
-            <div class="sec-head reveal"><div class="eyebrow">The Celebration</div><h2>Event <em>Details</em></h2><div class="ornament">✦</div></div>
-            <div class="details-grid">
-                <div class="detail-card reveal"><div class="detail-icon">✦</div><h3>The Date</h3><p>Saturday, January 31st, 2026</p><span class="hl">5:00 PM Onwards</span></div>
-                <div class="detail-card reveal"><div class="detail-icon">❖</div><h3>The Venue</h3><p>The Grand Palace Estate</p><span class="hl">Udaipur, Rajasthan</span><a href="https://maps.google.com/?q=City+Palace+Udaipur" target="_blank" class="map-link">Get Directions ↗</a></div>
-                <div class="detail-card reveal"><div class="detail-icon">✧</div><h3>Dress Code</h3><p>Black Tie & Traditional Elegance</p><span class="hl">Champagne · Ivory · Gold</span></div>
-                <div class="detail-card reveal"><div class="detail-icon">🎩</div><h3>Hosted By</h3><p>The Sharma & Verma Families</p><span class="hl">With Love</span></div>
-            </div>
-            <div class="schedule reveal">
-                <div class="sec-head" style="margin-top:80px;margin-bottom:40px"><div class="eyebrow">The Evening</div><h2 style="font-size:2rem">Schedule of <em>Events</em></h2></div>
-                <div class="sch-row"><div class="sch-time">4:00 PM</div><div class="sch-event">Guest Arrival & Welcome Drinks</div><div class="sch-loc">The Courtyard</div></div>
-                <div class="sch-row"><div class="sch-time">5:00 PM</div><div class="sch-event">The Wedding Ceremony</div><div class="sch-loc">The Garden Pavilion</div></div>
-                <div class="sch-row"><div class="sch-time">6:30 PM</div><div class="sch-event">Cocktails & Photographs</div><div class="sch-loc">The Terrace</div></div>
-                <div class="sch-row"><div class="sch-time">8:00 PM</div><div class="sch-event">Grand Dinner & Toasts</div><div class="sch-loc">The Ballroom</div></div>
-                <div class="sch-row"><div class="sch-time">10:00 PM</div><div class="sch-event">Dance & Celebration</div><div class="sch-loc">The Ballroom</div></div>
-            </div>
-        </section>
-
-        <!-- ===== SCENE 7: GALLERY ===== -->
-        <section class="sec" id="sec-gallery">
-            <div class="sec-head reveal"><div class="eyebrow">Moments</div><h2>Photo <em>Gallery</em></h2><div class="ornament">✦</div></div>
-            <div class="gallery reveal" id="galleryGrid"></div>
-        </section>
-
-        <!-- ===== SCENE 8: RSVP ===== -->
-        <section class="sec" id="sec-rsvp">
-            <div class="sec-head reveal"><div class="eyebrow">Your Presence</div><h2>Kindly <em>Respond</em></h2><div class="ornament">✦</div></div>
-            <div class="rsvp-wrap reveal">
-                <div class="rsvp-card">
-                    <div class="field"><label>Full Name</label><input type="text" value="Arya Sharma" readonly></div>
-                    <div class="field-row">
-                        <div class="field"><label>Will you attend?</label><select><option>Joyfully Accept</option></select></div>
-                        <div class="field"><label>Number of Guests</label><select><option>2 Guests</option></select></div>
-                    </div>
-                    <div class="field"><label>Meal Preference</label><select><option>Vegetarian</option></select></div>
-                    <div class="field"><label>A Note for the Hosts</label><textarea readonly>Cannot wait to celebrate with you both! 💛</textarea></div>
-                    <button class="btn-gold" id="demoSubmit">Send with Love</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== FOOTER ===== -->
-        <footer class="foot">
-            <div class="foot-names">Deep & Chota Don</div>
-            <div class="foot-date">31 · 01 · 2026 — Udaipur</div>
-            <button class="share-btn">✦ Share this Invitation</button>
-            <div class="foot-copy">CRAFTED WITH LOVE · MMXXVI</div>
-        </footer>
-
-        <!-- ===== SUCCESS OVERLAY ===== -->
-        <div class="confirm-overlay" id="confirmOverlay" style="z-index:310;">
-            <canvas id="confetti"></canvas>
-            <div class="confirm-card">
-                <div class="confirm-icon">✓</div>
-                <h2>Thank <em>You</em></h2>
-                <p>Dear Arya, your joyfully accepted response has been received. We can't wait to celebrate with you.</p>
-                <div class="confirm-details">
-                    <div class="row"><span>Status</span><span>Attending</span></div>
-                    <div class="row"><span>Guests</span><span>2</span></div>
-                    <div class="row"><span>Meal</span><span>Vegetarian</span></div>
-                    <div class="row"><span>Your Note</span><span style="max-width:60%;text-align:right">"Cannot wait to celebrate with you both! 💛"</span></div>
-                </div>
-                <button class="btn-gold" id="closeConfirm">Continue</button>
-            </div>
-        </div>
-    </div>
+<div class="modal" id="sampleModal">
+<div class="modal-card" style="max-width:900px;padding:20px">
+<button class="modal-close" onclick="closeSampleModal()">×</button>
+<h2 style="font-size:1.8rem;margin-bottom:15px">Sample <em>Invitation</em></h2>
+<p class="sub" style="margin-bottom:20px">Watch how your premium invitation will look and feel</p>
+<div style="width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)">
+<video id="sampleVideo" controls playsinline style="width:100%;height:100%;object-fit:contain" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80">
+<source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
 </div>
-
-<!-- INQUIRY MODAL -->
+</div>
+</div>
 <div class="modal" id="inquiryModal">
 <div class="modal-card" style="max-width:550px">
 <button class="modal-close" onclick="document.getElementById('inquiryModal').classList.remove('open')">×</button>
@@ -664,7 +473,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </form>
 </div>
 </div>
-<!-- HIDDEN ADMIN MODAL -->
 <div class="modal" id="adminSecretModal">
 <div class="modal-card" style="max-width:400px;text-align:center">
 <button class="modal-close" onclick="document.getElementById('adminSecretModal').classList.remove('open')">×</button>
@@ -680,7 +488,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </form>
 </div>
 </div>
-<!-- MAIN SITE -->
 <div id="site">
 <nav class="top" id="nav">
 <div class="nav-logo" id="siteLogo">Invitation</div>
@@ -697,23 +504,23 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </nav>
 <section class="hero" id="home">
 <div class="hero-bg" id="heroBg"></div>
-<canvas id="particlesMain"></canvas>
+<canvas id="particles"></canvas>
 <div class="hero-content">
 <div class="hero-eyebrow eyebrow" id="heroEyebrow">Together with their families</div>
-<h1 class="hero-names" id="heroNamesMain"></h1>
+<h1 class="hero-names" id="heroNames"></h1>
 <div class="hero-date" id="heroDate"></div>
 <div class="countdown" id="countdown">
-<div class="cd-box"><div class="cd-num" id="cd-d-main">00</div><div class="cd-lbl">Days</div></div>
-<div class="cd-box"><div class="cd-num" id="cd-h-main">00</div><div class="cd-lbl">Hours</div></div>
-<div class="cd-box"><div class="cd-num" id="cd-m-main">00</div><div class="cd-lbl">Minutes</div></div>
-<div class="cd-box"><div class="cd-num" id="cd-s-main">00</div><div class="cd-lbl">Seconds</div></div>
+<div class="cd-box"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Days</div></div>
+<div class="cd-box"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Hours</div></div>
+<div class="cd-box"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Minutes</div></div>
+<div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Seconds</div></div>
 </div>
 </div>
 <div class="scroll-ind">Scroll to begin</div>
 </section>
 <section class="sec" id="slideshow">
 <div class="sec-head reveal"><div class="eyebrow">Captured Moments</div><h2>A Cinematic <em>Journey</em></h2><div class="ornament">✦</div></div>
-<div class="slideshow reveal" id="slideshowElMain"></div>
+<div class="slideshow reveal" id="slideshowEl"></div>
 </section>
 <section class="sec" id="story">
 <div class="sec-head reveal"><div class="eyebrow">Chapter One</div><h2>Our <em>Story</em></h2><div class="ornament">✦</div></div>
@@ -727,7 +534,7 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </section>
 <section class="sec" id="gallery">
 <div class="sec-head reveal"><div class="eyebrow">Moments</div><h2>Photo <em>Gallery</em></h2><div class="ornament">✦</div></div>
-<div class="gallery reveal" id="galleryGridMain"></div>
+<div class="gallery reveal" id="galleryGrid"></div>
 </section>
 <section class="sec" id="rsvp">
 <div class="sec-head reveal"><div class="eyebrow">Your Presence</div><h2>Kindly <em>Respond</em></h2><div class="ornament">✦</div></div>
@@ -770,13 +577,10 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <div class="foot-copy" id="siteFooter">CRAFTED WITH LOVE · Invitation Studio</div>
 </footer>
 </div>
-<!-- FLOATING MUSIC TOGGLE -->
 <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
 <div class="bars"><span></span><span></span><span></span><span></span></div>
 </button>
-<!-- HIDDEN AUDIO ELEMENT -->
 <audio id="bgMusic" loop preload="auto"></audio>
-<!-- HOST VIEW -->
 <div id="hostView">
 <div class="host-view-wrap">
 <div class="host-view-head">
@@ -791,7 +595,7 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <div class="host-content">
 <div class="host-selection-panel">
 <h3>Step 1: Choose Your Card Template</h3>
-<p style="color:var(--text-dim);font-size:.85rem;margin-bottom:15px">6 distinct layouts — each has a completely different structure</p>
+<p style="color:var(--text-dim);font-size:.85rem;margin-bottom:15px">12 distinct layouts — each has a completely different structure & animation style</p>
 <div class="design-grid" id="hostDesignGrid"></div>
 <h3 style="margin-top:30px">Step 2: Choose Your Color Theme</h3>
 <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:15px">25 premium color palettes</p>
@@ -816,7 +620,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 </div>
-<!-- AI DESIGN STUDIO MODAL -->
 <div class="modal" id="aiStudioModal">
 <div class="modal-card" style="max-width:800px">
 <button class="modal-close" onclick="document.getElementById('aiStudioModal').classList.remove('open')">×</button>
@@ -832,6 +635,10 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <option value="minimal">◯ Minimal & Clean</option>
 <option value="bold">⚡ Bold & Impactful</option>
 <option value="elegant">✨ Elegant & Luxurious</option>
+<option value="bohemian">🌿 Bohemian & Earthy</option>
+<option value="rustic">🪵 Rustic & Vintage</option>
+<option value="tropical">🌴 Tropical & Fresh</option>
+<option value="floral">🌸 Floral & Soft</option>
 </select>
 </div>
 <div class="field">
@@ -843,6 +650,8 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <option value="green">🌿 Green & Natural</option>
 <option value="purple">👑 Purple & Royal</option>
 <option value="mono">🖤 Monochrome</option>
+<option value="earth">🪵 Earth & Brown</option>
+<option value="pastel">🌸 Pastel & Soft</option>
 <option value="custom">🎨 Custom (describe below)</option>
 </select>
 </div>
@@ -860,6 +669,8 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <span class="ai-chip" data-keyword="art-deco">🎭 Art Deco</span>
 <span class="ai-chip" data-keyword="tropical">🌴 Tropical</span>
 <span class="ai-chip" data-keyword="winter">❄️ Winter</span>
+<span class="ai-chip" data-keyword="minimal">◯ Minimal</span>
+<span class="ai-chip" data-keyword="royal">👑 Royal</span>
 </div>
 </div>
 <div class="field">
@@ -898,7 +709,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 </div>
-<!-- ADMIN DASHBOARD -->
 <div id="admin">
 <nav class="top">
 <div class="nav-logo">Invitation Studio</div>
@@ -964,7 +774,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 </div>
-<!-- INVITATION FORM MODAL -->
 <div class="modal" id="invModal">
 <div class="modal-card" style="max-width:850px">
 <button class="modal-close" id="modalClose">×</button>
@@ -1038,7 +847,7 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 <div class="field">
 <label>Card Template Design</label>
-<div class="hint" style="margin-bottom:10px">6 distinct card templates — each has a COMPLETELY DIFFERENT layout</div>
+<div class="hint" style="margin-bottom:10px">12 distinct card templates — each has a COMPLETELY DIFFERENT layout</div>
 <div class="design-grid" id="designGrid"></div>
 <input type="hidden" id="inv-design-layout" value="classic">
 </div>
@@ -1065,7 +874,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </form>
 </div>
 </div>
-<!-- UPGRADE DEVICES MODAL -->
 <div class="modal" id="upgradeModal">
 <div class="modal-card" style="max-width:500px">
 <button class="modal-close" onclick="document.getElementById('upgradeModal').classList.remove('open')">×</button>
@@ -1088,7 +896,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <button class="btn-gold" id="confirmUpgradeBtn" style="margin-top:20px">Confirm Upgrade</button>
 </div>
 </div>
-<!-- HOST VIEW LINK MODAL -->
 <div class="modal" id="hostViewModal">
 <div class="modal-card" style="max-width:550px">
 <button class="modal-close" onclick="document.getElementById('hostViewModal').classList.remove('open')">×</button>
@@ -1100,7 +907,7 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <div class="instr-text">
 <strong>How it works:</strong><br>
 1. Send this link to the host<br>
-2. Host sees 6 different card templates + 25 color themes + AI Studio<br>
+2. Host sees 12 different card templates + 25 color themes + AI Studio<br>
 3. Host selects preferred combination with LIVE preview<br>
 4. You review and publish after payment
 </div>
@@ -1112,7 +919,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <button class="btn-ghost" style="margin-top:10px" onclick="sendHostViewEmail()">✉️ Email to Host</button>
 </div>
 </div>
-<!-- PAYMENT MODALS -->
 <div class="modal" id="paymentRequestModal">
 <div class="modal-card" style="max-width:600px">
 <button class="modal-close" onclick="document.getElementById('paymentRequestModal').classList.remove('open')">×</button>
@@ -1151,7 +957,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 </div>
-<!-- IMPORT / EXPORT MODAL -->
 <div class="modal" id="ioModal">
 <div class="modal-card">
 <button class="modal-close" onclick="document.getElementById('ioModal').classList.remove('open')">×</button>
@@ -1196,7 +1001,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 </div>
-<!-- SHARE MODAL -->
 <div class="modal" id="shareModal">
 <div class="modal-card" style="max-width:600px">
 <button class="modal-close" onclick="document.getElementById('shareModal').classList.remove('open')">×</button>
@@ -1229,14 +1033,14 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 <div class="lightbox" id="lightbox"><button class="lb-close" id="lbClose">×</button><img id="lbImg" src="" alt=""></div>
-<div class="confirm-overlay" id="mainConfirmOverlay">
-<canvas id="mainConfetti"></canvas>
+<div class="confirm-overlay" id="confirmOverlay">
+<canvas id="confetti"></canvas>
 <div class="confirm-card">
 <div class="confirm-icon">✓</div>
 <h2>Thank <em>You</em></h2>
-<p id="mainConfirmMsg">Your response has been received with gratitude.</p>
-<div class="confirm-details" id="mainConfirmDetails"></div>
-<button class="btn-gold" id="mainCloseConfirm">Continue</button>
+<p id="confirmMsg">Your response has been received with gratitude.</p>
+<div class="confirm-details" id="confirmDetails"></div>
+<button class="btn-gold" id="closeConfirm">Continue</button>
 </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1247,9 +1051,6 @@ anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6I
 };
 const { createClient } = window.supabase;
 const db = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-/* ============================================================
-🎵 BACKGROUND MUSIC CONTROLLER
-============================================================ */
 const bgMusic = document.getElementById('bgMusic');
 const musicToggle = document.getElementById('musicToggle');
 let musicEnabled = true;
@@ -1266,7 +1067,6 @@ musicToggle.classList.add('visible');
 musicToggle.classList.add('playing');
 musicToggle.classList.remove('muted');
 musicInitialized = true;
-// Attempt autoplay — will work because this is triggered by user's button click
 const playPromise = bgMusic.play();
 if (playPromise !== undefined) {
 playPromise.catch(err => {
@@ -1301,33 +1101,22 @@ musicToggle.classList.remove('playing');
 musicToggle.classList.remove('muted');
 musicInitialized = false;
 }
-/* ============================================================
-🔐 HIDDEN GESTURE: 3-SECOND LONG PRESS ON "Welcome to Our Day" x3 TIMES
-============================================================ */
 (function setupLongPress() {
 const gateTitle = document.getElementById('gateTitle');
 const ring = document.getElementById('longPressRing');
 if (!gateTitle || !ring) return;
 let pressTimer = null;
 let isPressed = false;
-let tapCount = 0; // Track number of successful 3-second holds
-const HOLD_DURATION = 3000; // 3 seconds
+const HOLD_DURATION = 3000;
 function startPress(e) {
 isPressed = true;
 ring.classList.add('active');
 pressTimer = setTimeout(() => {
 if (isPressed) {
 ring.classList.remove('active');
-tapCount++;
-// Vibrate if available (mobile feedback)
 if (navigator.vibrate) navigator.vibrate(50);
-if (tapCount >= 3) {
-tapCount = 0; // Reset counter
 openAdminModal();
 toast('🔐 Admin access unlocked ✦');
-} else {
-toast(`🔒 Hold again (${tapCount}/3) ✦`);
-}
 }
 isPressed = false;
 }, HOLD_DURATION);
@@ -1339,15 +1128,11 @@ if (pressTimer) {
 clearTimeout(pressTimer);
 pressTimer = null;
 }
-// Optional: reset count if they release too early? 
-// Usually better to keep count unless they restart page.
 }
-// Mouse events (desktop)
 gateTitle.addEventListener('mousedown', startPress);
 gateTitle.addEventListener('mouseup', cancelPress);
 gateTitle.addEventListener('mouseleave', cancelPress);
 gateTitle.addEventListener('contextmenu', (e) => e.preventDefault());
-// Touch events (mobile)
 gateTitle.addEventListener('touchstart', (e) => {
 startPress(e);
 }, { passive: true });
@@ -1356,24 +1141,18 @@ gateTitle.addEventListener('touchcancel', cancelPress);
 gateTitle.addEventListener('touchmove', cancelPress);
 })();
 const DESIGNS = [
-{ id: 'classic', name: 'Classic Elegant', emoji: '✨', description: 'Centered, ornamental dividers, rounded cards',
-preview: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)',
-mockup: { heroBg: 'linear-gradient(135deg,#1a1a22,#2a2a35)', nameFont: 'cursive', titleStyle: 'centered', cardShape: 'rounded', accent: '#D4AF37' }},
-{ id: 'editorial', name: 'Editorial', emoji: '📰', description: 'Left-aligned, asymmetric magazine grid, sharp corners',
-preview: 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)',
-mockup: { heroBg: 'linear-gradient(135deg,#2a2a2a,#1a1a1a)', nameFont: 'serif-bold', titleStyle: 'left', cardShape: 'square', accent: '#D4AF37' }},
-{ id: 'minimal', name: 'Minimal', emoji: '◯', description: 'Ultra-clean, hairline dividers, no fills',
-preview: 'linear-gradient(135deg, #1a1a1f 0%, #2a2a30 100%)',
-mockup: { heroBg: 'linear-gradient(135deg,#1a1a1f,#2a2a30)', nameFont: 'sans-thin', titleStyle: 'centered', cardShape: 'square', accent: '#C0C0C0' }},
-{ id: 'royal', name: 'Royal Indian', emoji: '👑', description: 'Ornate borders, mandala corners, traditional',
-preview: 'linear-gradient(135deg, #2D0A0A 0%, #4A1010 100%)',
-mockup: { heroBg: 'linear-gradient(135deg,#2D0A0A,#4A1010)', nameFont: 'script-large', titleStyle: 'centered-framed', cardShape: 'ornate', accent: '#C9A25C' }},
-{ id: 'modern', name: 'Modern Geometric', emoji: '◼️', description: 'Angular blocks, bold accent bars, uppercase',
-preview: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)',
-mockup: { heroBg: 'linear-gradient(135deg,#0a0a0a,#1a1a1a)', nameFont: 'sans-bold', titleStyle: 'left', cardShape: 'angular', accent: '#D4AF37' }},
-{ id: 'cinematic', name: 'Cinematic', emoji: '🎬', description: 'Full-bleed, letterbox bars, dramatic',
-preview: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
-mockup: { heroBg: 'linear-gradient(180deg,#000,#1a1a1a)', nameFont: 'serif-caps', titleStyle: 'centered', cardShape: 'square', accent: '#D4AF37' }}
+{ id: 'classic', name: 'Classic Elegant', emoji: '✨', description: 'Centered, ornamental dividers, rounded cards', preview: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', mockup: { heroBg: 'linear-gradient(135deg,#1a1a22,#2a2a35)', nameFont: 'cursive', titleStyle: 'centered', cardShape: 'rounded', accent: '#D4AF37' }},
+{ id: 'editorial', name: 'Editorial', emoji: '📰', description: 'Left-aligned, asymmetric magazine grid, sharp corners', preview: 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)', mockup: { heroBg: 'linear-gradient(135deg,#2a2a2a,#1a1a1a)', nameFont: 'serif-bold', titleStyle: 'left', cardShape: 'square', accent: '#D4AF37' }},
+{ id: 'minimal', name: 'Minimal', emoji: '◯', description: 'Ultra-clean, hairline dividers, no fills', preview: 'linear-gradient(135deg, #1a1a1f 0%, #2a2a30 100%)', mockup: { heroBg: 'linear-gradient(135deg,#1a1a1f,#2a2a30)', nameFont: 'sans-thin', titleStyle: 'centered', cardShape: 'square', accent: '#C0C0C0' }},
+{ id: 'royal', name: 'Royal Indian', emoji: '👑', description: 'Ornate borders, mandala corners, traditional', preview: 'linear-gradient(135deg, #2D0A0A 0%, #4A1010 100%)', mockup: { heroBg: 'linear-gradient(135deg,#2D0A0A,#4A1010)', nameFont: 'script-large', titleStyle: 'centered-framed', cardShape: 'ornate', accent: '#C9A25C' }},
+{ id: 'modern', name: 'Modern Geometric', emoji: '◼️', description: 'Angular blocks, bold accent bars, uppercase', preview: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)', mockup: { heroBg: 'linear-gradient(135deg,#0a0a0a,#1a1a1a)', nameFont: 'sans-bold', titleStyle: 'left', cardShape: 'angular', accent: '#D4AF37' }},
+{ id: 'cinematic', name: 'Cinematic', emoji: '🎬', description: 'Full-bleed, letterbox bars, dramatic', preview: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)', mockup: { heroBg: 'linear-gradient(180deg,#000,#1a1a1a)', nameFont: 'serif-caps', titleStyle: 'centered', cardShape: 'square', accent: '#D4AF37' }},
+{ id: 'bohemian', name: 'Bohemian Dream', emoji: '🌿', description: 'Earthy tones, floral accents, relaxed typography', preview: 'linear-gradient(135deg, #2D2A26 0%, #4A453E 100%)', mockup: { heroBg: 'linear-gradient(135deg,#2D2A26,#4A453E)', nameFont: 'script-large', titleStyle: 'centered', cardShape: 'rounded', accent: '#D4A76A' }},
+{ id: 'artdeco', name: 'Art Deco Glam', emoji: '🥂', description: 'Geometric patterns, gold & black, 1920s luxury', preview: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)', mockup: { heroBg: 'linear-gradient(135deg,#000,#1a1a1a)', nameFont: 'sans-bold', titleStyle: 'centered-framed', cardShape: 'square', accent: '#D4AF37' }},
+{ id: 'rustic', name: 'Rustic Charm', emoji: '🪵', description: 'Warm browns, textured backgrounds, vintage feel', preview: 'linear-gradient(135deg, #3E2723 0%, #5D4037 100%)', mockup: { heroBg: 'linear-gradient(135deg,#3E2723,#5D4037)', nameFont: 'script-large', titleStyle: 'centered', cardShape: 'rounded', accent: '#D7CCC8' }},
+{ id: 'floral', name: 'Botanical Floral', emoji: '🌸', description: 'Soft pastels, delicate botanical elements', preview: 'linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%)', mockup: { heroBg: 'linear-gradient(135deg,#FCE4EC,#F8BBD0)', nameFont: 'cursive', titleStyle: 'centered', cardShape: 'rounded', accent: '#880E4F' }},
+{ id: 'vintage', name: 'Vintage Sepia', emoji: '📜', description: 'Nostalgic feel, sepia tones, classic serif', preview: 'linear-gradient(135deg, #1F1810 0%, #302518 100%)', mockup: { heroBg: 'linear-gradient(135deg,#1F1810,#302518)', nameFont: 'serif-bold', titleStyle: 'centered-framed', cardShape: 'rounded', accent: '#D2B48C' }},
+{ id: 'tropical', name: 'Tropical Paradise', emoji: '🌴', description: 'Vibrant greens, fresh feel, modern playful', preview: 'linear-gradient(135deg, #0A1F1A 0%, #103025 100%)', mockup: { heroBg: 'linear-gradient(135deg,#0A1F1A,#103025)', nameFont: 'cursive', titleStyle: 'centered', cardShape: 'rounded', accent: '#50C878' }}
 ];
 const THEMES = [
 { id: 'classic-gold', name: 'Classic Gold', emoji: '✨', bg: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', primary: '#D4AF37', secondary: '#F5E6C8', text: '#EDE8DD' },
@@ -1449,39 +1228,39 @@ return `https://drive.google.com/thumbnail?id=${input}&sz=w1000`;
 }
 return input;
 }
-const pCanvasMain = document.getElementById('particlesMain'), pCtxMain = pCanvasMain.getContext('2d');
-let particlesMain = [];
-function resizePM() { pCanvasMain.width = pCanvasMain.offsetWidth; pCanvasMain.height = pCanvasMain.offsetHeight }
-resizePM(); window.addEventListener('resize', resizePM);
-for (let i = 0; i < 40; i++) particlesMain.push({ x: Math.random() * pCanvasMain.width, y: Math.random() * pCanvasMain.height, r: Math.random() * 3 + 1, vx: (Math.random() - .5) * .3, vy: -Math.random() * .5 - .2, o: Math.random() * .5 + .2 });
-function drawPM() {
-pCtxMain.clearRect(0, 0, pCanvasMain.width, pCanvasMain.height);
-particlesMain.forEach(p => {
+const pCanvas = document.getElementById('particles'), pCtx = pCanvas.getContext('2d');
+let particles = [];
+function resizeP() { pCanvas.width = pCanvas.offsetWidth; pCanvas.height = pCanvas.offsetHeight }
+resizeP(); window.addEventListener('resize', resizeP);
+for (let i = 0; i < 40; i++) particles.push({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, r: Math.random() * 3 + 1, vx: (Math.random() - .5) * .3, vy: -Math.random() * .5 - .2, o: Math.random() * .5 + .2 });
+function drawP() {
+pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+particles.forEach(p => {
 p.x += p.vx; p.y += p.vy;
-if (p.y < -10) { p.y = pCanvasMain.height + 10; p.x = Math.random() * pCanvasMain.width }
-if (p.x < -10) p.x = pCanvasMain.width + 10; if (p.x > pCanvasMain.width + 10) p.x = -10;
-const g = pCtxMain.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+if (p.y < -10) { p.y = pCanvas.height + 10; p.x = Math.random() * pCanvas.width }
+if (p.x < -10) p.x = pCanvas.width + 10; if (p.x > pCanvas.width + 10) p.x = -10;
+const g = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
 g.addColorStop(0, `rgba(245,230,200,${p.o})`); g.addColorStop(.4, `rgba(212,175,55,${p.o * .5})`); g.addColorStop(1, 'rgba(212,175,55,0)');
-pCtxMain.fillStyle = g; pCtxMain.beginPath(); pCtxMain.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); pCtxMain.fill();
+pCtx.fillStyle = g; pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); pCtx.fill();
 });
-requestAnimationFrame(drawPM);
+requestAnimationFrame(drawP);
 }
-drawPM();
+drawP();
 let currentEventDate = null;
 function updateCD() {
 if (!currentEventDate) return;
 const now = Date.now(), d = currentEventDate - now;
-if (d < 0) { ['cd-d-main', 'cd-h-main', 'cd-m-main', 'cd-s-main'].forEach(i => document.getElementById(i).textContent = '00'); return }
-document.getElementById('cd-d-main').textContent = String(Math.floor(d / 86400000)).padStart(2, '0');
-document.getElementById('cd-h-main').textContent = String(Math.floor(d % 86400000 / 3600000)).padStart(2, '0');
-document.getElementById('cd-m-main').textContent = String(Math.floor(d % 3600000 / 60000)).padStart(2, '0');
-document.getElementById('cd-s-main').textContent = String(Math.floor(d % 60000 / 1000)).padStart(2, '0');
+if (d < 0) { ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(i => document.getElementById(i).textContent = '00'); return }
+document.getElementById('cd-d').textContent = String(Math.floor(d / 86400000)).padStart(2, '0');
+document.getElementById('cd-h').textContent = String(Math.floor(d % 86400000 / 3600000)).padStart(2, '0');
+document.getElementById('cd-m').textContent = String(Math.floor(d % 3600000 / 60000)).padStart(2, '0');
+document.getElementById('cd-s').textContent = String(Math.floor(d % 60000 / 1000)).padStart(2, '0');
 }
 setInterval(updateCD, 1000);
 let slideIndex = 0, slideInterval = null, slideImages = [];
 function initSlideshow(images) {
 slideImages = images || []; slideIndex = 0;
-const el = document.getElementById('slideshowElMain');
+const el = document.getElementById('slideshowEl');
 if (slideImages.length === 0) {
 el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-dim);font-style:italic">No images yet</div>';
 return;
@@ -1494,7 +1273,7 @@ el.addEventListener('mouseenter', stopSlideshow);
 el.addEventListener('mouseleave', startSlideshow);
 }
 function changeSlide(dir) { slideIndex = (slideIndex + dir + slideImages.length) % slideImages.length; updateSlides(); }
-function updateSlides() { document.querySelectorAll('#slideshowElMain .slide').forEach((s, i) => s.classList.toggle('active', i === slideIndex)); }
+function updateSlides() { document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('active', i === slideIndex)); }
 function startSlideshow() { stopSlideshow(); if (slideImages.length > 1) slideInterval = setInterval(() => changeSlide(1), 5000); }
 function stopSlideshow() { if (slideInterval) { clearInterval(slideInterval); slideInterval = null } }
 function getEventMessage(inv, format = 'plain') {
@@ -1645,12 +1424,10 @@ let showAllImages = false;
 async function renderSite(inv) {
 currentInv = inv;
 showAllImages = false;
-// Check if invitation uses custom AI template
 if (inv.custom_template_id && inv.design_layout === 'custom-ai') {
 const { data: customTemplate, error } = await db.from('custom_templates').select('*').eq('id', inv.custom_template_id).single();
 if (!error && customTemplate && customTemplate.status === 'approved') {
 await renderCustomAITemplate(customTemplate, inv);
-// Start background music after AI template renders
 if (inv.background_music) initBackgroundMusic(inv.background_music);
 return;
 }
@@ -1665,7 +1442,7 @@ document.body.classList.add(`design-${design}`, `tpl-${design}`);
 document.getElementById('siteLogo').textContent = inv.names;
 document.getElementById('heroBg').style.backgroundImage = `url('${parseDriveUrl(inv.hero_image)}')`;
 document.getElementById('heroEyebrow').textContent = `A ${inv.type} Celebration`;
-const heroEl = document.getElementById('heroNamesMain');
+const heroEl = document.getElementById('heroNames');
 let html = '', delay = 0;
 [...inv.names].forEach(c => {
 if (c === ' ') { html += ' '; delay += .03 }
@@ -1741,20 +1518,16 @@ if (inv.video_url && (inv.video_url.includes('catbox.moe') || inv.video_url.incl
 vidSec.innerHTML = `<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div>`;
 } else vidSec.innerHTML = '';
 const gallerySection = document.getElementById('gallery');
-const galleryGrid = document.getElementById('galleryGridMain');
+const galleryGrid = document.getElementById('galleryGrid');
 if (allGalleryImages.length === 0) galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
 else { gallerySection.style.display = 'block'; renderGallery(showAllImages); }
 document.getElementById('footNames').textContent = inv.names;
 document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()} — ${inv.location || inv.venue}`;
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-// 🎵 START BACKGROUND MUSIC
 if (inv.background_music) {
 initBackgroundMusic(inv.background_music);
 }
 }
-/* ============================================================
-✨ RENDER CUSTOM AI TEMPLATE (Approved by Admin)
-============================================================ */
 async function renderCustomAITemplate(template, inv) {
 const config = template.style_config || {};
 const colors = config.colors || { primary: '#D4AF37', secondary: '#F5E6C8', bg: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', text: '#EDE8DD' };
@@ -1768,7 +1541,7 @@ document.body.className = 'tpl-custom-ai';
 document.getElementById('siteLogo').textContent = inv.names;
 document.getElementById('heroBg').style.backgroundImage = `url('${parseDriveUrl(inv.hero_image)}')`;
 document.getElementById('heroEyebrow').textContent = `A ${inv.type} Celebration`;
-const heroEl = document.getElementById('heroNamesMain');
+const heroEl = document.getElementById('heroNames');
 let html = '', delay = 0;
 [...inv.names].forEach(c => {
 if (c === ' ') { html += ' '; delay += .03 }
@@ -1844,7 +1617,7 @@ if (inv.video_url && (inv.video_url.includes('catbox.moe') || inv.video_url.incl
 vidSec.innerHTML = `<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div>`;
 } else vidSec.innerHTML = '';
 const gallerySection = document.getElementById('gallery');
-const galleryGrid = document.getElementById('galleryGridMain');
+const galleryGrid = document.getElementById('galleryGrid');
 if (allGalleryImages.length === 0) galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
 else { gallerySection.style.display = 'block'; renderGallery(showAllImages); }
 document.getElementById('footNames').textContent = inv.names;
@@ -1852,7 +1625,7 @@ document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocal
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 function renderGallery(showAll) {
-const galleryGrid = document.getElementById('galleryGridMain');
+const galleryGrid = document.getElementById('galleryGrid');
 const MAX_VISIBLE = 10;
 const imagesToShow = showAll ? allGalleryImages : allGalleryImages.slice(0, MAX_VISIBLE);
 const remaining = allGalleryImages.length - MAX_VISIBLE;
@@ -1940,14 +1713,13 @@ localStorage.setItem(`viewed_inv_${inv.id}`, 'true');
 err.classList.remove('show');
 gate.classList.add('hidden');
 site.classList.add('visible');
-// Render invitation (music will start inside renderSite)
 await renderSite(inv);
 window.scrollTo(0, 0);
 hideLoading();
 });
 function logout() {
 stopSlideshow();
-stopBackgroundMusic(); // 🎵 Stop music on logout
+stopBackgroundMusic();
 site.classList.remove('visible'); admin.classList.remove('visible'); gate.classList.remove('hidden');
 document.getElementById('loginForm').reset();
 window.scrollTo(0, 0);
@@ -2036,31 +1808,31 @@ e.target.reset();
 toggleGuestFields();
 });
 function showConfirmation(d) {
-document.getElementById('mainConfirmMsg').textContent = d.attend === 'yes' ? `Dear ${d.name}, your joyfully accepted response has been received.` : `Dear ${d.name}, we're sorry you can't join us.`;
+document.getElementById('confirmMsg').textContent = d.attend === 'yes' ? `Dear ${d.name}, your joyfully accepted response has been received.` : `Dear ${d.name}, we're sorry you can't join us.`;
 let detailsHtml = `<div class="row"><span>Status</span><span>${d.attend === 'yes' ? 'Attending' : 'Declined'}</span></div>`;
 if (d.attend === 'yes') detailsHtml += `<div class="row"><span>Guests</span><span>${d.guests}</span></div>`;
 if (d.msg) detailsHtml += `<div class="row"><span>Your Note</span><span style="max-width:60%;text-align:right">"${d.msg}"</span></div>`;
-document.getElementById('mainConfirmDetails').innerHTML = detailsHtml;
-document.getElementById('mainConfirmOverlay').classList.add('open');
-startConfettiMain();
+document.getElementById('confirmDetails').innerHTML = detailsHtml;
+document.getElementById('confirmOverlay').classList.add('open');
+startConfetti();
 }
-document.getElementById('mainCloseConfirm').addEventListener('click', () => { document.getElementById('mainConfirmOverlay').classList.remove('open'); stopConfettiMain() });
-const cCanvasMain = document.getElementById('mainConfetti'), cCtxMain = cCanvasMain.getContext('2d');
-let confettiMain = [], cAnimMain = null;
-function resizeCM() { cCanvasMain.width = window.innerWidth; cCanvasMain.height = window.innerHeight }
-function startConfettiMain() {
-resizeCM(); confettiMain = [];
+document.getElementById('closeConfirm').addEventListener('click', () => { document.getElementById('confirmOverlay').classList.remove('open'); stopConfetti() });
+const cCanvas = document.getElementById('confetti'), cCtx = cCanvas.getContext('2d');
+let confetti = [], cAnim = null;
+function resizeC() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight }
+function startConfetti() {
+resizeC(); confetti = [];
 const colors = ['#D4AF37', '#F5E6C8', '#E8C872', '#B8941F', '#FFF5DC'];
-for (let i = 0; i < 150; i++) confettiMain.push({ x: Math.random() * cCanvasMain.width, y: Math.random() * cCanvasMain.height - cCanvasMain.height, w: Math.random() * 8 + 4, h: Math.random() * 5 + 2, vx: (Math.random() - .5) * 3, vy: Math.random() * 3 + 2, r: Math.random() * 360, vr: (Math.random() - .5) * 10, c: colors[Math.floor(Math.random() * colors.length)] });
+for (let i = 0; i < 150; i++) confetti.push({ x: Math.random() * cCanvas.width, y: Math.random() * cCanvas.height - cCanvas.height, w: Math.random() * 8 + 4, h: Math.random() * 5 + 2, vx: (Math.random() - .5) * 3, vy: Math.random() * 3 + 2, r: Math.random() * 360, vr: (Math.random() - .5) * 10, c: colors[Math.floor(Math.random() * colors.length)] });
 function draw() {
-cCtxMain.clearRect(0, 0, cCanvasMain.width, cCanvasMain.height);
-confettiMain.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > cCanvasMain.height) { p.y = -20; p.x = Math.random() * cCanvasMain.width } cCtxMain.save(); cCtxMain.translate(p.x, p.y); cCtxMain.rotate(p.r * Math.PI / 180); cCtxMain.fillStyle = p.c; cCtxMain.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtxMain.restore() });
-cAnimMain = requestAnimationFrame(draw);
+cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+confetti.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > cCanvas.height) { p.y = -20; p.x = Math.random() * cCanvas.width } cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.r * Math.PI / 180); cCtx.fillStyle = p.c; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtx.restore() });
+cAnim = requestAnimationFrame(draw);
 }
 draw();
 }
-function stopConfettiMain() { if (cAnimMain) cancelAnimationFrame(cAnimMain); cCtxMain.clearRect(0, 0, cCanvasMain.width, cCanvasMain.height) }
-window.addEventListener('resize', resizeCM);
+function stopConfetti() { if (cAnim) cancelAnimationFrame(cAnim); cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height) }
+window.addEventListener('resize', resizeC);
 let currentShareInv = null;
 function openShareModal(inv) {
 currentShareInv = inv;
@@ -2107,7 +1879,7 @@ function sendHostViewWhatsApp() {
 if (!currentHostViewInv.whatsapp) { toast('⚠️ No WhatsApp set'); return; }
 const phone = currentHostViewInv.whatsapp.replace(/[^0-9]/g, '');
 const link = document.getElementById('hostViewLinkDisplay').textContent;
-const msg = `Hi! Please select your preferred card template + color theme for your invitation. You'll see 6 different card templates with UNIQUE layouts + animations + 25 color themes + AI Design Studio with LIVE preview:
+const msg = `Hi! Please select your preferred card template + color theme for your invitation. You'll see 12 different card templates with UNIQUE layouts + animations + 25 color themes + AI Design Studio with LIVE preview:
 ${link}
 This is a one-time link.`;
 window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
@@ -2119,7 +1891,7 @@ const subject = `Select Your Design - ${currentHostViewInv.names}`;
 const body = `Hello,
 Please select your preferred card template + color theme for your invitation:
 ${link}
-You'll see 6 different card templates (each with a UNIQUE layout structure & animation style), 25 color themes, and an AI Design Studio to create custom templates — all with a FULL LIVE preview.
+You'll see 12 different card templates (each with a UNIQUE layout structure & animation style), 25 color themes, and an AI Design Studio to create custom templates — all with a FULL LIVE preview.
 This is a one-time link.
 Thank you!`;
 window.location.href = `mailto:${currentHostViewInv.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -2163,6 +1935,8 @@ blue: { primary: '#6B8DD6', secondary: '#A8C0E8', bg: 'linear-gradient(135deg, #
 green: { primary: '#50C878', secondary: '#A8E6C1', bg: 'linear-gradient(135deg, #0A1F1A 0%, #0F3329 100%)', text: '#E8F5E9' },
 purple: { primary: '#9370DB', secondary: '#C8A8E8', bg: 'linear-gradient(135deg, #1A0A2E 0%, #2D1548 100%)', text: '#F0E8F8' },
 mono: { primary: '#FFFFFF', secondary: '#C0C0C0', bg: 'linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%)', text: '#F5F5F5' },
+earth: { primary: '#D4A76A', secondary: '#E8D4A0', bg: 'linear-gradient(135deg, #2D2A26 0%, #4A453E 100%)', text: '#F5E6D0' },
+pastel: { primary: '#880E4F', secondary: '#F8BBD0', bg: 'linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%)', text: '#880E4F' },
 custom: { primary: '#D4AF37', secondary: '#F5E6C8', bg: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', text: '#EDE8DD' }
 };
 const moodTypography = {
@@ -2171,7 +1945,11 @@ modern: { heading: 'Montserrat', body: 'Inter', accent: 'Space Grotesk' },
 traditional: { heading: 'Cinzel', body: 'Cormorant Garamond', accent: 'Great Vibes' },
 minimal: { heading: 'Inter', body: 'Inter', accent: 'Inter' },
 bold: { heading: 'Bebas Neue', body: 'Inter', accent: 'Oswald' },
-elegant: { heading: 'Playfair Display', body: 'Cormorant Garamond', accent: 'Dancing Script' }
+elegant: { heading: 'Playfair Display', body: 'Cormorant Garamond', accent: 'Dancing Script' },
+bohemian: { heading: 'Sacramento', body: 'Lora', accent: 'Dancing Script' },
+rustic: { heading: 'Sacramento', body: 'Lora', accent: 'Playfair Display' },
+tropical: { heading: 'Dancing Script', body: 'Space Grotesk', accent: 'Montserrat' },
+floral: { heading: 'Dancing Script', body: 'Cormorant Garamond', accent: 'Great Vibes' }
 };
 const animationPresets = {
 elegant: { entrance: 'fadeInUp', duration: 1000, easing: 'ease-out', stagger: 150 },
@@ -2185,6 +1963,9 @@ if (keywords.includes('geometric') || keywords.includes('art-deco')) layoutType 
 else if (keywords.includes('floral') || keywords.includes('bohemian')) layoutType = 'organic';
 else if (keywords.includes('vintage') || keywords.includes('rustic')) layoutType = 'classic';
 else if (keywords.includes('futuristic') || keywords.includes('glamorous')) layoutType = 'modern';
+else if (keywords.includes('minimal')) layoutType = 'minimal';
+else if (keywords.includes('royal')) layoutType = 'royal';
+else if (keywords.includes('tropical')) layoutType = 'tropical';
 const colors = colorPalettes[colorFamily] || colorPalettes.gold;
 const typography = moodTypography[mood] || moodTypography.elegant;
 const animation = animationPresets[animationStyle] || animationPresets.elegant;
@@ -2214,6 +1995,8 @@ if (decorations.includes('geometric')) decorElements += `<div style="position:ab
 if (decorations.includes('vintage')) decorElements += `<div style="position:absolute;inset:20px;border:1px solid ${colors.primary};opacity:0.3;pointer-events:none"></div>`;
 if (decorations.includes('tropical')) decorElements += `<div style="position:absolute;top:20px;left:20px;font-size:2rem;opacity:0.3">🌴</div>`;
 if (decorations.includes('winter')) decorElements += `<div style="position:absolute;top:20px;right:20px;font-size:2rem;opacity:0.3">❄️</div>`;
+if (decorations.includes('bohemian')) decorElements += `<div style="position:absolute;top:20px;left:20px;font-size:2rem;opacity:0.3">🌿</div>`;
+if (decorations.includes('rustic')) decorElements += `<div style="position:absolute;bottom:20px;right:20px;font-size:2rem;opacity:0.3">🪵</div>`;
 let heroHtml = `<div style="position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;overflow:hidden">
 <div style="position:absolute;inset:-10%;background-image:url('${parseDriveUrl(inv.hero_image)}');background-size:cover;background-position:center;filter:brightness(0.5)"></div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.5),rgba(0,0,0,0.7))"></div>
@@ -2344,8 +2127,9 @@ const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric'
 const storyBlock = buildStoryBlock(hostViewData.story, theme, design.id);
 const detailsBlock = buildDetailsBlock(inv, dateStr, theme, design.id);
 const scheduleBlock = buildScheduleBlock(hostViewData.schedule, theme, design.id);
-const galleryBlock = buildGalleryBlock(hostViewData.gallery, theme);
-const footerBlock = buildFooterBlock(inv, d, theme);
+const videoBlock = buildVideoBlock(inv, theme, design.id);
+const galleryBlock = buildGalleryBlock(hostViewData.gallery, theme, design.id);
+const footerBlock = buildFooterBlock(inv, d, theme, design.id);
 let previewHtml = '';
 if (design.id === 'classic') {
 previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%;font-family:'Cormorant Garamond',serif">
@@ -2361,7 +2145,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="margin-top:15px;font-size:.85rem;color:${theme.text}aa">${inv.event_time}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'editorial') {
@@ -2387,7 +2171,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div>${storyBlock || '<p style="color:'+theme.text+'88;font-style:italic">No story entries yet</p>'}</div>
 </div>
 </div>
-${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
+${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'minimal') {
@@ -2411,7 +2195,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 </div>
 ${storyBlock || '<p style="text-align:center;color:'+theme.text+'66;font-style:italic;font-weight:300;letter-spacing:.1em">No story entries yet</p>'}
 </div>
-${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
+${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'royal') {
@@ -2436,7 +2220,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 <div style="margin-top:10px;font-size:.85rem;color:${theme.text}aa">${inv.event_time}</div>
 </div>
 </div>
-${storyBlock}${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
+${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'modern') {
@@ -2460,7 +2244,7 @@ previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height
 </div>
 ${storyBlock || '<p style="color:'+theme.text+'88;font-style:italic">No story entries yet</p>'}
 </div>
-${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
+${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 else if (design.id === 'cinematic') {
@@ -2496,7 +2280,118 @@ previewHtml = `<div style="background:#000;color:${theme.text};min-height:100%;f
 ${storyBlock || '<p style="text-align:center;color:'+theme.text+'66;font-style:italic">No story entries yet</p>'}
 </div>
 </div>
-${detailsBlock}${scheduleBlock}${galleryBlock}${footerBlock}
+${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+</div>`;
+}
+else if (design.id === 'bohemian') {
+previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%;font-family:'Lora',serif">
+<div style="position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;overflow:hidden">
+<div style="position:absolute;inset:-10%;background-image:url('${parseDriveUrl(inv.hero_image)}');background-size:cover;background-position:center;filter:brightness(0.6) sepia(0.2)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(45,42,38,0.4),rgba(45,42,38,0.8))"></div>
+<div style="position:absolute;top:20px;left:20px;font-size:2rem;opacity:0.4">🌿</div>
+<div style="position:absolute;bottom:20px;right:20px;font-size:2rem;opacity:0.4">🌾</div>
+<div style="position:relative;z-index:2;max-width:600px">
+<div style="font-size:2rem;margin-bottom:10px">✿</div>
+<h1 style="font-family:'Sacramento',cursive;font-size:clamp(3rem,8vw,5.5rem);color:${theme.secondary};margin-bottom:15px">${inv.names}</h1>
+<div style="width:80px;height:2px;background:${theme.primary};margin:20px auto;border-radius:2px"></div>
+<div style="font-family:'Lora',serif;font-size:1.1rem;letter-spacing:.15em;color:${theme.text};font-style:italic">${dateStr}</div>
+</div>
+</div>
+${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+</div>`;
+}
+else if (design.id === 'artdeco') {
+previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%;font-family:'Montserrat',sans-serif">
+<div style="position:relative;min-height:450px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;overflow:hidden;border-bottom:4px double ${theme.primary}">
+<div style="position:absolute;inset:-10%;background-image:url('${parseDriveUrl(inv.hero_image)}');background-size:cover;background-position:center;filter:brightness(0.3) contrast(1.2)"></div>
+<div style="position:absolute;inset:0;background:rgba(0,0,0,0.7)"></div>
+<div style="position:absolute;inset:20px;border:2px solid ${theme.primary};z-index:2;pointer-events:none"></div>
+<div style="position:absolute;inset:30px;border:1px solid ${theme.primary}40;z-index:2;pointer-events:none"></div>
+<div style="position:relative;z-index:2;max-width:700px">
+<div style="font-size:.8rem;letter-spacing:.6em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px;font-weight:700">${inv.type.toUpperCase()}</div>
+<h1 style="font-family:'Montserrat',sans-serif;font-size:clamp(2.5rem,7vw,5rem);color:${theme.secondary};font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px">${inv.names}</h1>
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin:25px 0">
+<div style="width:60px;height:2px;background:${theme.primary}"></div>
+<div style="color:${theme.primary};font-size:1.2rem">◆</div>
+<div style="width:60px;height:2px;background:${theme.primary}"></div>
+</div>
+<div style="font-family:'Montserrat',sans-serif;font-size:1rem;letter-spacing:.3em;color:${theme.text};text-transform:uppercase;font-weight:600">${dateStr}</div>
+</div>
+</div>
+${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+</div>`;
+}
+else if (design.id === 'rustic') {
+previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%;font-family:'Lora',serif">
+<div style="position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;overflow:hidden">
+<div style="position:absolute;inset:-10%;background-image:url('${parseDriveUrl(inv.hero_image)}');background-size:cover;background-position:center;filter:brightness(0.5) sepia(0.3)"></div>
+<div style="position:absolute;inset:0;background:rgba(62,39,35,0.6)"></div>
+<div style="position:absolute;top:20px;left:20px;font-size:2rem;opacity:0.4">🪵</div>
+<div style="position:absolute;bottom:20px;right:20px;font-size:2rem;opacity:0.4">🌾</div>
+<div style="position:relative;z-index:2;max-width:600px">
+<div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px">Together with their families</div>
+<h1 style="font-family:'Sacramento',cursive;font-size:clamp(3rem,8vw,5rem);color:${theme.secondary};margin-bottom:15px">${inv.names}</h1>
+<div style="width:100px;height:1px;background:${theme.primary};margin:20px auto"></div>
+<div style="font-family:'Lora',serif;font-size:1.1rem;letter-spacing:.2em;color:${theme.text}">${dateStr}</div>
+</div>
+</div>
+${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+</div>`;
+}
+else if (design.id === 'floral') {
+previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%;font-family:'Cormorant Garamond',serif">
+<div style="position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;overflow:hidden">
+<div style="position:absolute;inset:-10%;background-image:url('${parseDriveUrl(inv.hero_image)}');background-size:cover;background-position:center;filter:brightness(0.7) saturate(0.8)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(252,228,236,0.3),rgba(248,187,208,0.6))"></div>
+<div style="position:absolute;top:20px;left:20px;font-size:2rem;opacity:0.5">🌸</div>
+<div style="position:absolute;top:20px;right:20px;font-size:2rem;opacity:0.5">🌺</div>
+<div style="position:absolute;bottom:20px;left:20px;font-size:2rem;opacity:0.5">🌷</div>
+<div style="position:absolute;bottom:20px;right:20px;font-size:2rem;opacity:0.5">🌹</div>
+<div style="position:relative;z-index:2;max-width:600px">
+<div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px">A Celebration of Love</div>
+<h1 style="font-family:'Dancing Script',cursive;font-size:clamp(3rem,8vw,5.5rem);color:${theme.secondary};margin-bottom:15px">${inv.names}</h1>
+<div style="width:80px;height:2px;background:${theme.primary};margin:20px auto;border-radius:2px"></div>
+<div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;letter-spacing:.2em;color:${theme.text}">${dateStr}</div>
+</div>
+</div>
+${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+</div>`;
+}
+else if (design.id === 'vintage') {
+previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%;font-family:'Playfair Display',serif">
+<div style="position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;overflow:hidden">
+<div style="position:absolute;inset:-10%;background-image:url('${parseDriveUrl(inv.hero_image)}');background-size:cover;background-position:center;filter:brightness(0.5) sepia(0.4)"></div>
+<div style="position:absolute;inset:0;background:rgba(31,24,16,0.6)"></div>
+<div style="position:absolute;inset:30px;border:1px solid ${theme.primary}60;z-index:2;pointer-events:none"></div>
+<div style="position:relative;z-index:2;max-width:600px">
+<div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px">Request the pleasure of your company</div>
+<h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.5rem,7vw,4.5rem);color:${theme.secondary};font-style:italic;margin-bottom:15px">${inv.names}</h1>
+<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin:20px 0">
+<div style="width:50px;height:1px;background:${theme.primary}"></div>
+<div style="color:${theme.primary};font-size:1rem">✦</div>
+<div style="width:50px;height:1px;background:${theme.primary}"></div>
+</div>
+<div style="font-family:'Playfair Display',serif;font-size:1rem;letter-spacing:.2em;color:${theme.text}">${dateStr}</div>
+</div>
+</div>
+${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
+</div>`;
+}
+else if (design.id === 'tropical') {
+previewHtml = `<div style="background:${theme.bg};color:${theme.text};min-height:100%;font-family:'Space Grotesk',sans-serif">
+<div style="position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;overflow:hidden">
+<div style="position:absolute;inset:-10%;background-image:url('${parseDriveUrl(inv.hero_image)}');background-size:cover;background-position:center;filter:brightness(0.5) saturate(1.2)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,31,26,0.5),rgba(16,48,37,0.8))"></div>
+<div style="position:absolute;top:-20px;right:-20px;font-size:6rem;opacity:0.2;transform:rotate(15deg)">🌴</div>
+<div style="position:absolute;bottom:-20px;left:-20px;font-size:6rem;opacity:0.2;transform:rotate(-15deg)">🌿</div>
+<div style="position:relative;z-index:2;max-width:600px">
+<div style="font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px;font-weight:700">Let's Celebrate!</div>
+<h1 style="font-family:'Dancing Script',cursive;font-size:clamp(3rem,8vw,5.5rem);color:${theme.secondary};margin-bottom:15px">${inv.names}</h1>
+<div style="width:80px;height:3px;background:${theme.primary};margin:20px auto;border-radius:2px"></div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;letter-spacing:.15em;color:${theme.text};font-weight:500">${dateStr}</div>
+</div>
+</div>
+${storyBlock}${detailsBlock}${scheduleBlock}${videoBlock}${galleryBlock}${footerBlock}
 </div>`;
 }
 previewHtml += `
@@ -2513,6 +2408,12 @@ const isMinimal = designId === 'minimal';
 const isRoyal = designId === 'royal';
 const isModern = designId === 'modern';
 const isCinematic = designId === 'cinematic';
+const isBohemian = designId === 'bohemian';
+const isArtDeco = designId === 'artdeco';
+const isRustic = designId === 'rustic';
+const isFloral = designId === 'floral';
+const isVintage = designId === 'vintage';
+const isTropical = designId === 'tropical';
 let html = '';
 if (!isEditorial) {
 html += `<div style="padding:60px 20px;max-width:900px;margin:0 auto">`;
@@ -2533,6 +2434,26 @@ html += `<div style="width:60px;height:4px;background:${theme.primary};margin-to
 html += `<div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px">Chapter One</div>`;
 html += `<h2 style="font-family:'Cinzel',serif;font-size:2rem;letter-spacing:.15em;text-transform:uppercase;font-weight:400;color:${theme.text}">Our Story</h2>`;
 html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:25px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div>`;
+} else if (isBohemian || isRustic) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌿</div>`;
+html += `<h2 style="font-family:'Sacramento',cursive;font-size:2.5rem;color:${theme.text}">Our Story</h2>`;
+html += `<div style="width:60px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
+} else if (isArtDeco) {
+html += `<div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:700">The Beginning</div>`;
+html += `<h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:${theme.text}">Our Story</h2>`;
+html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:2px;background:${theme.primary}"></div><div style="color:${theme.primary};font-size:1rem">◆</div><div style="width:60px;height:2px;background:${theme.primary}"></div></div>`;
+} else if (isFloral) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌸</div>`;
+html += `<h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Our Love Story</h2>`;
+html += `<div style="width:80px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
+} else if (isVintage) {
+html += `<div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-style:italic">Chapter One</div>`;
+html += `<h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:${theme.text}">Our Story</h2>`;
+html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div>`;
+} else if (isTropical) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌴</div>`;
+html += `<h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Our Journey</h2>`;
+html += `<div style="width:80px;height:3px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
 } else {
 html += `<div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Chapter One</div>`;
 html += `<h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">Our <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Story</em></h2>`;
@@ -2542,14 +2463,14 @@ html += `</div>`;
 }
 stories.forEach(s => {
 const imgUrl = parseDriveUrl(s.image_url);
-const cardRadius = isMinimal || isModern || isRoyal || isCinematic ? '0' : '12px';
-const cardBorder = isRoyal ? `2px solid ${theme.primary}` : (isModern ? `none` : `1px solid ${theme.primary}30`);
+const cardRadius = isMinimal || isModern || isRoyal || isCinematic || isArtDeco ? '0' : '12px';
+const cardBorder = isRoyal ? `2px solid ${theme.primary}` : (isModern || isArtDeco ? `none` : `1px solid ${theme.primary}30`);
 const cardBg = isMinimal ? 'transparent' : 'rgba(255,255,255,0.03)';
-const yearFont = isRoyal ? "'Cinzel',serif" : (isModern ? "'Montserrat',sans-serif" : (isMinimal ? "'Montserrat',sans-serif" : (isCinematic ? "'Cinzel',serif" : "cursive")));
+const yearFont = isRoyal ? "'Cinzel',serif" : (isModern || isArtDeco ? "'Montserrat',sans-serif" : (isMinimal ? "'Montserrat',sans-serif" : (isCinematic ? "'Cinzel',serif" : (isBohemian || isRustic || isFloral || isTropical ? "'Sacramento',cursive" : (isVintage ? "'Playfair Display',serif" : "cursive")))));
 html += `<div style="display:flex;align-items:center;margin-bottom:30px;gap:20px;flex-wrap:wrap">
-<div style="flex:1;min-width:250px;padding:25px;background:${cardBg};border:${cardBorder};border-radius:${cardRadius};${isModern ? 'border-left:4px solid '+theme.primary : ''}">
-<div style="font-family:${yearFont};color:${theme.primary};font-size:1.3rem;margin-bottom:8px;${isModern?'font-weight:700;letter-spacing:.1em;text-transform:uppercase;':''}">${s.year || ''}</div>
-<h3 style="font-size:1.2rem;margin-bottom:10px;color:${theme.text};${isModern?'font-weight:700;text-transform:uppercase;letter-spacing:.05em;':''}${isRoyal?'font-family:Cinzel,serif;font-weight:600;':''}">${s.title || ''}</h3>
+<div style="flex:1;min-width:250px;padding:25px;background:${cardBg};border:${cardBorder};border-radius:${cardRadius};${isModern || isArtDeco ? 'border-left:4px solid '+theme.primary : ''}">
+<div style="font-family:${yearFont};color:${theme.primary};font-size:1.3rem;margin-bottom:8px;${isModern||isArtDeco?'font-weight:700;letter-spacing:.1em;text-transform:uppercase;':''}">${s.year || ''}</div>
+<h3 style="font-size:1.2rem;margin-bottom:10px;color:${theme.text};${isModern||isArtDeco?'font-weight:700;text-transform:uppercase;letter-spacing:.05em;':''}${isRoyal?'font-family:Cinzel,serif;font-weight:600;':''}${isVintage?'font-family:Playfair Display,serif;font-style:italic;':''}">${s.title || ''}</h3>
 <p style="color:${theme.text}cc;font-size:.9rem;line-height:1.7">${s.description || ''}</p>
 </div>
 <div style="flex:1;min-width:250px;min-height:180px;border-radius:${cardRadius};overflow:hidden;border:${cardBorder};background:#000;display:flex;align-items:center;justify-content:center">
@@ -2566,7 +2487,13 @@ const isRoyal = designId === 'royal';
 const isModern = designId === 'modern';
 const isCinematic = designId === 'cinematic';
 const isEditorial = designId === 'editorial';
-const cardRadius = isMinimal || isModern || isRoyal || isCinematic ? '0' : '18px';
+const isArtDeco = designId === 'artdeco';
+const isBohemian = designId === 'bohemian';
+const isRustic = designId === 'rustic';
+const isFloral = designId === 'floral';
+const isVintage = designId === 'vintage';
+const isTropical = designId === 'tropical';
+const cardRadius = isMinimal || isModern || isRoyal || isCinematic || isArtDeco ? '0' : '18px';
 const cardBorder = isRoyal ? `2px solid ${theme.primary}` : `1px solid ${theme.primary}30`;
 const cardBg = isMinimal ? 'transparent' : 'rgba(255,255,255,0.03)';
 let html = `<div style="padding:60px 20px;max-width:1000px;margin:0 auto">`;
@@ -2587,10 +2514,26 @@ html += `<div style="width:60px;height:4px;background:${theme.primary};margin-to
 html += `<div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px">The Celebration</div>`;
 html += `<h2 style="font-family:'Cinzel',serif;font-size:2rem;letter-spacing:.15em;text-transform:uppercase;font-weight:400;color:${theme.text}">Event Details</h2>`;
 html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:25px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div>`;
-} else if (isEditorial) {
-html += `<div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:600;text-align:left">The Celebration</div>`;
-html += `<h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:${theme.text};text-align:left">Event Details</h2>`;
-html += `<div style="width:60px;height:3px;background:${theme.primary};margin-top:20px"></div>`;
+} else if (isArtDeco) {
+html += `<div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:700">The Details</div>`;
+html += `<h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:${theme.text}">Event Details</h2>`;
+html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:2px;background:${theme.primary}"></div><div style="color:${theme.primary};font-size:1rem">◆</div><div style="width:60px;height:2px;background:${theme.primary}"></div></div>`;
+} else if (isBohemian || isRustic) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌿</div>`;
+html += `<h2 style="font-family:'Sacramento',cursive;font-size:2.5rem;color:${theme.text}">The Details</h2>`;
+html += `<div style="width:60px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
+} else if (isFloral) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌸</div>`;
+html += `<h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Event Details</h2>`;
+html += `<div style="width:80px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
+} else if (isVintage) {
+html += `<div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-style:italic">The Celebration</div>`;
+html += `<h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:${theme.text}">Event Details</h2>`;
+html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div>`;
+} else if (isTropical) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌴</div>`;
+html += `<h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">The Celebration</h2>`;
+html += `<div style="width:80px;height:3px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
 } else {
 html += `<div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">The Celebration</div>`;
 html += `<h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">Event <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Details</em></h2>`;
@@ -2599,12 +2542,12 @@ html += `<div style="display:flex;align-items:center;justify-content:center;gap:
 html += `</div>`;
 html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">`;
 const makeCard = (icon, title, content, highlight='') => `
-<div style="padding:30px 25px;text-align:${isEditorial||isModern?'left':'center'};background:${cardBg};border:${cardBorder};border-radius:${cardRadius};${isModern?'border-left:5px solid '+theme.primary:''}${isRoyal?'position:relative;':''}">
+<div style="padding:30px 25px;text-align:${isEditorial||isModern||isArtDeco?'left':'center'};background:${cardBg};border:${cardBorder};border-radius:${cardRadius};${isModern||isArtDeco?'border-left:5px solid '+theme.primary:''}${isRoyal?'position:relative;':''}">
 ${isRoyal?`<div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:${theme.bg.split(',')[1]?.split(' ')[0] || '#000'};padding:0 10px;color:${theme.primary};font-size:1.2rem">❖</div>`:''}
-<div style="width:55px;height:55px;margin:${isEditorial||isModern?'0 0 20px 0':'0 auto 20px'};border-radius:${isMinimal||isModern||isRoyal||isCinematic?'0':'50%'};background:${theme.primary}15;border:1px solid ${theme.primary}30;display:flex;align-items:center;justify-content:center;color:${theme.primary};font-size:1.3rem">${icon}</div>
-<h3 style="font-size:1.15rem;margin-bottom:12px;color:${theme.text};${isModern?'font-weight:700;text-transform:uppercase;letter-spacing:.05em;':''}${isRoyal?'font-family:Cinzel,serif;font-weight:600;':''}${isMinimal?'font-weight:300;letter-spacing:.1em;text-transform:uppercase;font-size:1rem;':''}">${title}</h3>
+<div style="width:55px;height:55px;margin:${isEditorial||isModern||isArtDeco?'0 0 20px 0':'0 auto 20px'};border-radius:${isMinimal||isModern||isRoyal||isCinematic||isArtDeco?'0':'50%'};background:${theme.primary}15;border:1px solid ${theme.primary}30;display:flex;align-items:center;justify-content:center;color:${theme.primary};font-size:1.3rem">${icon}</div>
+<h3 style="font-size:1.15rem;margin-bottom:12px;color:${theme.text};${isModern||isArtDeco?'font-weight:700;text-transform:uppercase;letter-spacing:.05em;':''}${isRoyal?'font-family:Cinzel,serif;font-weight:600;':''}${isMinimal?'font-weight:300;letter-spacing:.1em;text-transform:uppercase;font-size:1rem;':''}${isVintage?'font-family:Playfair Display,serif;font-style:italic;':''}">${title}</h3>
 <p style="color:${theme.text}cc;font-size:.9rem;line-height:1.6">${content}</p>
-${highlight ? `<span style="color:${theme.primary};font-family:${isMinimal||isModern?"'Montserrat',sans-serif":"var(--serif)"};font-size:1rem;margin-top:10px;display:block;${isModern?'font-weight:600;text-transform:uppercase;letter-spacing:.1em;':''}">${highlight}</span>` : ''}
+${highlight ? `<span style="color:${theme.primary};font-family:${isMinimal||isModern||isArtDeco?"'Montserrat',sans-serif":"var(--serif)"};font-size:1rem;margin-top:10px;display:block;${isModern||isArtDeco?'font-weight:600;text-transform:uppercase;letter-spacing:.1em;':''}">${highlight}</span>` : ''}
 </div>`;
 html += makeCard('✦', 'The Date', dateStr, inv.event_time);
 html += makeCard('❖', 'The Venue', inv.venue, inv.location || '');
@@ -2620,6 +2563,12 @@ const isRoyal = designId === 'royal';
 const isModern = designId === 'modern';
 const isCinematic = designId === 'cinematic';
 const isEditorial = designId === 'editorial';
+const isArtDeco = designId === 'artdeco';
+const isBohemian = designId === 'bohemian';
+const isRustic = designId === 'rustic';
+const isFloral = designId === 'floral';
+const isVintage = designId === 'vintage';
+const isTropical = designId === 'tropical';
 let html = `<div style="padding:60px 20px;max-width:700px;margin:0 auto">`;
 html += `<div style="text-align:${isEditorial?'left':'center'};margin-bottom:40px">`;
 if (isMinimal) {
@@ -2638,6 +2587,26 @@ html += `<div style="width:60px;height:4px;background:${theme.primary};margin-to
 html += `<div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:20px">The Evening</div>`;
 html += `<h2 style="font-family:'Cinzel',serif;font-size:2rem;letter-spacing:.15em;text-transform:uppercase;font-weight:400;color:${theme.text}">Schedule</h2>`;
 html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:25px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div>`;
+} else if (isArtDeco) {
+html += `<div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:700;text-align:center">The Evening</div>`;
+html += `<h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:${theme.text};text-align:center">Schedule</h2>`;
+html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:2px;background:${theme.primary}"></div><div style="color:${theme.primary};font-size:1rem">◆</div><div style="width:60px;height:2px;background:${theme.primary}"></div></div>`;
+} else if (isBohemian || isRustic) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌿</div>`;
+html += `<h2 style="font-family:'Sacramento',cursive;font-size:2.5rem;color:${theme.text}">The Schedule</h2>`;
+html += `<div style="width:60px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
+} else if (isFloral) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌸</div>`;
+html += `<h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Schedule of Events</h2>`;
+html += `<div style="width:80px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
+} else if (isVintage) {
+html += `<div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-style:italic">The Evening</div>`;
+html += `<h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:${theme.text}">Schedule of Events</h2>`;
+html += `<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div>`;
+} else if (isTropical) {
+html += `<div style="font-size:1.5rem;margin-bottom:10px">🌴</div>`;
+html += `<h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">The Schedule</h2>`;
+html += `<div style="width:80px;height:3px;background:${theme.primary};margin:15px auto;border-radius:2px"></div>`;
 } else {
 html += `<div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">The Evening</div>`;
 html += `<h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">Schedule of <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Events</em></h2>`;
@@ -2647,34 +2616,131 @@ html += `</div>`;
 schedule.forEach(s => {
 html += `
 <div style="display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid ${theme.primary}20">
-<div style="font-family:${isModern||isMinimal?"'Montserrat',sans-serif":(isRoyal||isCinematic?"'Cinzel',serif":"var(--serif)")};font-size:1.15rem;color:${theme.primary};${isModern?'font-weight:700;text-transform:uppercase;letter-spacing:.05em;':''}${isMinimal?'font-weight:300;letter-spacing:.15em;':''}">${s.time_slot || s.time || ''}</div>
-<div style="font-size:1rem;color:${theme.text};${isModern?'font-weight:600;text-transform:uppercase;letter-spacing:.05em;':''}${isRoyal?'font-family:Cinzel,serif;font-weight:600;':''}">${s.activity || s.event || ''}</div>
+<div style="font-family:${isModern||isMinimal||isArtDeco?"'Montserrat',sans-serif":(isRoyal||isCinematic?"'Cinzel',serif":(isVintage?"'Playfair Display',serif":"var(--serif)"))};font-size:1.15rem;color:${theme.primary};${isModern||isArtDeco?'font-weight:700;text-transform:uppercase;letter-spacing:.05em;':''}${isMinimal?'font-weight:300;letter-spacing:.15em;':''}${isVintage?'font-style:italic;':''}">${s.time_slot || s.time || ''}</div>
+<div style="font-size:1rem;color:${theme.text};${isModern||isArtDeco?'font-weight:600;text-transform:uppercase;letter-spacing:.05em;':''}${isRoyal?'font-family:Cinzel,serif;font-weight:600;':''}${isVintage?'font-style:italic;':''}">${s.activity || s.event || ''}</div>
 <div style="font-size:.8rem;color:${theme.text}80">${s.location || s.loc || ''}</div>
 </div>`;
 });
 html += `</div>`;
 return html;
 }
-function buildGalleryBlock(gallery, theme) {
+function buildVideoBlock(inv, theme, designId) {
+if (!inv.video_url || !(inv.video_url.includes('catbox.moe') || inv.video_url.includes('.mp4'))) return '';
+const isArtDeco = designId === 'artdeco';
+const isRoyal = designId === 'royal';
+const isModern = designId === 'modern';
+const isCinematic = designId === 'cinematic';
+const isMinimal = designId === 'minimal';
+const isFloral = designId === 'floral';
+const isBohemian = designId === 'bohemian';
+const isRustic = designId === 'rustic';
+const isVintage = designId === 'vintage';
+const isTropical = designId === 'tropical';
+let containerStyle = 'margin:60px auto;max-width:850px;overflow:hidden;';
+let videoStyle = 'width:100%;display:block;background:#000;';
+let titleHtml = '';
+if (isCinematic) {
+containerStyle += 'border-top:3px solid #000;border-bottom:3px solid #000;box-shadow:0 30px 60px rgba(0,0,0,.8);';
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">A Cinematic Preview</div><h2 style="font-family:'Cinzel',serif;font-size:1.8rem;letter-spacing:.15em;text-transform:uppercase;color:${theme.text}">Our Moment</h2></div>`;
+} else if (isArtDeco) {
+containerStyle += `border:2px solid ${theme.primary};box-shadow:0 20px 50px rgba(0,0,0,.6);`;
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:700">Featured Film</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:${theme.text}">Our Moment</h2></div>`;
+} else if (isRoyal) {
+containerStyle += `border:2px solid ${theme.primary};box-shadow:0 20px 50px rgba(0,0,0,.6);`;
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:600">Chitra Vivah</div><h2 style="font-family:'Cinzel',serif;font-size:1.8rem;font-weight:600;letter-spacing:.1em;color:${theme.text}">Our Moment</h2></div>`;
+} else if (isModern) {
+containerStyle += `border-left:5px solid ${theme.primary};box-shadow:0 20px 50px rgba(0,0,0,.6);`;
+titleHtml = `<div style="margin-bottom:30px;padding-left:20px;border-left:4px solid ${theme.primary}"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:10px;font-weight:700">Featured Video</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;color:${theme.text}">Our Moment</h2></div>`;
+} else if (isMinimal) {
+containerStyle += 'border:1px solid rgba(255,255,255,0.1);';
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:300">Our Moment</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:${theme.text}">Featured Video</h2></div>`;
+} else if (isFloral) {
+containerStyle += 'border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.4);';
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:1.5rem;margin-bottom:10px">🌸</div><h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Our Moment</h2></div>`;
+} else if (isBohemian || isRustic) {
+containerStyle += 'border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);';
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:1.5rem;margin-bottom:10px">🌿</div><h2 style="font-family:'Sacramento',cursive;font-size:2.5rem;color:${theme.text}">Our Moment</h2></div>`;
+} else if (isVintage) {
+containerStyle += `border:1px solid ${theme.primary}60;box-shadow:0 20px 50px rgba(0,0,0,.5);`;
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-style:italic">A Cinematic Memory</div><h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:${theme.text}">Our Moment</h2></div>`;
+} else if (isTropical) {
+containerStyle += 'border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);';
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:1.5rem;margin-bottom:10px">🌴</div><h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Our Moment</h2></div>`;
+} else {
+containerStyle += 'border-radius:18px;border:1px solid rgba(212,175,55,.18);box-shadow:0 30px 60px rgba(0,0,0,.6);';
+titleHtml = `<div style="text-align:center;margin-bottom:30px"><div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Our Moment</div><h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">A Cinematic <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Preview</em></h2></div>`;
+}
+return `<div style="padding:60px 20px;max-width:900px;margin:0 auto">${titleHtml}<div style="${containerStyle}"><video ${videoStyle} controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div></div>`;
+}
+function buildGalleryBlock(gallery, theme, designId = 'classic') {
 if (!gallery || gallery.length === 0) return '';
-let html = `<div style="padding:60px 20px;max-width:1000px;margin:0 auto">`;
-html += `<div style="text-align:center;margin-bottom:40px">
-<div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Moments</div>
-<h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">Photo <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Gallery</em></h2>
-<div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}30"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}30"></div></div>
-</div>`;
-html += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">`;
+const isArtDeco = designId === 'artdeco';
+const isModern = designId === 'modern';
+const isMinimal = designId === 'minimal';
+const isFloral = designId === 'floral';
+const isTropical = designId === 'tropical';
+const isVintage = designId === 'vintage';
+const isBohemian = designId === 'bohemian';
+const isRustic = designId === 'rustic';
+const isCinematic = designId === 'cinematic';
+let titleHtml = '';
+let gridStyle = 'display:grid;gap:10px;';
+let itemStyle = '';
+if (isArtDeco) {
+titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:700">Captured Moments</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:${theme.text}">Gallery</h2><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:2px;background:${theme.primary}"></div><div style="color:${theme.primary};font-size:1rem">◆</div><div style="width:60px;height:2px;background:${theme.primary}"></div></div></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(160px,1fr));';
+itemStyle = `aspect-ratio:1/1;border:1px solid ${theme.primary}40;border-radius:0;`;
+} else if (isModern) {
+titleHtml = `<div style="text-align:left;margin-bottom:40px;padding-left:20px;border-left:4px solid ${theme.primary}"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:10px;font-weight:700">Moments</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;color:${theme.text}">Gallery</h2></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(180px,1fr));';
+itemStyle = 'aspect-ratio:4/3;border-radius:0;';
+} else if (isMinimal) {
+titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-weight:300">Moments</div><h2 style="font-family:'Montserrat',sans-serif;font-size:1.3rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:${theme.text}">Gallery</h2><div style="width:60px;height:1px;background:${theme.primary};margin:20px auto"></div></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;';
+itemStyle = 'aspect-ratio:1/1;border-radius:0;';
+} else if (isFloral) {
+titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:1.5rem;margin-bottom:10px">🌸</div><h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Gallery</h2><div style="width:80px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(180px,1fr));';
+itemStyle = 'aspect-ratio:4/3;border-radius:12px;';
+} else if (isTropical) {
+titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:1.5rem;margin-bottom:10px">🌴</div><h2 style="font-family:'Dancing Script',cursive;font-size:2.5rem;color:${theme.text}">Gallery</h2><div style="width:80px;height:3px;background:${theme.primary};margin:15px auto;border-radius:2px"></div></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(180px,1fr));';
+itemStyle = 'aspect-ratio:4/3;border-radius:12px;';
+} else if (isVintage) {
+titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px;font-style:italic">Moments</div><h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;color:${theme.text}">Gallery</h2><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(170px,1fr));';
+itemStyle = `aspect-ratio:4/3;border:1px solid ${theme.primary}40;border-radius:4px;`;
+} else if (isBohemian || isRustic) {
+titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:1.5rem;margin-bottom:10px">🌿</div><h2 style="font-family:'Sacramento',cursive;font-size:2.5rem;color:${theme.text}">Gallery</h2><div style="width:60px;height:2px;background:${theme.primary};margin:15px auto;border-radius:2px"></div></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(170px,1fr));';
+itemStyle = 'aspect-ratio:4/3;border-radius:8px;';
+} else if (isCinematic) {
+titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Moments</div><h2 style="font-family:'Cinzel',serif;font-size:2rem;letter-spacing:.15em;text-transform:uppercase;font-weight:400;color:${theme.text}">Gallery</h2><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:25px"><div style="width:60px;height:1px;background:${theme.primary}"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}"></div></div></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(180px,1fr));';
+itemStyle = 'aspect-ratio:16/9;border-radius:0;';
+} else {
+titleHtml = `<div style="text-align:center;margin-bottom:40px"><div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:${theme.primary};margin-bottom:15px">Moments</div><h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:${theme.text}">Photo <em style="font-family:'Dancing Script',cursive;color:${theme.primary};font-style:normal">Gallery</em></h2><div style="display:flex;align-items:center;justify-content:center;gap:15px;margin-top:20px"><div style="width:60px;height:1px;background:${theme.primary}30"></div><div style="color:${theme.primary}">✦</div><div style="width:60px;height:1px;background:${theme.primary}30"></div></div></div>`;
+gridStyle += 'grid-template-columns:repeat(auto-fill,minmax(150px,1fr));';
+itemStyle = 'aspect-ratio:4/3;border-radius:8px;';
+}
+let html = `<div style="padding:60px 20px;max-width:1000px;margin:0 auto">${titleHtml}<div style="${gridStyle}">`;
 gallery.slice(0, 8).forEach(url => {
 const imgUrl = parseDriveUrl(url);
-html += `<div style="aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:1px solid ${theme.primary}30;background:#000"><img src="${imgUrl}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"></div>`;
+html += `<div style="${itemStyle}overflow:hidden;border:1px solid ${theme.primary}30;background:#000"><img src="${imgUrl}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"></div>`;
 });
 html += `</div></div>`;
 return html;
 }
-function buildFooterBlock(inv, d, theme) {
+function buildFooterBlock(inv, d, theme, designId = 'classic') {
+const isVintage = designId === 'vintage';
+const isFloral = designId === 'floral';
+const isTropical = designId === 'tropical';
+const isBohemian = designId === 'bohemian';
+const isRustic = designId === 'rustic';
+const nameFont = isVintage ? "'Playfair Display',serif;font-style:italic;" : (isFloral || isTropical || isBohemian || isRustic ? "'Dancing Script',cursive;" : "'Dancing Script',cursive;");
 return `
 <div style="padding:50px 20px;text-align:center;border-top:1px solid ${theme.primary}20;margin-top:40px">
-<div style="font-family:'Dancing Script',cursive;font-size:2.2rem;color:${theme.primary};margin-bottom:12px">${inv.names}</div>
+<div style="font-family:${nameFont}font-size:2.2rem;color:${theme.primary};margin-bottom:12px">${inv.names}</div>
 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:${theme.text}80;font-size:1rem">${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()}</div>
 </div>`;
 }
@@ -2781,9 +2847,6 @@ document.getElementById('paymentReceivedModal').classList.remove('open');
 toast('✓ Payment confirmation sent ✦');
 renderAdmin();
 }
-/* ============================================================
-🔔 ADMIN: PENDING AI DESIGNS & APPROVED AI TEMPLATES
-============================================================ */
 async function loadPendingAIDesigns() {
 showLoading('Loading pending designs...');
 const { data, error } = await db.from('custom_templates')
@@ -3489,347 +3552,15 @@ window.location.href = `mailto:infoinvitationcardstudio@gmail.com?subject=${enco
 }
 function openSampleModal() {
 document.getElementById('sampleModal').classList.add('open');
-startDemoEngine();
+const video = document.getElementById('sampleVideo');
+if (video) { video.currentTime = 0; video.play().catch(() => {}); }
 }
 function closeSampleModal() {
 document.getElementById('sampleModal').classList.remove('open');
-stopDemoEngine();
+const video = document.getElementById('sampleVideo');
+if (video) { video.pause(); video.currentTime = 0; }
 }
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-/* ============================================================
-   NEW LIVE DEMO ENGINE SCRIPT
-   ============================================================ */
-let demoRunning = false;
-let demoIdx = 0;
-let demoStart = performance.now();
-let demoElapsed = 0;
-let submitted = false;
-let codeTyped = false;
-
-const DEMO_CODE = 'DCD-A3B9';
-const SECTIONS = [
-  { id: 'sec-gate', name: 'Login Gate', pause: 5000, action: 'typeCode' },
-  { id: 'sec-hero', name: 'Hero + Countdown', pause: 6000 },
-  { id: 'sec-slideshow', name: 'Slideshow', pause: 5000 },
-  { id: 'sec-story', name: 'Love Story', pause: 6000 },
-  { id: 'sec-video', name: 'Cinematic Video', pause: 10000 },
-  { id: 'sec-details', name: 'Event Details', pause: 6000 },
-  { id: 'sec-gallery', name: 'Photo Gallery', pause: 5000 },
-  { id: 'sec-rsvp', name: 'RSVP Form', pause: 5000, action: 'submit' }
-];
-
-const TOTAL_DURATION = SECTIONS.reduce((s, x) => s + x.pause + 1500, 0) + 3000;
-
-function scrollToSection(id, cb) {
-  const el = document.getElementById(id);
-  if (!el) { cb && cb(); return; }
-  const target = el.offsetTop - 20;
-  const start = window.scrollY;
-  const distance = target - start;
-  const duration = 1500;
-  const startTime = performance.now();
-  function step(now) {
-    const t = Math.min((now - startTime) / duration, 1);
-    const ease = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    window.scrollTo(0, start + distance * ease);
-    if (t < 1) requestAnimationFrame(step);
-    else cb && cb();
-  }
-  requestAnimationFrame(step);
-}
-
-function typeCodeEffect(cb) {
-  const input = document.getElementById('demoCodeInput');
-  if (!input) { cb && cb(); return; }
-  let i = 0;
-  input.value = '';
-  const interval = setInterval(() => {
-    if (i < DEMO_CODE.length) {
-      input.value += DEMO_CODE[i];
-      i++;
-    } else {
-      clearInterval(interval);
-      setTimeout(() => {
-        const btn = document.getElementById('demoEnterBtn');
-        btn.style.transform = 'scale(1.05)';
-        btn.style.boxShadow = '0 0 30px rgba(212,175,55,.8)';
-        setTimeout(() => {
-          btn.style.transform = '';
-          btn.style.boxShadow = '';
-          cb && cb();
-        }, 400);
-      }, 500);
-    }
-  }, 120);
-}
-
-function runDemo() {
-  if (!demoRunning) return;
-  if (demoIdx >= SECTIONS.length) {
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      demoIdx = 0;
-      demoStart = performance.now();
-      demoElapsed = 0;
-      submitted = false;
-      codeTyped = false;
-      document.getElementById('demoCodeInput').value = '';
-      document.getElementById('confirmOverlay').classList.remove('open');
-      stopConfetti();
-      const vid = document.getElementById('demoVideo');
-      if(vid) vid.pause();
-      runDemo();
-    }, 2500);
-    return;
-  }
-  const section = SECTIONS[demoIdx];
-  document.getElementById('sceneLabel').textContent = section.name;
-  scrollToSection(section.id, () => {
-    if (section.action === 'typeCode' && !codeTyped) {
-      codeTyped = true;
-      setTimeout(() => {
-        typeCodeEffect(() => {
-          setTimeout(() => { demoIdx++; runDemo(); }, 800);
-        });
-      }, 1500);
-      return;
-    }
-    if (section.action === 'submit' && !submitted) {
-      submitted = true;
-      setTimeout(() => {
-        document.getElementById('confirmOverlay').classList.add('open');
-        startConfetti();
-      }, 1500);
-    }
-    // Auto-play video when reaching video section
-    if (section.id === 'sec-video') {
-      const vid = document.getElementById('demoVideo');
-      if (vid) {
-        vid.currentTime = 0;
-        vid.play().catch(() => {});
-      }
-    }
-    setTimeout(() => {
-      if (section.action === 'submit') {
-        setTimeout(() => {
-          document.getElementById('confirmOverlay').classList.remove('open');
-          stopConfetti();
-        }, 1500);
-      }
-      demoIdx++;
-      runDemo();
-    }, section.pause);
-  });
-}
-
-function updateProgress() {
-  if (demoRunning) {
-    demoElapsed = performance.now() - demoStart;
-    const progress = Math.min(demoElapsed / TOTAL_DURATION, 1);
-    document.getElementById('progressFill').style.width = (progress * 100) + '%';
-    const totalSec = Math.floor(TOTAL_DURATION / 1000);
-    const currSec = Math.floor(demoElapsed / 1000);
-    document.getElementById('timeDisplay').textContent = `0:${String(Math.min(currSec, totalSec)).padStart(2, '0')} / 0:${String(totalSec).padStart(2, '0')}`;
-  }
-  requestAnimationFrame(updateProgress);
-}
-
-function startConfetti() {
-  const cCanvas = document.getElementById('confetti'), cCtx = cCanvas.getContext('2d');
-  let confetti = [], cAnim = null;
-  cCanvas.width = cCanvas.offsetWidth; cCanvas.height = cCanvas.offsetHeight;
-  confetti = [];
-  const colors = ['#D4AF37', '#F5E6C8', '#E8C872', '#B8941F', '#FFF5DC'];
-  for (let i = 0; i < 150; i++) confetti.push({ x: Math.random() * cCanvas.width, y: Math.random() * cCanvas.height - cCanvas.height, w: Math.random() * 8 + 4, h: Math.random() * 5 + 2, vx: (Math.random() - .5) * 3, vy: Math.random() * 3 + 2, r: Math.random() * 360, vr: (Math.random() - .5) * 10, c: colors[Math.floor(Math.random() * colors.length)] });
-  function draw() {
-    cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-    confetti.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; if (p.y > cCanvas.height) { p.y = -20; p.x = Math.random() * cCanvas.width } cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.r * Math.PI / 180); cCtx.fillStyle = p.c; cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cCtx.restore() });
-    cAnim = requestAnimationFrame(draw);
-  }
-  draw();
-}
-function stopConfetti() { 
-  const cCanvas = document.getElementById('confetti'), cCtx = cCanvas.getContext('2d');
-  cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-}
-
-/* ============================================================
-   🎵 DEMO BACKGROUND MUSIC
-   ============================================================ */
-const demoBgMusic = document.getElementById('demoBgMusic');
-const demoMusicToggle = document.getElementById('demoMusicToggle');
-
-// Reliable copyright-free demo track
-demoBgMusic.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
-demoBgMusic.volume = 0.4;
-
-function autoStartDemoMusic() {
-  demoBgMusic.muted = true;
-  const playPromise = demoBgMusic.play();
-  if (playPromise !== undefined) {
-    playPromise.then(() => {
-      console.log('🎵 Demo Music auto-started (muted)');
-    }).catch(err => {
-      console.log('Demo Autoplay blocked:', err);
-    });
-  }
-}
-
-function unmuteOnInteraction() {
-  if (!demoBgMusic.muted) return;
-  demoBgMusic.muted = false;
-  demoMusicToggle.classList.remove('muted');
-  console.log('🎵 Demo Music unmuted on user interaction');
-  document.removeEventListener('click', unmuteOnInteraction);
-  document.removeEventListener('touchstart', unmuteOnInteraction);
-  document.removeEventListener('scroll', unmuteOnInteraction);
-  document.removeEventListener('keydown', unmuteOnInteraction);
-  document.removeEventListener('mousemove', unmuteOnInteraction);
-}
-
-demoMusicToggle.addEventListener('click', (e) => {
-  e.stopPropagation();
-  if (demoBgMusic.paused) {
-    demoBgMusic.play();
-    demoBgMusic.muted = false;
-    demoMusicToggle.classList.remove('muted');
-  } else if (demoBgMusic.muted) {
-    demoBgMusic.muted = false;
-    demoMusicToggle.classList.remove('muted');
-  } else {
-    demoBgMusic.pause();
-    demoMusicToggle.classList.add('muted');
-  }
-});
-
-function startDemoEngine() {
-  demoRunning = true;
-  demoIdx = 0;
-  demoStart = performance.now();
-  demoElapsed = 0;
-  submitted = false;
-  codeTyped = false;
-  
-  // Init Demo Hero Names
-  const namesText = "Deep & Chota Don";
-  const heroEl = document.getElementById('heroNames');
-  let html = '', delay = 0;
-  [...namesText].forEach(c => {
-    if (c === ' ') { html += ' '; delay += .03 }
-    else if (c === '&') { html += `<span class="letter" style="animation-delay:${delay}s;color:var(--gold);font-family:var(--serif);font-style:italic">&</span>`; delay += .06 }
-    else { html += `<span class="letter" style="animation-delay:${delay}s">${c}</span>`; delay += .06 }
-  });
-  heroEl.innerHTML = html;
-
-  // Init Demo Particles
-  const pCanvas = document.getElementById('particles'), pCtx = pCanvas.getContext('2d');
-  let particles = [];
-  function resizeP() { pCanvas.width = pCanvas.offsetWidth; pCanvas.height = pCanvas.offsetHeight }
-  resizeP(); window.addEventListener('resize', resizeP);
-  for (let i = 0; i < 40; i++) particles.push({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, r: Math.random() * 3 + 1, vx: (Math.random() - .5) * .3, vy: -Math.random() * .5 - .2, o: Math.random() * .5 + .2 });
-  function drawP() {
-    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-    particles.forEach(p => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.y < -10) { p.y = pCanvas.height + 10; p.x = Math.random() * pCanvas.width }
-      if (p.x < -10) p.x = pCanvas.width + 10; if (p.x > pCanvas.width + 10) p.x = -10;
-      const g = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-      g.addColorStop(0, `rgba(245,230,200,${p.o})`); g.addColorStop(.4, `rgba(212,175,55,${p.o * .5})`); g.addColorStop(1, 'rgba(212,175,55,0)');
-      pCtx.fillStyle = g; pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); pCtx.fill();
-    });
-    if(demoRunning) requestAnimationFrame(drawP);
-  }
-  drawP();
-
-  // Init Demo Countdown
-  let secs = 16, mins = 24, hrs = 8, days = 42;
-  setInterval(() => {
-    if(!demoRunning) return;
-    secs++;
-    if (secs >= 60) { secs = 0; mins++; }
-    if (mins >= 60) { mins = 0; hrs++; }
-    if (hrs >= 24) { hrs = 0; days++; }
-    document.getElementById('cd-s').textContent = String(secs).padStart(2, '0');
-    document.getElementById('cd-m').textContent = String(mins).padStart(2, '0');
-    document.getElementById('cd-h').textContent = String(hrs).padStart(2, '0');
-    document.getElementById('cd-d').textContent = String(days).padStart(2, '0');
-  }, 1000);
-
-  // Init Demo Slideshow
-  const slideImages = [
-    'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    'https://images.pexels.com/photos/2253821/pexels-photo-2253821.jpeg?auto=compress&cs=tinysrgb&w=1200'
-  ];
-  const slideEl = document.getElementById('slideshowEl');
-  slideEl.innerHTML = slideImages.map((url, i) => `<div class="slide ${i === 0 ? 'active' : ''}" style="background-image:url('${url}')"></div>`).join('') + `
-    <button class="slide-arrow prev">‹</button>
-    <button class="slide-arrow next">›</button>`;
-  let slideIdx = 0;
-  function nextSlide() {
-    if(!demoRunning) return;
-    const slides = slideEl.querySelectorAll('.slide');
-    slides[slideIdx].classList.remove('active');
-    slideIdx = (slideIdx + 1) % slides.length;
-    slides[slideIdx].classList.add('active');
-  }
-  setInterval(nextSlide, 3000);
-
-  // Init Demo Gallery
-  const galleryImages = [
-    'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/2253821/pexels-photo-2253821.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1519132/pexels-photo-1519132.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1045543/pexels-photo-1045543.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/2253822/pexels-photo-2253822.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1519133/pexels-photo-1519133.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1045544/pexels-photo-1045544.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/2253823/pexels-photo-2253823.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1519134/pexels-photo-1519134.jpeg?auto=compress&cs=tinysrgb&w=800',
-    'https://images.pexels.com/photos/1045545/pexels-photo-1045545.jpeg?auto=compress&cs=tinysrgb&w=800'
-  ];
-  let showAll = false;
-  function renderGallery() {
-    const grid = document.getElementById('galleryGrid');
-    const visible = showAll ? galleryImages : galleryImages.slice(0, 10);
-    const remaining = galleryImages.length - 10;
-    grid.innerHTML = visible.map(url => `<div class="gal-item"><img src="${url}" alt="" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a2e 0%,#D4AF37 100%)';this.style.display='none'"></div>`).join('') +
-      (!showAll && remaining > 0 ? `<div class="gal-more" onclick="showAllGallery()"><div class="plus">+</div><div class="count">${remaining} more</div></div>` : '');
-  }
-  window.showAllGallery = function() { showAll = true; renderGallery(); }
-  renderGallery();
-
-  // Scroll Reveal for Demo
-  const ioDemo = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ioDemo.unobserve(e.target) } });
-  }, { threshold: .15 });
-  document.querySelectorAll('#sampleModal .reveal').forEach(el => ioDemo.observe(el));
-
-  autoStartDemoMusic();
-  document.addEventListener('click', unmuteOnInteraction);
-  document.addEventListener('touchstart', unmuteOnInteraction);
-  document.addEventListener('scroll', unmuteOnInteraction);
-  document.addEventListener('keydown', unmuteOnInteraction);
-  document.addEventListener('mousemove', unmuteOnInteraction);
-
-  runDemo();
-  updateProgress();
-}
-
-function stopDemoEngine() {
-  demoRunning = false;
-  demoBgMusic.pause();
-  demoBgMusic.currentTime = 0;
-  document.removeEventListener('click', unmuteOnInteraction);
-  document.removeEventListener('touchstart', unmuteOnInteraction);
-  document.removeEventListener('scroll', unmuteOnInteraction);
-  document.removeEventListener('keydown', unmuteOnInteraction);
-  document.removeEventListener('mousemove', unmuteOnInteraction);
-}
 </script>
 </body>
 </html>
