@@ -273,6 +273,8 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .inv-btn.publish:hover{background:rgba(125,216,125,.2)}
 .inv-btn.payment{background:rgba(245,200,125,.1);border-color:rgba(245,200,125,.3);color:var(--warning)}
 .inv-btn.payment:hover{background:rgba(245,200,125,.2)}
+.inv-btn.report{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border:none;color:#fff;font-weight:600}
+.inv-btn.report:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(102,126,234,.4)}
 .modal{position:fixed;inset:0;background:rgba(11,11,15,.95);backdrop-filter:blur(20px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .modal.open{display:flex}
 .modal-card{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;width:100%;max-width:650px;padding:40px;position:relative;max-height:90vh;overflow-y:auto}
@@ -531,8 +533,6 @@ Your browser does not support the video tag.
 <div class="details-grid" id="detailsGrid"></div>
 <div class="schedule reveal" id="schedule"></div>
 <div id="videoSection"></div>
-<div id="welcomeMessage" style="margin-top:80px;max-width:800px;margin-left:auto;margin-right:auto;text-align:center;padding:40px;background:var(--glass);backdrop-filter:blur(15px);border:1px solid var(--line);border-radius:18px"></div>
-<div id="additionalInfo" style="margin-top:60px;max-width:1000px;margin-left:auto;margin-right:auto"></div>
 </section>
 <section class="sec" id="gallery">
 <div class="sec-head reveal"><div class="eyebrow">Moments</div><h2>Photo <em>Gallery</em></h2><div class="ornament">✦</div></div>
@@ -543,8 +543,6 @@ Your browser does not support the video tag.
 <div class="rsvp-wrap reveal">
 <form class="rsvp-card" id="rsvpForm">
 <div class="field"><label>Full Name</label><input type="text" id="r-name" required placeholder="Your full name"></div>
-<div class="field"><label>Email</label><input type="email" id="r-email" placeholder="your@email.com"></div>
-<div class="field"><label>Phone Number</label><input type="tel" id="r-phone" placeholder="+91 9876543210"></div>
 <div class="field">
 <label>Will you attend?</label>
 <select id="r-attend" required onchange="toggleGuestFields()">
@@ -568,10 +566,6 @@ Your browser does not support the video tag.
 <label>Enter Number of Guests</label>
 <input type="number" id="r-guests-manual" placeholder="e.g., 12" min="11">
 </div>
-<div class="field">
-<label>Dietary Restrictions / Allergies</label>
-<input type="text" id="r-dietary" placeholder="e.g., Vegetarian, Nut allergy, etc.">
-</div>
 </div>
 <div class="field"><label>A Note for the Hosts</label><textarea id="r-msg" placeholder="Share your wishes..."></textarea></div>
 <button type="submit" class="btn-gold">Send with Love</button>
@@ -581,8 +575,6 @@ Your browser does not support the video tag.
 <footer class="foot">
 <div class="foot-names" id="footNames">—</div>
 <div class="foot-date" id="footDate">—</div>
-<div id="eventHashtag" style="margin:20px 0;font-family:var(--script);font-size:1.5rem;color:var(--gold)"></div>
-<div id="socialLinks" style="margin:20px 0;display:flex;gap:20px;justify-content:center"></div>
 <button class="share-btn" id="publicShareBtn">✦ Share this Invitation</button>
 <div class="foot-copy" id="siteFooter">CRAFTED WITH LOVE · Invitation Studio</div>
 </footer>
@@ -767,7 +759,8 @@ Your browser does not support the video tag.
 <div class="rsvp-tools">
 <select id="rsvpInvFilter"><option value="all">All Invitations</option></select>
 <input type="text" id="rsvpSearch" placeholder="Search by name...">
-<button class="btn-gold small" id="exportRsvpCsv">↓ Export RSVPs (.csv)</button>
+<button class="btn-gold small" id="exportRsvpCsv">↓ Export CSV</button>
+<button class="btn-gold small" id="generateRsvpReport" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border:none">📊 Generate HTML Report</button>
 </div>
 <table class="rsvp-table">
 <thead><tr><th>Invitation</th><th>Name</th><th>Status</th><th>Guests</th><th>Meal</th><th>Message</th></tr></thead>
@@ -846,87 +839,6 @@ Your browser does not support the video tag.
 <div class="field">
 <label>Gallery Images (Comma-separated Drive IDs or URLs)</label>
 <textarea id="inv-gallery" placeholder="id1, id2, id3, ..."></textarea>
-</div>
-<div class="field">
-<label>Welcome Message from Hosts</label>
-<textarea id="inv-welcome-message" placeholder="A personal message to your guests..." style="min-height:100px"></textarea>
-<div class="hint">✍️ A heartfelt message displayed prominently on the invitation</div>
-</div>
-<div class="form-row">
-<div class="field">
-<label>RSVP Deadline</label>
-<input type="date" id="inv-rsvp-deadline">
-<div class="hint">📅 Date by which guests should respond</div>
-</div>
-<div class="field">
-<label>RSVP Contact Name</label>
-<input type="text" id="inv-rsvp-contact" placeholder="Who to contact for RSVP">
-</div>
-</div>
-<div class="form-row">
-<div class="field">
-<label>RSVP Contact Phone</label>
-<input type="text" id="inv-rsvp-phone" placeholder="+91 9876543210">
-</div>
-<div class="field">
-<label>RSVP Contact Email</label>
-<input type="email" id="inv-rsvp-email" placeholder="rsvp@example.com">
-</div>
-</div>
-<div class="field">
-<label>Parking Information</label>
-<textarea id="inv-parking" placeholder="e.g., Free parking available at venue, Valet service provided..." style="min-height:60px"></textarea>
-</div>
-<div class="field">
-<label>Accommodation Details</label>
-<textarea id="inv-accommodation" placeholder="e.g., Special rates at Hotel XYZ, mention our name..." style="min-height:60px"></textarea>
-</div>
-<div class="form-row">
-<div class="field">
-<label>Event Hashtag</label>
-<input type="text" id="inv-hashtag" placeholder="#DeepAndChotaDon2026">
-<div class="hint">📱 Social media hashtag for the event</div>
-</div>
-<div class="field">
-<label>Event Website URL</label>
-<input type="url" id="inv-website" placeholder="https://ourwedding.com">
-</div>
-</div>
-<div class="form-row">
-<div class="field">
-<label>Instagram</label>
-<input type="text" id="inv-instagram" placeholder="@username">
-</div>
-<div class="field">
-<label>Facebook</label>
-<input type="text" id="inv-facebook" placeholder="Page name or URL">
-</div>
-</div>
-<div class="form-row">
-<div class="field">
-<label>Plus One Policy</label>
-<select id="inv-plus-one">
-<option value="yes">Plus ones welcome</option>
-<option value="no">No plus ones</option>
-<option value="named">Only named guests</option>
-</select>
-</div>
-<div class="field">
-<label>Children Policy</label>
-<select id="inv-children">
-<option value="yes">Children welcome</option>
-<option value="no">Adults only</option>
-<option value="limited">Limited children</option>
-</select>
-</div>
-</div>
-<div class="field">
-<label>Special Instructions / Notes</label>
-<textarea id="inv-special-notes" placeholder="Any special instructions for guests..." style="min-height:80px"></textarea>
-</div>
-<div class="field">
-<label>Closing Message</label>
-<textarea id="inv-closing-message" placeholder="Final message to guests..." style="min-height:60px"></textarea>
 </div>
 <div class="field">
 <label>Card Template Design</label>
@@ -1044,10 +956,10 @@ Your browser does not support the video tag.
 <div class="modal-card">
 <button class="modal-close" onclick="document.getElementById('ioModal').classList.remove('open')">×</button>
 <h2>Import / <em>Export</em></h2>
-<p class="sub">Manage invitation data via Excel (Vertical Format).</p>
+<p class="sub">Manage invitation data via Excel.</p>
 <div class="io-section">
 <h3>📥 Step 1: Download Template</h3>
-<p>Select the event type. The template will have sample data in VERTICAL format (field names in column A, values in column B).</p>
+<p>Select the event type. The template will have sample data matching that event's tone.</p>
 <div class="io-actions">
 <button class="btn-ghost small" onclick="showTemplateStep()">Choose Event Type →</button>
 </div>
@@ -1060,12 +972,12 @@ Your browser does not support the video tag.
 <option value="Corporate Event">💼 Corporate Event</option><option value="Memorial">🕯️ Memorial / Funeral</option>
 <option value="Custom">✨ Custom Event</option>
 </select>
-<button class="btn-gold small" style="margin-top:15px;width:100%" onclick="downloadTailoredTemplate()">↓ Download Template (Vertical)</button>
+<button class="btn-gold small" style="margin-top:15px;width:100%" onclick="downloadTailoredTemplate()">↓ Download Template</button>
 </div>
 </div>
 <div class="io-section">
 <h3>📤 Step 2: Upload & Import</h3>
-<p>Upload your completed Excel file (vertical format) to create a new invitation (as draft).</p>
+<p>Upload your completed Excel file to create a new invitation (as draft).</p>
 <div class="io-actions">
 <button class="btn-ghost small" onclick="document.getElementById('importFileInput').click()">Choose Excel File →</button>
 <input type="file" id="importFileInput" accept=".xlsx,.xls" style="display:none" onchange="handleImport(event)">
@@ -1074,12 +986,12 @@ Your browser does not support the video tag.
 </div>
 <div class="io-section">
 <h3>💾 Step 3: Export Existing Invitation</h3>
-<p>Export any existing invitation to Excel (vertical format) for editing or backup.</p>
+<p>Export any existing invitation to Excel for editing or backup.</p>
 <div class="io-actions">
 <select id="exportInvSelect" style="flex:2;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--sans)">
 <option value="">— Select Invitation —</option>
 </select>
-<button class="btn-ghost small" onclick="exportSelectedInv()">Export (Vertical) →</button>
+<button class="btn-ghost small" onclick="exportSelectedInv()">Export →</button>
 </div>
 </div>
 </div>
@@ -1283,9 +1195,7 @@ function showLoading(text = 'Loading...') {
 document.getElementById('loadingText').textContent = text;
 document.getElementById('loadingOverlay').classList.add('show');
 }
-
 function hideLoading() { document.getElementById('loadingOverlay').classList.remove('show'); }
-
 let toastTimer;
 function toast(msg) {
 const t = document.getElementById('toast');
@@ -1293,7 +1203,6 @@ t.textContent = msg; t.classList.add('show');
 clearTimeout(toastTimer);
 toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
 }
-
 function openAdminModal() {
 document.getElementById('adminSecretModal').classList.add('open');
 setTimeout(() => document.getElementById('masterKey').focus(), 300);
@@ -1415,19 +1324,12 @@ msg += `📅 ${bold('Date:')} ${dateStr}${nl}🕐 ${bold('Time:')} ${timeStr}${n
 if (inv.location) msg += `   ${inv.location}${nl}`;
 if (inv.dress_code) msg += `👔 ${bold('Dress Code:')} ${inv.dress_code}${nl}`;
 if (inv.host) msg += `🎩 ${bold('Hosted by:')} ${inv.host}${nl}`;
-if (inv.rsvp_deadline) msg += `📅 ${bold('RSVP by:')} ${inv.rsvp_deadline}${nl}`;
-if (inv.hashtag) msg += `📱 ${bold('Hashtag:')} ${inv.hashtag}${nl}`;
 msg += `${nl}${sep}${nl}${nl}`;
 if (inv.map_link) msg += `📍 ${bold('Location:')} ${inv.map_link}${nl}${nl}`;
-if (inv.parking) msg += `🅿️ ${bold('Parking:')} ${inv.parking}${nl}${nl}`;
-if (inv.accommodation) msg += `🏨 ${bold('Accommodation:')} ${inv.accommodation}${nl}${nl}`;
 msg += `${bold('🔑 YOUR INVITATION CODE:')}${nl}${bold(inv.code)}${nl}${nl}`;
 msg += `${bold('🔗 View Invitation:')}${nl}${baseUrl}${nl}${nl}`;
 msg += `${italic('How to access:')}${nl}1. Open the link above${nl}2. Enter your invitation code${nl}3. View your exclusive invitation${nl}${nl}`;
 msg += `${bold(italic(deviceNote))}${nl}${nl}`;
-if (inv.rsvp_contact) msg += `${bold('📞 RSVP Contact:')} ${inv.rsvp_contact}${nl}`;
-if (inv.rsvp_phone) msg += `${bold('📱 Phone:')} ${inv.rsvp_phone}${nl}`;
-if (inv.rsvp_email) msg += `${bold('✉️ Email:')} ${inv.rsvp_email}${nl}${nl}`;
 msg += `${italic(style.closing)}${nl}${nl}✨ ✨ ✨`;
 return msg;
 }
@@ -1441,25 +1343,14 @@ msg += `<div style="margin-bottom:12px"><span style="color:#9A958A;font-size:.8r
 msg += `<div style="margin-bottom:12px"><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">📍 VENUE</span><br><b style="color:#D4AF37">${inv.venue}</b><br><span style="color:#EDE8DD">${inv.location || ''}</span></div>`;
 if (inv.dress_code) msg += `<div style="margin-bottom:12px"><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">👔 DRESS CODE</span><br><b style="color:#D4AF37">${inv.dress_code}</b></div>`;
 if (inv.host) msg += `<div><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">🎩 HOSTED BY</span><br><b style="color:#D4AF37">${inv.host}</b></div>`;
-if (inv.rsvp_deadline) msg += `<div style="margin-top:12px"><span style="color:#9A958A;font-size:.8rem;letter-spacing:.2em">📅 RSVP BY</span><br><b style="color:#D4AF37">${inv.rsvp_deadline}</b></div>`;
 msg += `</div>`;
 if (inv.map_link) msg += `<div style="text-align:center;margin:20px 0"><a href="${inv.map_link}" style="color:#D4AF37;text-decoration:none;border-bottom:1px solid #D4AF37;padding-bottom:2px">📍 Get Directions on Google Maps ↗</a></div>`;
-if (inv.parking) msg += `<div style="background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:15px;margin:15px 0"><b style="color:#D4AF37">🅿️ Parking:</b><br><span style="color:#EDE8DD">${inv.parking}</span></div>`;
-if (inv.accommodation) msg += `<div style="background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:15px;margin:15px 0"><b style="color:#D4AF37">🏨 Accommodation:</b><br><span style="color:#EDE8DD">${inv.accommodation}</span></div>`;
 msg += `<div style="background:rgba(212,175,55,.08);border:1px dashed rgba(212,175,55,.3);border-radius:10px;padding:20px;text-align:center;margin:20px 0">`;
 msg += `<div style="font-size:.75rem;letter-spacing:.2em;color:#9A958A;margin-bottom:8px">YOUR INVITATION CODE</div>`;
 msg += `<div style="font-size:2rem;color:#D4AF37;font-family:monospace;letter-spacing:.15em;margin:10px 0">${inv.code}</div>`;
 msg += `<div style="font-size:.85rem;color:#EDE8DD">Visit: <a href="${baseUrl}" style="color:#D4AF37">${baseUrl}</a></div>`;
 msg += `<div style="font-size:.8rem;color:#9A958A;margin-top:10px">1. Open the link above<br>2. Enter your code to view the invitation</div>`;
 msg += `</div>`;
-if (inv.rsvp_contact || inv.rsvp_phone || inv.rsvp_email) {
-msg += `<div style="background:rgba(212,175,55,.05);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:15px;margin:20px 0"><b style="color:#D4AF37">📞 RSVP Contact:</b><br>`;
-if (inv.rsvp_contact) msg += `<span style="color:#EDE8DD">${inv.rsvp_contact}</span><br>`;
-if (inv.rsvp_phone) msg += `<span style="color:#EDE8DD">${inv.rsvp_phone}</span><br>`;
-if (inv.rsvp_email) msg += `<span style="color:#EDE8DD">${inv.rsvp_email}</span>`;
-msg += `</div>`;
-}
-if (inv.hashtag) msg += `<div style="text-align:center;margin:20px 0;font-size:1.2rem;color:#D4AF37;font-family:Dancing Script,cursive">${inv.hashtag}</div>`;
 msg += `<div style="text-align:center;margin:20px 0;padding:15px;background:rgba(212,175,55,.08);border-radius:8px"><b><i style="color:#F5E6C8">${deviceNote}</i></b></div>`;
 msg += `<div style="text-align:center;font-style:italic;color:#F5E6C8;margin:25px 0">${style.closing}</div>`;
 msg += `</div>`;
@@ -1490,7 +1381,7 @@ else if (m.cardShape === 'ornate') cardStyle = 'border-radius:0;border:1px solid
 return `
 <div class="design-mockup" style="background:${m.heroBg}">
 <div class="mockup-hero" style="background:${m.heroBg};${frameStyle}display:flex;flex-direction:column;align-items:center;justify-content:center">
-<div style="${nameStyle};color:${theme.secondary};color:${theme.secondary};text-align:center;line-height:1">A & B</div>
+<div style="${nameStyle};color:${theme.secondary};text-align:center;line-height:1">A & B</div>
 <div style="font-size:.5rem;color:${theme.primary};letter-spacing:2px;margin-top:4px;text-transform:uppercase">Save the Date</div>
 </div>
 <div class="mockup-title" style="color:${theme.text};${m.titleStyle==='left'?'text-align:left;':''}">${design.emoji} ${design.name}</div>
@@ -1637,8 +1528,7 @@ sch.innerHTML = `
 </div>`).join('');
 sch.style.display = 'block';
 } else sch.style.display = 'none';
-
-let detailsHtml = `
+document.getElementById('detailsGrid').innerHTML = `
 <div class="detail-card reveal"><div class="detail-icon">✦</div><h3>The Date</h3><p>${dateStr}</p><span class="hl">${inv.event_time}</span></div>
 <div class="detail-card reveal">
 <div class="detail-icon">❖</div><h3>The Venue</h3><p>${inv.venue}</p><span class="hl">${inv.location || ''}</span>
@@ -1647,75 +1537,16 @@ ${inv.map_link ? `<a href="${inv.map_link}" target="_blank" class="map-link">Get
 <div class="detail-card reveal"><div class="detail-icon">✧</div><h3>Dress Code</h3><p>${inv.dress_code || 'As you wish'}</p></div>
 ${inv.host ? `<div class="detail-card reveal"><div class="detail-icon">🎩</div><h3>Hosted By</h3><p>${inv.host}</p></div>` : ''}
 `;
-
-if (inv.rsvp_deadline) {
-detailsHtml += `<div class="detail-card reveal"><div class="detail-icon">📅</div><h3>RSVP By</h3><p>${inv.rsvp_deadline}</p></div>`;
-}
-
-document.getElementById('detailsGrid').innerHTML = detailsHtml;
-
 const vidSec = document.getElementById('videoSection');
 if (inv.video_url && (inv.video_url.includes('catbox.moe') || inv.video_url.includes('.mp4'))) {
 vidSec.innerHTML = `<div class="video-container reveal"><video controls preload="metadata"><source src="${inv.video_url}" type="video/mp4"></video></div>`;
 } else vidSec.innerHTML = '';
-
-const welcomeMsg = document.getElementById('welcomeMessage');
-if (inv.welcome_message) {
-welcomeMsg.innerHTML = `
-<div style="font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:15px">A Message from the Hosts</div>
-<p style="font-family:var(--serif);font-size:1.3rem;font-style:italic;color:var(--text);line-height:1.8">${inv.welcome_message}</p>
-`;
-welcomeMsg.style.display = 'block';
-} else {
-welcomeMsg.style.display = 'none';
-}
-
-const additionalInfo = document.getElementById('additionalInfo');
-let addInfoHtml = '';
-if (inv.parking || inv.accommodation || inv.special_notes) {
-addInfoHtml += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">';
-if (inv.parking) {
-addInfoHtml += `<div class="detail-card reveal"><div class="detail-icon">🅿️</div><h3>Parking</h3><p>${inv.parking}</p></div>`;
-}
-if (inv.accommodation) {
-addInfoHtml += `<div class="detail-card reveal"><div class="detail-icon">🏨</div><h3>Accommodation</h3><p>${inv.accommodation}</p></div>`;
-}
-if (inv.special_notes) {
-addInfoHtml += `<div class="detail-card reveal"><div class="detail-icon">📝</div><h3>Special Notes</h3><p>${inv.special_notes}</p></div>`;
-}
-addInfoHtml += '</div>';
-}
-additionalInfo.innerHTML = addInfoHtml;
-
 const gallerySection = document.getElementById('gallery');
 const galleryGrid = document.getElementById('galleryGrid');
 if (allGalleryImages.length === 0) galleryGrid.innerHTML = '<div class="no-images-msg" style="grid-column:1/-1">No gallery images available yet</div>';
 else { gallerySection.style.display = 'block'; renderGallery(showAllImages); }
-
 document.getElementById('footNames').textContent = inv.names;
 document.getElementById('footDate').textContent = `${d.getDate()} · ${d.toLocaleString('en', { month: 'short' })} · ${d.getFullYear()} — ${inv.location || inv.venue}`;
-
-const hashtagEl = document.getElementById('eventHashtag');
-if (inv.hashtag) {
-hashtagEl.textContent = inv.hashtag;
-hashtagEl.style.display = 'block';
-} else {
-hashtagEl.style.display = 'none';
-}
-
-const socialEl = document.getElementById('socialLinks');
-let socialHtml = '';
-if (inv.instagram) {
-socialHtml += `<a href="https://instagram.com/${inv.instagram.replace('@','')}" target="_blank" style="color:var(--gold);font-size:1.2rem">📷</a>`;
-}
-if (inv.facebook) {
-socialHtml += `<a href="${inv.facebook.startsWith('http') ? inv.facebook : 'https://facebook.com/' + inv.facebook}" target="_blank" style="color:var(--gold);font-size:1.2rem">📘</a>`;
-}
-if (inv.website) {
-socialHtml += `<a href="${inv.website}" target="_blank" style="color:var(--gold);font-size:1.2rem">🌐</a>`;
-}
-socialEl.innerHTML = socialHtml;
-
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 if (inv.background_music) {
 initBackgroundMusic(inv.background_music);
@@ -1725,9 +1556,6 @@ initBackgroundMusic(inv.background_music);
 async function renderCustomAITemplate(template, inv) {
 const config = template.style_config || {};
 const colors = config.colors || { primary: '#D4AF37', secondary: '#F5E6C8', bg: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', text: '#EDE8DD' };
-const typography = config.typography || { heading: 'Dancing Script', body: 'Cormorant Garamond' };
-const decorations = config.decorations || [];
-const layoutType = config.layoutType || 'centered';
 document.documentElement.style.setProperty('--gold', colors.primary);
 document.documentElement.style.setProperty('--gold-soft', colors.secondary);
 document.documentElement.style.setProperty('--text', colors.text);
@@ -1997,15 +1825,12 @@ if (guestsSelect.value === 'manual') guestsCount = parseInt(document.getElementB
 else guestsCount = parseInt(guestsSelect.value) || 0;
 }
 const baseMsg = document.getElementById('r-msg').value;
-const dietary = document.getElementById('r-dietary').value;
 const { error } = await db.from('rsvps').insert({
 invitation_id: currentInv.id,
 guest_name: document.getElementById('r-name').value,
-guest_email: document.getElementById('r-email').value,
-guest_phone: document.getElementById('r-phone').value,
 attendance: attend,
 guests_count: guestsCount,
-meal_preference: dietary || 'N/A',
+meal_preference: 'N/A',
 message: baseMsg
 });
 hideLoading();
@@ -2184,16 +2009,9 @@ const animation = animationPresets[animationStyle] || animationPresets.elegant;
 return {
 name: `AI ${mood.charAt(0).toUpperCase()+mood.slice(1)} Design`,
 mood, colorFamily, animationStyle, keywords, description,
-style_config: {
-colors, typography, decorations: keywords, layoutType
-},
+style_config: { colors, typography, decorations: keywords, layoutType },
 animation_config: animation,
-layout_config: {
-heroType: layoutType,
-storyType: mood === 'minimal' ? 'clean' : (mood === 'modern' ? 'cards' : 'timeline'),
-detailsType: mood === 'modern' ? 'grid-bold' : 'grid-soft',
-galleryType: keywords.includes('geometric') ? 'mosaic' : 'grid'
-}
+layout_config: { heroType: layoutType, storyType: mood === 'minimal' ? 'clean' : (mood === 'modern' ? 'cards' : 'timeline'), detailsType: mood === 'modern' ? 'grid-bold' : 'grid-soft', galleryType: keywords.includes('geometric') ? 'mosaic' : 'grid' }
 };
 }
 
@@ -2610,7 +2428,6 @@ html += makeCard('✦', 'The Date', dateStr, inv.event_time);
 html += makeCard('❖', 'The Venue', inv.venue, inv.location || '');
 html += makeCard('✧', 'Dress Code', inv.dress_code || 'As you wish');
 if (inv.host) html += makeCard('🎩', 'Hosted By', inv.host);
-if (inv.rsvp_deadline) html += makeCard('📅', 'RSVP By', inv.rsvp_deadline);
 html += `</div></div>`;
 return html;
 }
@@ -3058,6 +2875,7 @@ actionBtns += `<button class="inv-btn publish" onclick="markPaymentReceived('${i
 } else if (isPublished) {
 actionBtns += `<button class="inv-btn" onclick="openShareModalById('${inv.id}')">Share</button>`;
 actionBtns += `<button class="inv-btn" onclick="unpublishInv('${inv.id}')">Unpublish</button>`;
+actionBtns += `<button class="inv-btn report" onclick="generateRsvpReportForInv('${inv.id}')">📊 RSVP Report</button>`;
 }
 actionBtns += `<button class="inv-btn danger" onclick="deleteInv('${inv.id}')">Delete</button>`;
 const musicIcon = inv.background_music ? ' 🎵' : '';
@@ -3137,12 +2955,545 @@ showLoading('Exporting...');
 const { data: list } = await db.from('rsvps').select('*, invitations(names,code)');
 hideLoading();
 if (!list || !list.length) { toast('No RSVPs to export'); return; }
-const header = 'Invitation,Code,Name,Email,Phone,Status,Guests,Dietary,Message,Date\n';
-const rows = list.map(r => `"${r.invitations?.names || ''}","${r.invitations?.code || ''}","${r.guest_name}","${r.guest_email || ''}","${r.guest_phone || ''}","${r.attendance}","${r.guests_count}","${r.meal_preference || ''}","${(r.message || '').replace(/"/g, '""')}","${r.created_at}"`).join('\n');
+const header = 'Invitation,Code,Name,Status,Guests,Meal,Message,Date\n';
+const rows = list.map(r => `"${r.invitations?.names || ''}","${r.invitations?.code || ''}","${r.guest_name}","${r.attendance}","${r.guests_count}","${r.meal_preference}","${(r.message || '').replace(/"/g, '""')}","${r.created_at}"`).join('\n');
 const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
 const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'all-rsvps.csv'; a.click();
 toast('RSVPs exported ✦');
 });
+
+/* ============================================================
+📊 BEAUTIFUL HTML RSVP REPORT GENERATOR
+============================================================ */
+document.getElementById('generateRsvpReport').addEventListener('click', async () => {
+const filter = document.getElementById('rsvpInvFilter').value;
+if (filter === 'all') {
+toast('⚠️ Please select a specific invitation first');
+return;
+}
+await generateRsvpReportForInv(filter);
+});
+
+async function generateRsvpReportForInv(invId) {
+showLoading('Generating beautiful report...');
+const { data: inv, error: invErr } = await db.from('invitations').select('*').eq('id', invId).single();
+if (invErr || !inv) { hideLoading(); toast('⚠️ Invitation not found'); return; }
+
+const { data: rsvps, error: rsvpErr } = await db.from('rsvps').select('*').eq('invitation_id', invId);
+hideLoading();
+
+const rsvpList = rsvps || [];
+const theme = THEMES.find(t => t.id === inv.design_theme) || THEMES[0];
+const design = DESIGNS.find(d => d.id === inv.design_layout) || DESIGNS[0];
+const eventDate = new Date(inv.event_date + 'T' + inv.event_time);
+const dateStr = eventDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+const timeStr = eventDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+// Calculate statistics
+const totalResponses = rsvpList.length;
+const attending = rsvpList.filter(r => r.attendance === 'yes').length;
+const declined = rsvpList.filter(r => r.attendance === 'no').length;
+const totalGuests = rsvpList.filter(r => r.attendance === 'yes').reduce((s, r) => s + parseInt(r.guests_count || 1), 0);
+const pendingResponses = rsvpList.filter(r => !r.attendance).length;
+const responseRate = totalResponses > 0 ? Math.round((attending / totalResponses) * 100) : 0;
+
+// Build the beautiful HTML report
+const reportHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSVP Report - ${inv.names}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 15mm; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Inter', system-ui, sans-serif;
+background: ${theme.bg};
+color: ${theme.text};
+min-height: 100vh;
+padding: 40px 20px;
+line-height: 1.6;
+}
+.report-container {
+max-width: 1100px;
+margin: 0 auto;
+background: rgba(255,255,255,0.02);
+backdrop-filter: blur(20px);
+border: 1px solid ${theme.primary}30;
+border-radius: 24px;
+overflow: hidden;
+box-shadow: 0 30px 80px rgba(0,0,0,.5);
+}
+.report-header {
+background: linear-gradient(135deg, ${theme.primary}20 0%, ${theme.primary}05 100%);
+padding: 50px 40px;
+text-align: center;
+border-bottom: 1px solid ${theme.primary}30;
+position: relative;
+overflow: hidden;
+}
+.report-header::before {
+content: '';
+position: absolute;
+inset: 0;
+background: radial-gradient(circle at 20% 50%, ${theme.primary}15 0%, transparent 50%);
+}
+.report-header .eyebrow {
+font-size: 0.72rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: ${theme.primary};
+font-weight: 600;
+margin-bottom: 15px;
+position: relative;
+}
+.report-header h1 {
+font-family: 'Dancing Script', cursive;
+font-size: clamp(2.5rem, 6vw, 4rem);
+color: ${theme.secondary};
+margin-bottom: 10px;
+font-weight: 600;
+position: relative;
+}
+.report-header .subtitle {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.2rem;
+color: ${theme.text}cc;
+font-style: italic;
+position: relative;
+}
+.report-header .event-meta {
+margin-top: 25px;
+display: flex;
+justify-content: center;
+gap: 30px;
+flex-wrap: wrap;
+position: relative;
+}
+.report-header .meta-item {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 0.9rem;
+color: ${theme.text}dd;
+}
+.report-header .meta-item .icon {
+color: ${theme.primary};
+font-size: 1.1rem;
+}
+.stats-section {
+padding: 40px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 20px;
+border-bottom: 1px solid ${theme.primary}20;
+}
+.stat-card {
+background: rgba(255,255,255,0.03);
+border: 1px solid ${theme.primary}30;
+border-radius: 16px;
+padding: 25px 20px;
+text-align: center;
+transition: transform 0.3s;
+}
+.stat-card:hover { transform: translateY(-4px); }
+.stat-card .stat-icon {
+font-size: 2rem;
+margin-bottom: 10px;
+}
+.stat-card .stat-value {
+font-family: 'Cormorant Garamond', serif;
+font-size: 2.5rem;
+color: ${theme.primary};
+line-height: 1;
+font-weight: 600;
+}
+.stat-card .stat-label {
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: ${theme.text}99;
+margin-top: 8px;
+}
+.stat-card.highlight {
+background: linear-gradient(135deg, ${theme.primary}20 0%, ${theme.primary}05 100%);
+border-color: ${theme.primary}60;
+}
+.progress-section {
+padding: 30px 40px;
+border-bottom: 1px solid ${theme.primary}20;
+}
+.progress-section h3 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.5rem;
+color: ${theme.text};
+margin-bottom: 20px;
+text-align: center;
+}
+.progress-bar-container {
+background: rgba(255,255,255,0.05);
+border-radius: 50px;
+height: 30px;
+overflow: hidden;
+display: flex;
+position: relative;
+border: 1px solid ${theme.primary}20;
+}
+.progress-segment {
+height: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+font-size: 0.75rem;
+font-weight: 600;
+letter-spacing: 0.05em;
+text-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+.progress-segment.attending { background: linear-gradient(90deg, #7dd87d, #50C878); }
+.progress-segment.declined { background: linear-gradient(90deg, #e8a0a0, #c87070); }
+.progress-segment.pending { background: linear-gradient(90deg, #f5c87d, #d4a76a); }
+.progress-legend {
+display: flex;
+justify-content: center;
+gap: 25px;
+margin-top: 15px;
+flex-wrap: wrap;
+}
+.legend-item {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 0.85rem;
+color: ${theme.text}cc;
+}
+.legend-dot {
+width: 12px;
+height: 12px;
+border-radius: 50%;
+}
+.legend-dot.attending { background: #7dd87d; }
+.legend-dot.declined { background: #e8a0a0; }
+.legend-dot.pending { background: #f5c87d; }
+.guests-section {
+padding: 40px;
+}
+.section-header {
+text-align: center;
+margin-bottom: 35px;
+}
+.section-header .eyebrow {
+font-size: 0.72rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: ${theme.primary};
+font-weight: 600;
+margin-bottom: 10px;
+}
+.section-header h2 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 2.2rem;
+color: ${theme.text};
+}
+.section-header h2 em {
+font-family: 'Dancing Script', cursive;
+color: ${theme.primary};
+font-style: normal;
+font-weight: 600;
+}
+.section-header .ornament {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 15px;
+margin-top: 15px;
+color: ${theme.primary};
+}
+.section-header .ornament::before,
+.section-header .ornament::after {
+content: '';
+width: 60px;
+height: 1px;
+background: ${theme.primary}30;
+}
+.guests-list {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+.guest-card {
+background: rgba(255,255,255,0.03);
+border: 1px solid ${theme.primary}25;
+border-radius: 14px;
+padding: 20px 25px;
+display: grid;
+grid-template-columns: auto 1fr auto;
+gap: 20px;
+align-items: center;
+transition: all 0.3s;
+}
+.guest-card:hover {
+border-color: ${theme.primary}60;
+transform: translateX(4px);
+}
+.guest-card.declined {
+opacity: 0.7;
+}
+.guest-avatar {
+width: 50px;
+height: 50px;
+border-radius: 50%;
+background: linear-gradient(135deg, ${theme.primary}30, ${theme.primary}10);
+border: 2px solid ${theme.primary}50;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: 'Dancing Script', cursive;
+font-size: 1.5rem;
+color: ${theme.primary};
+font-weight: 600;
+}
+.guest-info h4 {
+font-family: 'Cormorant Garamond', serif;
+font-size: 1.3rem;
+color: ${theme.text};
+margin-bottom: 5px;
+font-weight: 600;
+}
+.guest-info .guest-details {
+display: flex;
+gap: 15px;
+flex-wrap: wrap;
+font-size: 0.85rem;
+color: ${theme.text}99;
+}
+.guest-info .guest-details span {
+display: flex;
+align-items: center;
+gap: 5px;
+}
+.guest-info .guest-message {
+margin-top: 8px;
+font-style: italic;
+font-size: 0.9rem;
+color: ${theme.text}aa;
+padding: 10px 15px;
+background: rgba(255,255,255,0.02);
+border-left: 2px solid ${theme.primary}40;
+border-radius: 4px;
+}
+.guest-status {
+padding: 6px 14px;
+border-radius: 50px;
+font-size: 0.7rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+font-weight: 600;
+white-space: nowrap;
+}
+.guest-status.yes {
+background: rgba(125,216,125,.15);
+color: #7dd87d;
+border: 1px solid rgba(125,216,125,.3);
+}
+.guest-status.no {
+background: rgba(200,80,80,.15);
+color: #e8a0a0;
+border: 1px solid rgba(200,80,80,.3);
+}
+.guest-status.pending {
+background: rgba(245,200,125,.15);
+color: #f5c87d;
+border: 1px solid rgba(245,200,125,.3);
+}
+.empty-state {
+text-align: center;
+padding: 60px 20px;
+color: ${theme.text}80;
+font-style: italic;
+}
+.report-footer {
+padding: 30px 40px;
+text-align: center;
+border-top: 1px solid ${theme.primary}20;
+background: rgba(0,0,0,0.2);
+}
+.report-footer .footer-names {
+font-family: 'Dancing Script', cursive;
+font-size: 2rem;
+color: ${theme.primary};
+margin-bottom: 8px;
+}
+.report-footer .footer-date {
+font-family: 'Cormorant Garamond', serif;
+font-style: italic;
+color: ${theme.text}80;
+font-size: 1rem;
+margin-bottom: 15px;
+}
+.report-footer .generated-info {
+font-size: 0.75rem;
+color: ${theme.text}60;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+}
+.print-button {
+position: fixed;
+bottom: 30px;
+right: 30px;
+padding: 14px 24px;
+background: linear-gradient(135deg, ${theme.primary}, ${theme.secondary});
+color: #000;
+border: none;
+border-radius: 50px;
+font-family: 'Inter', sans-serif;
+font-size: 0.85rem;
+font-weight: 600;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+cursor: pointer;
+box-shadow: 0 10px 30px ${theme.primary}40;
+transition: all 0.3s;
+z-index: 1000;
+}
+.print-button:hover {
+transform: translateY(-3px);
+box-shadow: 0 15px 40px ${theme.primary}60;
+}
+@media print {
+body { padding: 0; }
+.print-button { display: none; }
+.report-container { box-shadow: none; }
+.guest-card:hover { transform: none; }
+.stat-card:hover { transform: none; }
+}
+@media (max-width: 700px) {
+.guest-card { grid-template-columns: 1fr; text-align: center; }
+.guest-avatar { margin: 0 auto; }
+.stats-section { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="report-container">
+<div class="report-header">
+<div class="eyebrow">${design.emoji} ${inv.type} · RSVP Report</div>
+<h1>${inv.names}</h1>
+<div class="subtitle">${inv.title}</div>
+<div class="event-meta">
+<div class="meta-item"><span class="icon">📅</span> ${dateStr}</div>
+<div class="meta-item"><span class="icon">🕐</span> ${timeStr}</div>
+<div class="meta-item"><span class="icon">📍</span> ${inv.venue}</div>
+${inv.location ? `<div class="meta-item"><span class="icon">🌆</span> ${inv.location}</div>` : ''}
+</div>
+</div>
+
+<div class="stats-section">
+<div class="stat-card">
+<div class="stat-icon">📨</div>
+<div class="stat-value">${totalResponses}</div>
+<div class="stat-label">Total Responses</div>
+</div>
+<div class="stat-card highlight">
+<div class="stat-icon">✅</div>
+<div class="stat-value">${attending}</div>
+<div class="stat-label">Attending</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">❌</div>
+<div class="stat-value">${declined}</div>
+<div class="stat-label">Declined</div>
+</div>
+<div class="stat-card highlight">
+<div class="stat-icon">👥</div>
+<div class="stat-value">${totalGuests}</div>
+<div class="stat-label">Total Guests</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">📊</div>
+<div class="stat-value">${responseRate}%</div>
+<div class="stat-label">Acceptance Rate</div>
+</div>
+</div>
+
+<div class="progress-section">
+<h3>Response Breakdown</h3>
+<div class="progress-bar-container">
+${attending > 0 ? `<div class="progress-segment attending" style="width:${totalResponses > 0 ? (attending/totalResponses*100) : 0}%">${attending}</div>` : ''}
+${declined > 0 ? `<div class="progress-segment declined" style="width:${totalResponses > 0 ? (declined/totalResponses*100) : 0}%">${declined}</div>` : ''}
+${pendingResponses > 0 ? `<div class="progress-segment pending" style="width:${totalResponses > 0 ? (pendingResponses/totalResponses*100) : 0}%">${pendingResponses}</div>` : ''}
+</div>
+<div class="progress-legend">
+<div class="legend-item"><div class="legend-dot attending"></div> Attending (${attending})</div>
+<div class="legend-item"><div class="legend-dot declined"></div> Declined (${declined})</div>
+<div class="legend-item"><div class="legend-dot pending"></div> Pending (${pendingResponses})</div>
+</div>
+</div>
+
+<div class="guests-section">
+<div class="section-header">
+<div class="eyebrow">Guest List</div>
+<h2>Attendee <em>Details</em></h2>
+<div class="ornament">✦</div>
+</div>
+<div class="guests-list">
+${rsvpList.length === 0 ? '<div class="empty-state">No RSVPs received yet ✦</div>' : 
+rsvpList.sort((a, b) => {
+if (a.attendance === 'yes' && b.attendance !== 'yes') return -1;
+if (a.attendance !== 'yes' && b.attendance === 'yes') return 1;
+return new Date(b.created_at) - new Date(a.created_at);
+}).map(r => {
+const initials = r.guest_name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+const statusClass = r.attendance === 'yes' ? 'yes' : (r.attendance === 'no' ? 'no' : 'pending');
+const statusText = r.attendance === 'yes' ? 'Attending' : (r.attendance === 'no' ? 'Declined' : 'Pending');
+const guestsInfo = r.attendance === 'yes' ? `<span>👥 ${r.guests_count || 1} guest${r.guests_count > 1 ? 's' : ''}</span>` : '';
+const mealInfo = r.meal_preference && r.meal_preference !== 'N/A' ? `<span>🍽️ ${r.meal_preference}</span>` : '';
+const dateInfo = `<span>📅 ${new Date(r.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>`;
+return `
+<div class="guest-card ${r.attendance === 'no' ? 'declined' : ''}">
+<div class="guest-avatar">${initials}</div>
+<div class="guest-info">
+<h4>${r.guest_name}</h4>
+<div class="guest-details">
+${guestsInfo}${mealInfo}${dateInfo}
+</div>
+${r.message ? `<div class="guest-message">"${r.message}"</div>` : ''}
+</div>
+<div class="guest-status ${statusClass}">${statusText}</div>
+</div>
+`;
+}).join('')}
+</div>
+</div>
+
+<div class="report-footer">
+<div class="footer-names">${inv.names}</div>
+<div class="footer-date">${dateStr} · ${inv.venue}</div>
+<div class="generated-info">Generated on ${new Date().toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' })}</div>
+</div>
+</div>
+
+<button class="print-button" onclick="window.print()">🖨️ Print / Save PDF</button>
+</body>
+</html>`;
+
+// Create blob and download
+const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `RSVP_Report_${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAFT'}_${new Date().toISOString().split('T')[0]}.html`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+
+toast('📊 Beautiful RSVP Report downloaded ✦');
+}
 
 function addStoryEntry(data = {}) {
 const container = document.getElementById('storyEntries');
@@ -3231,22 +3582,6 @@ document.getElementById('inv-hero').value = inv.hero_image || '';
 document.getElementById('inv-video').value = inv.video_url || '';
 document.getElementById('inv-music').value = inv.background_music || '';
 document.getElementById('inv-gallery').value = (inv.gallery || []).join(', ');
-document.getElementById('inv-welcome-message').value = inv.welcome_message || '';
-document.getElementById('');
-document.getElementById('inv-rsvp-deadline').value = inv.rsvp_deadline || '';
-document.getElementById('inv-rsvp-contact').value = inv.rsvp_contact || '';
-document.getElementById('inv-rsvp-phone').value = inv.rsvp_phone || '';
-document.getElementById('inv-rsvp-email').value = inv.rsvp_email || '';
-document.getElementById('inv-parking').value = inv.parking || '';
-document.getElementById('inv-accommodation').value = inv.accommodation || '';
-document.getElementById('inv-hashtag').value = inv.hashtag || '';
-document.getElementById('inv-website').value = inv.website || '';
-document.getElementById('inv-instagram').value = inv.instagram || '';
-document.getElementById('inv-facebook').value = inv.facebook || '';
-document.getElementById('inv-plus-one').value = inv.plus_one || 'yes';
-document.getElementById('inv-children').value = inv.children || 'yes';
-document.getElementById('inv-special-notes').value = inv.special_notes || '';
-document.getElementById('inv-closing-message').value = inv.closing_message || '';
 const stories = inv.story || [];
 if (stories.length > 0) stories.forEach(s => addStoryEntry(s));
 else addStoryEntry();
@@ -3286,21 +3621,6 @@ host: document.getElementById('inv-host').value,
 hero_image: document.getElementById('inv-hero').value,
 video_url: document.getElementById('inv-video').value,
 background_music: document.getElementById('inv-music').value.trim(),
-welcome_message: document.getElementById('inv-welcome-message').value.trim(),
-rsvp_deadline: document.getElementById('inv-rsvp-deadline').value,
-rsvp_contact: document.getElementById('inv-rsvp-contact').value,
-rsvp_phone: document.getElementById('inv-rsvp-phone').value,
-rsvp_email: document.getElementById('inv-rsvp-email').value,
-parking: document.getElementById('inv-parking').value.trim(),
-accommodation: document.getElementById('inv-accommodation').value.trim(),
-hashtag: document.getElementById('inv-hashtag').value,
-website: document.getElementById('inv-website').value,
-instagram: document.getElementById('inv-instagram').value,
-facebook: document.getElementById('inv-facebook').value,
-plus_one: document.getElementById('inv-plus-one').value,
-children: document.getElementById('inv-children').value,
-special_notes: document.getElementById('inv-special-notes').value.trim(),
-closing_message: document.getElementById('inv-closing-message').value.trim(),
 design_layout: document.getElementById('inv-design-layout').value || 'classic',
 design_theme: document.getElementById('inv-design-theme').value || 'classic-gold'
 };
@@ -3345,111 +3665,9 @@ function showTemplateStep() { document.getElementById('templateStep').classList.
 
 function getSampleDataForType(type) {
 const samples = {
-'Wedding': {
-'Event Category': 'Wedding',
-'Celebration Title': 'The Grand Celebration',
-'Honoree(s) / Main Names': 'Deep & Chota Don',
-'Event Date (YYYY-MM-DD)': new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0],
-'Event Time (HH:MM)': '17:00',
-'Venue Name': 'The Grand Palace Estate',
-'City / Region': 'Udaipur, Rajasthan',
-'Google Maps Directions URL': 'https://maps.google.com/?q=City+Palace+Udaipur',
-'Attire / Dress Code': 'Black Tie & Traditional Elegance',
-'Host / Organizer': 'The Sharma & Verma Families',
-'Host Email': 'info@example.com',
-'Host WhatsApp': '+919876543210',
-'Device Limit': 10,
-'Custom Price (INR)': 1500,
-'Hero Image (Drive File ID)': '1aBcDeFgHiJkLmNoPqRsTuVwXyZ',
-'Background Music URL (MP3)': 'https://files.catbox.moe/romantic-wedding.mp3',
-'Featured Video URL (catbox.moe)': 'https://files.catbox.moe/wedding-highlight.mp4',
-'Gallery Image IDs (comma-separated)': '1aBcDeFgHiJkLmNoPqRsTuVwXyZ, 4eFgHiJkLmNoPqRsTuVwXyZ12',
-'Welcome Message': 'We are thrilled to celebrate our special day with you. Your presence would mean the world to us.',
-'RSVP Deadline': new Date(Date.now() + 20 * 86400000).toISOString().split('T')[0],
-'RSVP Contact Name': 'Priya Sharma',
-'RSVP Contact Phone': '+919876543211',
-'RSVP Contact Email': 'rsvp@example.com',
-'Parking Information': 'Free valet parking available at the venue entrance',
-'Accommodation Details': 'Special rates at Taj Lake Palace - mention our wedding',
-'Event Hashtag': '#DeepAndChotaDon2026',
-'Event Website URL': 'https://deepandchotadon.wedding',
-'Instagram': '@deepandchotadon',
-'Facebook': 'Deep and Chota Don Wedding',
-'Plus One Policy': 'yes',
-'Children Policy': 'yes',
-'Special Instructions': 'Please arrive 30 minutes before the ceremony',
-'Closing Message': 'We look forward to celebrating with you!'
-},
-'Birthday': {
-'Event Category': 'Birthday',
-'Celebration Title': 'A Celebration of Life',
-'Honoree(s) / Main Names': 'Rahul Verma',
-'Event Date (YYYY-MM-DD)': new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0],
-'Event Time (HH:MM)': '19:00',
-'Venue Name': 'The Skyline Lounge',
-'City / Region': 'Mumbai, India',
-'Google Maps Directions URL': 'https://maps.google.com/?q=Mumbai',
-'Attire / Dress Code': 'Cocktail Chic',
-'Host / Organizer': 'The Verma Family',
-'Host Email': 'info@example.com',
-'Host WhatsApp': '+919876543210',
-'Device Limit': 10,
-'Custom Price (INR)': 1500,
-'Hero Image (Drive File ID)': '4eFgHiJkLmNoPqRsTuVwXyZ12',
-'Background Music URL (MP3)': '',
-'Featured Video URL (catbox.moe)': '',
-'Gallery Image IDs (comma-separated)': '4eFgHiJkLmNoPqRsTuVwXyZ12',
-'Welcome Message': 'Join us in celebrating Rahul\'s special day!',
-'RSVP Deadline': new Date(Date.now() + 20 * 86400000).toISOString().split('T')[0],
-'RSVP Contact Name': 'Neha Verma',
-'RSVP Contact Phone': '+919876543211',
-'RSVP Contact Email': 'rsvp@example.com',
-'Parking Information': 'Street parking available',
-'Accommodation Details': '',
-'Event Hashtag': '#RahulTurns30',
-'Event Website URL': '',
-'Instagram': '@rahulverma',
-'Facebook': '',
-'Plus One Policy': 'yes',
-'Children Policy': 'yes',
-'Special Instructions': '',
-'Closing Message': 'Can\'t wait to celebrate with you!'
-},
-'Custom': {
-'Event Category': 'Custom',
-'Celebration Title': 'A Special Celebration',
-'Honoree(s) / Main Names': 'Your Name Here',
-'Event Date (YYYY-MM-DD)': new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0],
-'Event Time (HH:MM)': '17:00',
-'Venue Name': 'Your Venue',
-'City / Region': 'Your City',
-'Google Maps Directions URL': '',
-'Attire / Dress Code': '',
-'Host / Organizer': '',
-'Host Email': '',
-'Host WhatsApp': '',
-'Device Limit': 10,
-'Custom Price (INR)': 1500,
-'Hero Image (Drive File ID)': '',
-'Background Music URL (MP3)': '',
-'Featured Video URL (catbox.moe)': '',
-'Gallery Image IDs (comma-separated)': '',
-'Welcome Message': '',
-'RSVP Deadline': '',
-'RSVP Contact Name': '',
-'RSVP Contact Phone': '',
-'RSVP Contact Email': '',
-'Parking Information': '',
-'Accommodation Details': '',
-'Event Hashtag': '',
-'Event Website URL': '',
-'Instagram': '',
-'Facebook': '',
-'Plus One Policy': 'yes',
-'Children Policy': 'yes',
-'Special Instructions': '',
-'Closing Message': ''
-}
+'Wedding': { title: 'The Grand Celebration', names: 'Deep & Chota Don', venue: 'The Grand Palace Estate', location: 'Udaipur, Rajasthan', map_link: 'https://maps.google.com/?q=City+Palace+Udaipur', dress_code: 'Black Tie & Traditional Elegance', host: 'The Sharma & Verma Families', email: 'info@example.com', whatsapp: '+919876543210', hero_image: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ', gallery: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ, 4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: 'https://files.catbox.moe/wedding-highlight.mp4', background_music: 'https://files.catbox.moe/romantic-wedding.mp3', story: JSON.stringify([{ year: '2021', title: 'Where It Began', text: 'A chance meeting...', img: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ' }]), schedule: JSON.stringify([{ time: '4:00 PM', event: 'Guest Arrival', loc: 'Courtyard' }, { time: '5:00 PM', event: 'Wedding Ceremony', loc: 'Garden Pavilion' }]) },
+'Birthday': { title: 'A Celebration of Life', names: 'Rahul Verma', venue: 'The Skyline Lounge', location: 'Mumbai, India', map_link: 'https://maps.google.com/?q=Mumbai', dress_code: 'Cocktail Chic', host: 'The Verma Family', email: 'info@example.com', whatsapp: '+919876543210', hero_image: '4eFgHiJkLmNoPqRsTuVwXyZ12', gallery: '4eFgHiJkLmNoPqRsTuVwXyZ12', video_url: '', background_music: '', story: JSON.stringify([{ year: '1976', title: 'The Beginning', text: 'A star was born...', img: '4eFgHiJkLmNoPqRsTuVwXyZ12' }]), schedule: JSON.stringify([{ time: '7:00 PM', event: 'Welcome Reception', loc: 'Lounge' }]) },
+'Custom': { title: 'A Special Celebration', names: 'Your Name Here', venue: 'Your Venue', location: 'Your City', map_link: '', dress_code: '', host: '', email: '', whatsapp: '', hero_image: '', gallery: '', video_url: '', background_music: '', story: JSON.stringify([]), schedule: JSON.stringify([]) }
 };
 return samples[type] || samples['Custom'];
 }
@@ -3457,40 +3675,27 @@ return samples[type] || samples['Custom'];
 function downloadTailoredTemplate() {
 const eventType = document.getElementById('templateEventType').value;
 const sample = getSampleDataForType(eventType);
+const futureDate = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
 const wb = XLSX.utils.book_new();
-
-// Create vertical format: Field Name | Value
-const verticalData = Object.keys(sample).map(key => [key, sample[key]]);
-
-const wsEvent = XLSX.utils.aoa_to_sheet(verticalData);
-wsEvent['!cols'] = [{ wch: 35 }, { wch: 60 }];
+const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Host Email', 'Host WhatsApp', 'Device Limit', 'Custom Price (INR)', 'Hero Image (Drive File ID)', 'Background Music URL (MP3)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)'];
+const eventRow = [eventType, sample.title, sample.names, futureDate, '17:00', sample.venue, sample.location, sample.map_link, sample.dress_code, sample.host, sample.email, sample.whatsapp, 10, 1500, sample.hero_image, sample.background_music, sample.video_url, sample.gallery];
+const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
+wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 25 }, { wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 32 }, { wch: 48 }, { wch: 48 }, { wch: 65 }];
 XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
-
-// Story Timeline sheet (also vertical)
 const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
-const storySample = [
-{ year: '2021', title: 'Where It Began', text: 'A chance meeting...', img: '1aBcDeFgHiJkLmNoPqRsTuVwXyZ' }
-];
 let storyData = [storyHeaders];
-storySample.forEach(s => storyData.push([s.year, s.title, s.text, s.img]));
+try { JSON.parse(sample.story).forEach(s => storyData.push([s.year, s.title, s.text, s.img])); } catch (e) { }
 const wsStory = XLSX.utils.aoa_to_sheet(storyData);
 wsStory['!cols'] = [{ wch: 15 }, { wch: 25 }, { wch: 50 }, { wch: 32 }];
 XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
-
-// Schedule sheet (also vertical)
 const schedHeaders = ['Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
-const schedSample = [
-{ time: '4:00 PM', event: 'Guest Arrival', loc: 'Courtyard' },
-{ time: '5:00 PM', event: 'Wedding Ceremony', loc: 'Garden Pavilion' }
-];
 let schedData = [schedHeaders];
-schedSample.forEach(s => schedData.push([s.time, s.event, s.loc]));
+try { JSON.parse(sample.schedule).forEach(s => schedData.push([s.time, s.event, s.loc])); } catch (e) { }
 const wsSched = XLSX.utils.aoa_to_sheet(schedData);
 wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
 XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
-
-XLSX.writeFile(wb, `${eventType.replace(/\s+/g, '_')}_Template_Vertical.xlsx`);
-toast(`${eventType} template downloaded (Vertical Format) ✦`);
+XLSX.writeFile(wb, `${eventType.replace(/\s+/g, '_')}_Template.xlsx`);
+toast(`${eventType} template downloaded ✦`);
 }
 
 async function handleImport(event) {
@@ -3503,24 +3708,16 @@ const data = new Uint8Array(e.target.result);
 const wb = XLSX.read(data, { type: 'array' });
 let eventSheetName = wb.SheetNames.find(s => s.toLowerCase().includes('event')) || wb.SheetNames[0];
 const wsEvent = wb.Sheets[eventSheetName];
-
-// Read vertical format: Column A = Field Names, Column B = Values
-const verticalData = XLSX.utils.sheet_to_json(wsEvent, { header: 1, defval: '' });
-const fieldMap = {};
-verticalData.forEach(row => {
-if (row[0] && row[1] !== undefined) {
-fieldMap[row[0]] = row[1];
-}
-});
-
+const eventRows = XLSX.utils.sheet_to_json(wsEvent, { defval: '' });
+if (!eventRows.length) { toast('⚠️ No data found'); return; }
+const row = eventRows[0];
 const getField = (keys) => {
 for (const key of keys) {
-const found = Object.keys(fieldMap).find(k => k.toLowerCase().includes(key.toLowerCase()));
-if (found && fieldMap[found]) return fieldMap[found];
+const found = Object.keys(row).find(k => k.toLowerCase().includes(key.toLowerCase()));
+if (found && row[found]) return row[found];
 }
 return '';
 };
-
 let story = [];
 const storySheetName = wb.SheetNames.find(s => s.toLowerCase().includes('story') || s.toLowerCase().includes('timeline'));
 if (storySheetName) {
@@ -3528,7 +3725,6 @@ const wsStory = wb.Sheets[storySheetName];
 const storyRows = XLSX.utils.sheet_to_json(wsStory, { defval: '' });
 story = storyRows.map(r => { const keys = Object.keys(r); return { year: String(r[keys[0]] || ''), title: r[keys[1]] || '', text: r[keys[2]] || '', img: r[keys[3]] || '' }; }).filter(s => s.title || s.text);
 }
-
 let schedule = [];
 const schedSheetName = wb.SheetNames.find(s => s.toLowerCase().includes('schedule'));
 if (schedSheetName) {
@@ -3536,10 +3732,8 @@ const wsSched = wb.Sheets[schedSheetName];
 const schedRows = XLSX.utils.sheet_to_json(wsSched, { defval: '' });
 schedule = schedRows.map(r => { const keys = Object.keys(r); return { time: r[keys[0]] || '', event: r[keys[1]] || '', loc: r[keys[2]] || '' }; }).filter(s => s.event);
 }
-
 const galleryStr = getField(['Gallery', 'Image IDs']);
 const gallery = String(galleryStr).split(',').map(s => s.trim()).filter(Boolean);
-
 const invData = {
 type: getField(['Category', 'Event Type', 'Type']) || 'Custom',
 title: getField(['Title', 'Celebration']) || '',
@@ -3558,30 +3752,14 @@ custom_price: parseInt(getField(['Custom Price', 'Price'])) || 1500,
 hero_image: getField(['Hero', 'Background']) || '',
 video_url: getField(['Video', 'catbox']) || '',
 background_music: getField(['Music', 'Background Music', 'MP3']) || '',
-welcome_message: getField(['Welcome Message']) || '',
-rsvp_deadline: formatDate(getField(['RSVP Deadline'])) || '',
-rsvp_contact: getField(['RSVP Contact Name']) || '',
-rsvp_phone: getField(['RSVP Contact Phone']) || '',
-rsvp_email: getField(['RSVP Contact Email']) || '',
-parking: getField(['Parking']) || '',
-accommodation: getField(['Accommodation']) || '',
-hashtag: getField(['Hashtag']) || '',
-website: getField(['Website']) || '',
-instagram: getField(['Instagram']) || '',
-facebook: getField(['Facebook']) || '',
-plus_one: getField(['Plus One']) || 'yes',
-children: getField(['Children']) || 'yes',
-special_notes: getField(['Special Instructions']) || '',
-closing_message: getField(['Closing Message']) || '',
 design_layout: 'classic',
 design_theme: 'classic-gold',
 status: 'draft',
 unique_views: 0
 };
-
 const preview = document.getElementById('importPreview');
 preview.innerHTML = `
-<h4 style="font-family:var(--serif);color:var(--gold);margin-bottom:15px">📋 Import Preview (Vertical Format)</h4>
+<h4 style="font-family:var(--serif);color:var(--gold);margin-bottom:15px">📋 Import Preview</h4>
 <div style="display:grid;grid-template-columns:140px 1fr;gap:8px;font-size:.85rem">
 <div style="color:var(--text-dim)">Event Type:</div><div>${invData.type}</div>
 <div style="color:var(--text-dim)">Title:</div><div>${invData.title}</div>
@@ -3593,15 +3771,11 @@ preview.innerHTML = `
 <div style="color:var(--text-dim)">Gallery:</div><div>${gallery.length} images</div>
 <div style="color:var(--text-dim)">Timeline:</div><div>${story.length} entries</div>
 <div style="color:var(--text-dim)">Schedule:</div><div>${schedule.length} items</div>
-<div style="color:var(--text-dim)">Welcome Msg:</div><div>${invData.welcome_message ? '✓' : '—'}</div>
-<div style="color:var(--text-dim)">RSVP Deadline:</div><div>${invData.rsvp_deadline || '—'}</div>
-<div style="color:var(--text-dim)">Hashtag:</div><div>${invData.hashtag || '—'}</div>
 <div style="color:var(--text-dim)">Music:</div><div>${invData.background_music ? '🎵 Yes' : '—'}</div>
 <div style="color:var(--text-dim)">Status:</div><div style="color:var(--gold)">Draft</div>
 </div>
 <button class="btn-gold small" style="margin-top:20px;width:100%" id="confirmImportBtn">✓ Import as Draft</button>`;
 preview.style.display = 'block';
-
 document.getElementById('confirmImportBtn').onclick = async () => {
 showLoading('Creating invitation...');
 const { data: newInv, error } = await db.from('invitations').insert(invData).select().single();
@@ -3649,83 +3823,36 @@ db.from('event_schedules').select('*').eq('invitation_id', id).order('sort_order
 db.from('rsvps').select('*').eq('invitation_id', id)
 ]);
 hideLoading();
-
 const wb = XLSX.utils.book_new();
-
-// Create vertical format export
-const verticalData = [
-['Event Category', inv.type],
-['Celebration Title', inv.title],
-['Honoree(s) / Main Names', inv.names],
-['Event Date (YYYY-MM-DD)', inv.event_date],
-['Event Time (HH:MM)', inv.event_time],
-['Venue Name', inv.venue],
-['City / Region', inv.location],
-['Google Maps Directions URL', inv.map_link],
-['Attire / Dress Code', inv.dress_code],
-['Host / Organizer', inv.host],
-['Host Email', inv.email || ''],
-['Host WhatsApp', inv.whatsapp || ''],
-['Device Limit', inv.device_limit || 10],
-['Custom Price (INR)', inv.custom_price || 0],
-['Current Unique Views', inv.unique_views || 0],
-['Design Layout', inv.design_layout || 'classic'],
-['Design Theme', inv.design_theme || 'classic-gold'],
-['Hero Image (Drive File ID)', inv.hero_image],
-['Background Music URL (MP3)', inv.background_music || ''],
-['Featured Video URL (catbox.moe)', inv.video_url],
-['Gallery Image IDs (comma-separated)', (galleryRes.data || []).map(g => g.image_url).join(', ')],
-['Welcome Message', inv.welcome_message || ''],
-['RSVP Deadline', inv.rsvp_deadline || ''],
-['RSVP Contact Name', inv.rsvp_contact || ''],
-['RSVP Contact Phone', inv.rsvp_phone || ''],
-['RSVP Contact Email', inv.rsvp_email || ''],
-['Parking Information', inv.parking || ''],
-['Accommodation Details', inv.accommodation || ''],
-['Event Hashtag', inv.hashtag || ''],
-['Event Website URL', inv.website || ''],
-['Instagram', inv.instagram || ''],
-['Facebook', inv.facebook || ''],
-['Plus One Policy', inv.plus_one || 'yes'],
-['Children Policy', inv.children || 'yes'],
-['Special Instructions', inv.special_notes || ''],
-['Closing Message', inv.closing_message || ''],
-['Status', inv.status],
-['Invitation Code', inv.code || '(Not yet published)']
-];
-
-const wsEvent = XLSX.utils.aoa_to_sheet(verticalData);
-wsEvent['!cols'] = [{ wch: 35 }, { wch: 60 }];
+const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Host Email', 'Host WhatsApp', 'Device Limit', 'Custom Price (INR)', 'Current Unique Views', 'Design Layout', 'Design Theme', 'Hero Image (Drive File ID)', 'Background Music URL (MP3)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)', 'Status', 'Invitation Code'];
+const eventRow = [inv.type, inv.title, inv.names, inv.event_date, inv.event_time, inv.venue, inv.location, inv.map_link, inv.dress_code, inv.host, inv.email || '', inv.whatsapp || '', inv.device_limit || 10, inv.custom_price || 0, inv.unique_views || 0, inv.design_layout || 'classic', inv.design_theme || 'classic-gold', inv.hero_image, inv.background_music || '', inv.video_url, (galleryRes.data || []).map(g => g.image_url).join(', '), inv.status, inv.code || '(Not yet published)'];
+const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
+wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 25 }, { wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 20 }, { wch: 20 }, { wch: 32 }, { wch: 48 }, { wch: 48 }, { wch: 65 }, { wch: 20 }, { wch: 20 }];
 XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
-
 const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
 let storyData = [storyHeaders];
 (storyRes.data || []).forEach(s => storyData.push([s.year, s.title, s.description, s.image_url]));
 const wsStory = XLSX.utils.aoa_to_sheet(storyData);
 wsStory['!cols'] = [{ wch: 15 }, { wch: 25 }, { wch: 50 }, { wch: 32 }];
 XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
-
 const schedHeaders = ['Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
 let schedData = [schedHeaders];
 (schedRes.data || []).forEach(s => schedData.push([s.time_slot, s.activity, s.location]));
 const wsSched = XLSX.utils.aoa_to_sheet(schedData);
 wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
 XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
-
 if (rsvpRes.data && rsvpRes.data.length) {
-const rsvpHeaders = ['Guest Name', 'Guest Email', 'Guest Phone', 'Attendance Status', 'Number of Attendees', 'Dietary Restrictions', 'Personal Message', 'Response Timestamp'];
-const rsvpRows = rsvpRes.data.map(r => [r.guest_name, r.guest_email || '', r.guest_phone || '', r.attendance, r.guests_count, r.meal_preference || '', r.message, r.created_at]);
+const rsvpHeaders = ['Guest Name', 'Attendance Status', 'Number of Attendees', 'Meal Preference', 'Personal Message', 'Response Timestamp'];
+const rsvpRows = rsvpRes.data.map(r => [r.guest_name, r.attendance, r.guests_count, r.meal_preference, r.message, r.created_at]);
 const wsRsvp = XLSX.utils.aoa_to_sheet([rsvpHeaders, ...rsvpRows]);
-wsRsvp['!cols'] = [{ wch: 25 }, { wch: 25 }, { wch: 20 }, { wch: 15 }, { wch: 18 }, { wch: 25 }, { wch: 45 }, { wch: 28 }];
+wsRsvp['!cols'] = [{ wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 45 }, { wch: 28 }];
 XLSX.utils.book_append_sheet(wb, wsRsvp, 'Guest Responses');
 }
-
-XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAFT'}_Export_Vertical.xlsx`);
-toast(`${inv.names} exported (Vertical Format) ✦`);
+XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAFT'}_Export.xlsx`);
+toast(`${inv.names} exported ✦`);
 }
 
 function openInquiryModal() { document.getElementById('inquiryModal').classList.add('open'); }
-
 function getInquiryPayload() {
 const name = document.getElementById('inq-name').value;
 const email = document.getElementById('inq-email').value;
@@ -3739,32 +3866,27 @@ I have an inquiry regarding: *${type}*
 💬 Message:
 ${message}`;
 }
-
 function sendInquiryWhatsApp(number) {
 const name = document.getElementById('inq-name').value;
 if (!name) { toast('⚠️ Please fill in your name'); return; }
 window.open(`https://wa.me/${number}?text=${encodeURIComponent(getInquiryPayload())}`, '_blank');
 }
-
 function sendInquiryEmail() {
 const name = document.getElementById('inq-name').value;
 const type = document.getElementById('inq-type').value;
 if (!name) { toast('⚠️ Please fill in your name'); return; }
 window.location.href = `mailto:infoinvitationcardstudio@gmail.com?subject=${encodeURIComponent(`Inquiry: ${type} - ${name}`)}&body=${encodeURIComponent(getInquiryPayload())}`;
 }
-
 function openSampleModal() {
 document.getElementById('sampleModal').classList.add('open');
 const video = document.getElementById('sampleVideo');
 if (video) { video.currentTime = 0; video.play().catch(() => {}); }
 }
-
 function closeSampleModal() {
 document.getElementById('sampleModal').classList.remove('open');
 const video = document.getElementById('sampleVideo');
 if (video) { video.pause(); video.currentTime = 0; }
 }
-
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
