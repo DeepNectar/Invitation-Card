@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700;800;900&family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/4.2.2/html2pdf.bundle.min.js"></script>
 <style>
 :root{
 --ink:#0B0B0F;--ink-2:#111118;--ink-3:#17171F;
@@ -383,6 +384,14 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .ai-chip{display:inline-block;padding:8px 16px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:50px;color:var(--text-dim);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .3s;margin:4px}
 .ai-chip:hover,.ai-chip.active{background:rgba(212,175,55,.15);border-color:var(--gold);color:var(--gold)}
 .ai-preview-box{background:rgba(102,126,234,.05);border:1px solid rgba(102,126,234,.3);border-radius:12px;padding:20px;margin:20px 0;min-height:200px;overflow:hidden}
+/* Report Viewer Page */
+#reportViewer{display:none;min-height:100vh;padding:20px;background:var(--ink)}
+#reportViewer.visible{display:block}
+.report-viewer-wrap{max-width:1100px;margin:0 auto}
+.report-viewer-header{text-align:center;padding:30px 20px;margin-bottom:20px}
+.report-viewer-header h1{font-family:var(--serif);font-size:2rem;color:var(--gold);margin-bottom:10px}
+.report-viewer-header p{color:var(--text-dim);font-size:.9rem;margin-bottom:20px}
+.report-viewer-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -396,6 +405,7 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <div class="loader-mark">I N V I T E</div>
 <div class="loader-bar"></div>
 </div>
+<!-- PUBLIC LOGIN GATE -->
 <div id="gate">
 <div class="gate-visual">
 <button class="sample-play-btn" onclick="openSampleModal()" aria-label="Watch sample invitation">
@@ -435,6 +445,7 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 </div>
+<!-- SAMPLE DEMO MODAL -->
 <div class="modal" id="sampleModal">
 <div class="modal-card" style="max-width:900px;padding:20px">
 <button class="modal-close" onclick="closeSampleModal()">×</button>
@@ -448,6 +459,7 @@ Your browser does not support the video tag.
 </div>
 </div>
 </div>
+<!-- INQUIRY MODAL -->
 <div class="modal" id="inquiryModal">
 <div class="modal-card" style="max-width:550px">
 <button class="modal-close" onclick="document.getElementById('inquiryModal').classList.remove('open')">×</button>
@@ -475,6 +487,7 @@ Your browser does not support the video tag.
 </form>
 </div>
 </div>
+<!-- HIDDEN ADMIN MODAL -->
 <div class="modal" id="adminSecretModal">
 <div class="modal-card" style="max-width:400px;text-align:center">
 <button class="modal-close" onclick="document.getElementById('adminSecretModal').classList.remove('open')">×</button>
@@ -490,6 +503,32 @@ Your browser does not support the video tag.
 </form>
 </div>
 </div>
+<!-- REPORT SHARE LINK MODAL -->
+<div class="modal" id="reportShareModal">
+<div class="modal-card" style="max-width:600px">
+<button class="modal-close" onclick="document.getElementById('reportShareModal').classList.remove('open')">×</button>
+<h2 style="font-size:1.8rem">Share <em>RSVP Report</em></h2>
+<p class="sub">This link can be viewed multiple times by anyone with access. Share via WhatsApp or Email.</p>
+<div class="share-instructions">
+<div style="font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px">Report Link (Multi-View)</div>
+<div id="reportShareLinkDisplay" style="font-family:monospace;font-size:.85rem;color:var(--gold);word-break:break-all;margin:15px 0;padding:15px;background:rgba(212,175,55,.05);border:1px dashed var(--line);border-radius:10px"></div>
+<div class="instr-text">
+<strong>✨ Features:</strong><br>
+• Viewable multiple times (no expiration)<br>
+• Works on all devices including iOS<br>
+• Can be downloaded as PDF from the report page<br>
+• Anyone with the link can view it
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px">
+<button class="btn-gold small" onclick="copyReportShareLink()">📋 Copy Link</button>
+<button class="btn-gold small" style="background:#25D366;color:#fff" onclick="shareReportWhatsApp()">📱 WhatsApp</button>
+</div>
+<button class="btn-ghost" style="margin-top:10px" onclick="shareReportEmail()">✉️ Email</button>
+<button class="btn-gold" style="margin-top:15px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none" onclick="regenerateReportLink()">🔄 Generate New Link</button>
+</div>
+</div>
+<!-- MAIN SITE -->
 <div id="site">
 <nav class="top" id="nav">
 <div class="nav-logo" id="siteLogo">Invitation</div>
@@ -579,10 +618,28 @@ Your browser does not support the video tag.
 <div class="foot-copy" id="siteFooter">CRAFTED WITH LOVE · Invitation Studio</div>
 </footer>
 </div>
+<!-- FLOATING MUSIC TOGGLE -->
 <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
 <div class="bars"><span></span><span></span><span></span><span></span></div>
 </button>
 <audio id="bgMusic" loop preload="auto"></audio>
+<!-- REPORT VIEWER (Public Multi-View Page) -->
+<div id="reportViewer">
+<div class="report-viewer-wrap">
+<div class="report-viewer-header">
+<h1>📊 RSVP Report Viewer</h1>
+<p>View this report anytime · Download as PDF or HTML</p>
+<div class="report-viewer-actions">
+<button class="btn-gold small" onclick="downloadReportPDF()">📄 Download PDF</button>
+<button class="btn-gold small" onclick="downloadReportHTML()">🌐 Download HTML</button>
+<button class="btn-ghost small" onclick="window.print()">🖨️ Print</button>
+<button class="btn-ghost small" onclick="backToMain()">← Back to Main</button>
+</div>
+</div>
+<div id="reportContent"></div>
+</div>
+</div>
+<!-- HOST VIEW -->
 <div id="hostView">
 <div class="host-view-wrap">
 <div class="host-view-head">
@@ -622,6 +679,7 @@ Your browser does not support the video tag.
 </div>
 </div>
 </div>
+<!-- AI DESIGN STUDIO MODAL -->
 <div class="modal" id="aiStudioModal">
 <div class="modal-card" style="max-width:800px">
 <button class="modal-close" onclick="document.getElementById('aiStudioModal').classList.remove('open')">×</button>
@@ -703,6 +761,7 @@ Your browser does not support the video tag.
 </div>
 </div>
 </div>
+<!-- ADMIN DASHBOARD -->
 <div id="admin">
 <nav class="top">
 <div class="nav-logo">Invitation Studio</div>
@@ -759,8 +818,8 @@ Your browser does not support the video tag.
 <div class="rsvp-tools">
 <select id="rsvpInvFilter"><option value="all">All Invitations</option></select>
 <input type="text" id="rsvpSearch" placeholder="Search by name...">
-<button class="btn-gold small" id="exportRsvpCsv">↓ Export CSV</button>
-<button class="btn-gold small" id="generateRsvpReport" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border:none">📊 Generate HTML Report</button>
+<button class="btn-gold small" id="exportRsvpCsv">↓ Export RSVPs (.csv)</button>
+<button class="btn-gold small" id="generateRsvpReport" style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border:none">📊 Generate Report</button>
 </div>
 <table class="rsvp-table">
 <thead><tr><th>Invitation</th><th>Name</th><th>Status</th><th>Guests</th><th>Meal</th><th>Message</th></tr></thead>
@@ -769,6 +828,7 @@ Your browser does not support the video tag.
 </div>
 </div>
 </div>
+<!-- INVITATION FORM MODAL -->
 <div class="modal" id="invModal">
 <div class="modal-card" style="max-width:850px">
 <button class="modal-close" id="modalClose">×</button>
@@ -1216,6 +1276,11 @@ setTimeout(() => { openAdminModal(); history.replaceState(null, '', window.locat
 }
 const params = new URLSearchParams(window.location.search);
 const hostToken = params.get('host-view');
+const reportToken = params.get('view-report');
+if (reportToken) {
+loadPublicReport(reportToken);
+return;
+}
 if (hostToken) loadHostView(hostToken);
 });
 
@@ -1556,6 +1621,9 @@ initBackgroundMusic(inv.background_music);
 async function renderCustomAITemplate(template, inv) {
 const config = template.style_config || {};
 const colors = config.colors || { primary: '#D4AF37', secondary: '#F5E6C8', bg: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', text: '#EDE8DD' };
+const typography = config.typography || { heading: 'Dancing Script', body: 'Cormorant Garamond' };
+const decorations = config.decorations || [];
+const layoutType = config.layoutType || 'centered';
 document.documentElement.style.setProperty('--gold', colors.primary);
 document.documentElement.style.setProperty('--gold-soft', colors.secondary);
 document.documentElement.style.setProperty('--text', colors.text);
@@ -2009,9 +2077,16 @@ const animation = animationPresets[animationStyle] || animationPresets.elegant;
 return {
 name: `AI ${mood.charAt(0).toUpperCase()+mood.slice(1)} Design`,
 mood, colorFamily, animationStyle, keywords, description,
-style_config: { colors, typography, decorations: keywords, layoutType },
+style_config: {
+colors, typography, decorations: keywords, layoutType
+},
 animation_config: animation,
-layout_config: { heroType: layoutType, storyType: mood === 'minimal' ? 'clean' : (mood === 'modern' ? 'cards' : 'timeline'), detailsType: mood === 'modern' ? 'grid-bold' : 'grid-soft', galleryType: keywords.includes('geometric') ? 'mosaic' : 'grid' }
+layout_config: {
+heroType: layoutType,
+storyType: mood === 'minimal' ? 'clean' : (mood === 'modern' ? 'cards' : 'timeline'),
+detailsType: mood === 'modern' ? 'grid-bold' : 'grid-soft',
+galleryType: keywords.includes('geometric') ? 'mosaic' : 'grid'
+}
 };
 }
 
@@ -2875,7 +2950,7 @@ actionBtns += `<button class="inv-btn publish" onclick="markPaymentReceived('${i
 } else if (isPublished) {
 actionBtns += `<button class="inv-btn" onclick="openShareModalById('${inv.id}')">Share</button>`;
 actionBtns += `<button class="inv-btn" onclick="unpublishInv('${inv.id}')">Unpublish</button>`;
-actionBtns += `<button class="inv-btn report" onclick="generateRsvpReportForInv('${inv.id}')">📊 RSVP Report</button>`;
+actionBtns += `<button class="inv-btn report" onclick="shareReportLink('${inv.id}')">📊 Share Report</button>`;
 }
 actionBtns += `<button class="inv-btn danger" onclick="deleteInv('${inv.id}')">Delete</button>`;
 const musicIcon = inv.background_music ? ' 🎵' : '';
@@ -2963,8 +3038,12 @@ toast('RSVPs exported ✦');
 });
 
 /* ============================================================
-📊 BEAUTIFUL HTML RSVP REPORT GENERATOR
+📊 RSVP REPORT GENERATOR - WITH PDF + SHAREABLE LINK
 ============================================================ */
+let currentReportInv = null;
+let currentReportHtml = '';
+let currentReportToken = null;
+
 document.getElementById('generateRsvpReport').addEventListener('click', async () => {
 const filter = document.getElementById('rsvpInvFilter').value;
 if (filter === 'all') {
@@ -2989,7 +3068,6 @@ const eventDate = new Date(inv.event_date + 'T' + inv.event_time);
 const dateStr = eventDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 const timeStr = eventDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
-// Calculate statistics
 const totalResponses = rsvpList.length;
 const attending = rsvpList.filter(r => r.attendance === 'yes').length;
 const declined = rsvpList.filter(r => r.attendance === 'no').length;
@@ -2997,8 +3075,44 @@ const totalGuests = rsvpList.filter(r => r.attendance === 'yes').reduce((s, r) =
 const pendingResponses = rsvpList.filter(r => !r.attendance).length;
 const responseRate = totalResponses > 0 ? Math.round((attending / totalResponses) * 100) : 0;
 
-// Build the beautiful HTML report
-const reportHtml = `<!DOCTYPE html>
+const reportHtml = buildReportHTML(inv, rsvpList, theme, design, dateStr, timeStr, {
+totalResponses, attending, declined, totalGuests, pendingResponses, responseRate
+});
+
+currentReportInv = inv;
+currentReportHtml = reportHtml;
+
+// Save to database with unique token for multi-view access
+const token = 'RPT-' + Math.random().toString(36).substring(2, 15).toUpperCase() + Date.now().toString(36).toUpperCase();
+
+showLoading('Saving report to cloud...');
+const { data: savedReport, error: saveErr } = await db.from('rsvp_reports').insert({
+invitation_id: invId,
+report_html: reportHtml,
+token: token
+}).select().single();
+
+hideLoading();
+
+if (saveErr) {
+console.error('Save error:', saveErr);
+// Fallback: download directly if save fails
+downloadReportDirectly(reportHtml, inv);
+toast('⚠️ Cloud save failed. Downloaded directly.');
+return;
+}
+
+currentReportToken = token;
+const baseUrl = window.location.origin + window.location.pathname;
+const reportLink = `${baseUrl}?view-report=${token}`;
+
+document.getElementById('reportShareLinkDisplay').textContent = reportLink;
+document.getElementById('reportShareModal').classList.add('open');
+toast('✅ Report generated & shareable link created ✦');
+}
+
+function buildReportHTML(inv, rsvpList, theme, design, dateStr, timeStr, stats) {
+return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -3341,32 +3455,8 @@ color: ${theme.text}60;
 letter-spacing: 0.1em;
 text-transform: uppercase;
 }
-.print-button {
-position: fixed;
-bottom: 30px;
-right: 30px;
-padding: 14px 24px;
-background: linear-gradient(135deg, ${theme.primary}, ${theme.secondary});
-color: #000;
-border: none;
-border-radius: 50px;
-font-family: 'Inter', sans-serif;
-font-size: 0.85rem;
-font-weight: 600;
-letter-spacing: 0.1em;
-text-transform: uppercase;
-cursor: pointer;
-box-shadow: 0 10px 30px ${theme.primary}40;
-transition: all 0.3s;
-z-index: 1000;
-}
-.print-button:hover {
-transform: translateY(-3px);
-box-shadow: 0 15px 40px ${theme.primary}60;
-}
 @media print {
 body { padding: 0; }
-.print-button { display: none; }
 .report-container { box-shadow: none; }
 .guest-card:hover { transform: none; }
 .stat-card:hover { transform: none; }
@@ -3379,7 +3469,7 @@ body { padding: 0; }
 </style>
 </head>
 <body>
-<div class="report-container">
+<div class="report-container" id="reportContent">
 <div class="report-header">
 <div class="eyebrow">${design.emoji} ${inv.type} · RSVP Report</div>
 <h1>${inv.names}</h1>
@@ -3395,27 +3485,27 @@ ${inv.location ? `<div class="meta-item"><span class="icon">🌆</span> ${inv.lo
 <div class="stats-section">
 <div class="stat-card">
 <div class="stat-icon">📨</div>
-<div class="stat-value">${totalResponses}</div>
+<div class="stat-value">${stats.totalResponses}</div>
 <div class="stat-label">Total Responses</div>
 </div>
 <div class="stat-card highlight">
 <div class="stat-icon">✅</div>
-<div class="stat-value">${attending}</div>
+<div class="stat-value">${stats.attending}</div>
 <div class="stat-label">Attending</div>
 </div>
 <div class="stat-card">
 <div class="stat-icon">❌</div>
-<div class="stat-value">${declined}</div>
+<div class="stat-value">${stats.declined}</div>
 <div class="stat-label">Declined</div>
 </div>
 <div class="stat-card highlight">
 <div class="stat-icon">👥</div>
-<div class="stat-value">${totalGuests}</div>
+<div class="stat-value">${stats.totalGuests}</div>
 <div class="stat-label">Total Guests</div>
 </div>
 <div class="stat-card">
 <div class="stat-icon">📊</div>
-<div class="stat-value">${responseRate}%</div>
+<div class="stat-value">${stats.responseRate}%</div>
 <div class="stat-label">Acceptance Rate</div>
 </div>
 </div>
@@ -3423,14 +3513,14 @@ ${inv.location ? `<div class="meta-item"><span class="icon">🌆</span> ${inv.lo
 <div class="progress-section">
 <h3>Response Breakdown</h3>
 <div class="progress-bar-container">
-${attending > 0 ? `<div class="progress-segment attending" style="width:${totalResponses > 0 ? (attending/totalResponses*100) : 0}%">${attending}</div>` : ''}
-${declined > 0 ? `<div class="progress-segment declined" style="width:${totalResponses > 0 ? (declined/totalResponses*100) : 0}%">${declined}</div>` : ''}
-${pendingResponses > 0 ? `<div class="progress-segment pending" style="width:${totalResponses > 0 ? (pendingResponses/totalResponses*100) : 0}%">${pendingResponses}</div>` : ''}
+${stats.attending > 0 ? `<div class="progress-segment attending" style="width:${stats.totalResponses > 0 ? (stats.attending/stats.totalResponses*100) : 0}%">${stats.attending}</div>` : ''}
+${stats.declined > 0 ? `<div class="progress-segment declined" style="width:${stats.totalResponses > 0 ? (stats.declined/stats.totalResponses*100) : 0}%">${stats.declined}</div>` : ''}
+${stats.pendingResponses > 0 ? `<div class="progress-segment pending" style="width:${stats.totalResponses > 0 ? (stats.pendingResponses/stats.totalResponses*100) : 0}%">${stats.pendingResponses}</div>` : ''}
 </div>
 <div class="progress-legend">
-<div class="legend-item"><div class="legend-dot attending"></div> Attending (${attending})</div>
-<div class="legend-item"><div class="legend-dot declined"></div> Declined (${declined})</div>
-<div class="legend-item"><div class="legend-dot pending"></div> Pending (${pendingResponses})</div>
+<div class="legend-item"><div class="legend-dot attending"></div> Attending (${stats.attending})</div>
+<div class="legend-item"><div class="legend-dot declined"></div> Declined (${stats.declined})</div>
+<div class="legend-item"><div class="legend-dot pending"></div> Pending (${stats.pendingResponses})</div>
 </div>
 </div>
 
@@ -3476,12 +3566,11 @@ ${r.message ? `<div class="guest-message">"${r.message}"</div>` : ''}
 <div class="generated-info">Generated on ${new Date().toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' })}</div>
 </div>
 </div>
-
-<button class="print-button" onclick="window.print()">🖨️ Print / Save PDF</button>
 </body>
 </html>`;
+}
 
-// Create blob and download
+function downloadReportDirectly(reportHtml, inv) {
 const blob = new Blob([reportHtml], { type: 'text/html;charset=utf-8' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
@@ -3491,8 +3580,133 @@ document.body.appendChild(a);
 a.click();
 document.body.removeChild(a);
 URL.revokeObjectURL(url);
+}
 
-toast('📊 Beautiful RSVP Report downloaded ✦');
+// Share Report Link Functions
+async function shareReportLink(invId) {
+showLoading('Loading report link...');
+const { data: existingReports, error } = await db.from('rsvp_reports')
+.select('*')
+.eq('invitation_id', invId)
+.order('created_at', { ascending: false })
+.limit(1);
+hideLoading();
+
+if (error) {
+console.error('Error:', error);
+toast('⚠️ Error loading reports');
+return;
+}
+
+if (existingReports && existingReports.length > 0) {
+// Use existing report link
+const report = existingReports[0];
+currentReportToken = report.token;
+currentReportInv = { id: invId };
+const baseUrl = window.location.origin + window.location.pathname;
+const reportLink = `${baseUrl}?view-report=${report.token}`;
+document.getElementById('reportShareLinkDisplay').textContent = reportLink;
+document.getElementById('reportShareModal').classList.add('open');
+} else {
+// Generate new report
+await generateRsvpReportForInv(invId);
+}
+}
+
+function copyReportShareLink() {
+navigator.clipboard.writeText(document.getElementById('reportShareLinkDisplay').textContent);
+toast('📋 Report link copied ✦');
+}
+
+function shareReportWhatsApp() {
+const link = document.getElementById('reportShareLinkDisplay').textContent;
+const msg = `📊 RSVP Report for ${currentReportInv?.names || 'Event'}\n\nView the complete guest list and response details here:\n${link}\n\n✨ This link can be viewed multiple times and downloaded as PDF.`;
+window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function shareReportEmail() {
+const link = document.getElementById('reportShareLinkDisplay').textContent;
+const subject = `RSVP Report - ${currentReportInv?.names || 'Event'}`;
+const body = `Hello,\n\nHere is the RSVP report for the event:\n\n${link}\n\nThis link can be viewed multiple times and the report can be downloaded as PDF or HTML.\n\nThank you!`;
+window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+async function regenerateReportLink() {
+if (!currentReportInv?.id) {
+toast('⚠️ No invitation selected');
+return;
+}
+await generateRsvpReportForInv(currentReportInv.id);
+}
+
+// Public Report Viewer
+async function loadPublicReport(token) {
+showLoading('Loading report...');
+const { data: report, error } = await db.from('rsvp_reports')
+.select('*')
+.eq('token', token)
+.single();
+
+hideLoading();
+
+if (error || !report) {
+document.getElementById('reportViewer').innerHTML = '<div style="text-align:center;padding:60px"><h2 style="color:var(--gold)">Report Not Found</h2><p style="color:var(--text-dim);margin-top:15px">This report link is invalid or has expired.</p><button class="btn-gold small" style="margin-top:20px" onclick="backToMain()">← Back to Main</button></div>';
+document.getElementById('reportViewer').classList.add('visible');
+document.getElementById('gate').classList.add('hidden');
+return;
+}
+
+currentReportHtml = report.report_html;
+document.getElementById('gate').classList.add('hidden');
+document.getElementById('reportViewer').classList.add('visible');
+document.getElementById('reportContent').innerHTML = report.report_html;
+}
+
+function backToMain() {
+document.getElementById('reportViewer').classList.remove('visible');
+document.getElementById('gate').classList.remove('hidden');
+history.replaceState(null, '', window.location.pathname);
+}
+
+function downloadReportPDF() {
+if (!currentReportHtml) {
+toast('⚠️ No report loaded');
+return;
+}
+showLoading('Generating PDF...');
+const element = document.getElementById('reportContent');
+const opt = {
+margin: 0,
+filename: `RSVP_Report_${new Date().toISOString().split('T')[0]}.pdf`,
+image: { type: 'jpeg', quality: 0.98 },
+html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: null },
+jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+};
+html2pdf().set(opt).from(element).save().then(() => {
+hideLoading();
+toast('📄 PDF downloaded ✦');
+}).catch(err => {
+hideLoading();
+console.error(err);
+toast('⚠️ PDF generation failed. Try Print to PDF.');
+});
+}
+
+function downloadReportHTML() {
+if (!currentReportHtml) {
+toast('⚠️ No report loaded');
+return;
+}
+const blob = new Blob([currentReportHtml], { type: 'text/html;charset=utf-8' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `RSVP_Report_${new Date().toISOString().split('T')[0]}.html`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+toast('🌐 HTML report downloaded ✦');
 }
 
 function addStoryEntry(data = {}) {
