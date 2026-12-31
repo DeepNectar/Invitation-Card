@@ -4748,141 +4748,183 @@ const samples = {
 return samples[type] || samples['Custom'];
 }
 function downloadTailoredTemplate() {
-const eventType = document.getElementById('templateEventType').value; const sample = getSampleDataForType(eventType);
+const eventType = document.getElementById('templateEventType').value; 
+const sample = getSampleDataForType(eventType);
 const futureDate = new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0];
 const wb = XLSX.utils.book_new();
-const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Host Email', 'Host WhatsApp', 'Device Limit', 'Custom Price (INR)', 'Hero Image (Drive File ID)', 'Background Music URL (MP3)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)'];
-const eventRow = [eventType, sample.title, sample.names, futureDate, '17:00', sample.venue, sample.location, sample.map_link, sample.dress_code, sample.host, sample.email, sample.whatsapp, 10, 1500, sample.hero_image, sample.background_music, sample.video_url, sample.gallery];
-const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
-wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 25 }, { wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 32 }, { wch: 48 }, { wch: 48 }, { wch: 65 }];
+
+// ============ SHEET 1: EVENT DETAILS (VERTICAL) ============
+const eventRows = [
+  ['FIELD NAME', 'VALUE / DETAILS'],
+  ['Event Category', eventType],
+  ['Celebration Title', sample.title],
+  ['Honoree(s) / Main Names', sample.names],
+  ['Event Date (YYYY-MM-DD)', futureDate],
+  ['Event Time (HH:MM)', '17:00'],
+  ['Venue Name', sample.venue],
+  ['City / Region', sample.location],
+  ['Google Maps Directions URL', sample.map_link],
+  ['Attire / Dress Code', sample.dress_code],
+  ['Host / Organizer', sample.host],
+  ['Host Email', sample.email],
+  ['Host WhatsApp', sample.whatsapp],
+  ['Device Limit', 10],
+  ['Custom Price (INR)', 1500],
+  ['Hero Image (Drive File ID)', sample.hero_image],
+  ['Background Music URL (MP3)', sample.background_music],
+  ['Featured Video URL (catbox.moe)', sample.video_url],
+  ['Gallery Image IDs (comma-separated)', sample.gallery]
+];
+const wsEvent = XLSX.utils.aoa_to_sheet(eventRows);
+wsEvent['!cols'] = [{ wch: 38 }, { wch: 65 }];
 XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
-const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
-let storyData = [storyHeaders];
-try { JSON.parse(sample.story).forEach(s => storyData.push([s.year, s.title, s.text, s.img])); } catch (e) { }
-const wsStory = XLSX.utils.aoa_to_sheet(storyData); wsStory['!cols'] = [{ wch: 15 }, { wch: 25 }, { wch: 50 }, { wch: 32 }];
+
+// ============ SHEET 2: LOVE STORY TIMELINE (VERTICAL PER ENTRY) ============
+let storyData = [['STORY ENTRY #', 'FIELD', 'VALUE']];
+let storyEntries = [];
+try { storyEntries = JSON.parse(sample.story); } catch (e) { storyEntries = []; }
+if (storyEntries.length === 0) {
+  storyData.push([1, 'Year / Era', '2021']);
+  storyData.push([1, 'Chapter Title', 'Where It Began']);
+  storyData.push([1, 'Story Description', 'A chance meeting...']);
+  storyData.push([1, 'Image (Drive ID)', '1aBcDeFgHiJkLmNoPqRsTuVwXyZ']);
+} else {
+  storyEntries.forEach((s, idx) => {
+    storyData.push([idx + 1, 'Year / Era', s.year || '']);
+    storyData.push([idx + 1, 'Chapter Title', s.title || '']);
+    storyData.push([idx + 1, 'Story Description', s.text || '']);
+    storyData.push([idx + 1, 'Image (Drive ID)', s.img || '']);
+  });
+}
+const wsStory = XLSX.utils.aoa_to_sheet(storyData);
+wsStory['!cols'] = [{ wch: 15 }, { wch: 22 }, { wch: 60 }];
 XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
-const schedHeaders = ['Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
-let schedData = [schedHeaders];
-try { JSON.parse(sample.schedule).forEach(s => schedData.push([s.time, s.event, s.loc])); } catch (e) { }
-const wsSched = XLSX.utils.aoa_to_sheet(schedData); wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
+
+// ============ SHEET 3: EVENT SCHEDULE (VERTICAL PER ENTRY) ============
+let schedData = [['SCHEDULE ENTRY #', 'FIELD', 'VALUE']];
+let schedEntries = [];
+try { schedEntries = JSON.parse(sample.schedule); } catch (e) { schedEntries = []; }
+if (schedEntries.length === 0) {
+  schedData.push([1, 'Time Slot', '4:00 PM']);
+  schedData.push([1, 'Activity / Program', 'Guest Arrival']);
+  schedData.push([1, 'Location Within Venue', 'Courtyard']);
+} else {
+  schedEntries.forEach((s, idx) => {
+    schedData.push([idx + 1, 'Time Slot', s.time || '']);
+    schedData.push([idx + 1, 'Activity / Program', s.event || '']);
+    schedData.push([idx + 1, 'Location Within Venue', s.loc || '']);
+  });
+}
+const wsSched = XLSX.utils.aoa_to_sheet(schedData);
+wsSched['!cols'] = [{ wch: 18 }, { wch: 25 }, { wch: 45 }];
 XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
-XLSX.writeFile(wb, `${eventType.replace(/\s+/g, '_')}_Template.xlsx`);
-toast(`${eventType} template downloaded ✦`);
-}
-async function handleImport(event) {
-const file = event.target.files[0]; if (!file) return;
-const reader = new FileReader();
-reader.onload = async (e) => {
-try {
-const data = new Uint8Array(e.target.result); const wb = XLSX.read(data, { type: 'array' });
-let eventSheetName = wb.SheetNames.find(s => s.toLowerCase().includes('event')) || wb.SheetNames[0];
-const wsEvent = wb.Sheets[eventSheetName]; const eventRows = XLSX.utils.sheet_to_json(wsEvent, { defval: '' });
-if (!eventRows.length) { toast('⚠️ No data found'); return; }
-const row = eventRows[0];
-const getField = (keys) => { for (const key of keys) { const found = Object.keys(row).find(k => k.toLowerCase().includes(key.toLowerCase())); if (found && row[found]) return row[found]; } return ''; };
-let story = [];
-const storySheetName = wb.SheetNames.find(s => s.toLowerCase().includes('story') || s.toLowerCase().includes('timeline'));
-if (storySheetName) { const wsStory = wb.Sheets[storySheetName]; const storyRows = XLSX.utils.sheet_to_json(wsStory, { defval: '' }); story = storyRows.map(r => { const keys = Object.keys(r); return { year: String(r[keys[0]] || ''), title: r[keys[1]] || '', text: r[keys[2]] || '', img: r[keys[3]] || '' }; }).filter(s => s.title || s.text); }
-let schedule = [];
-const schedSheetName = wb.SheetNames.find(s => s.toLowerCase().includes('schedule'));
-if (schedSheetName) { const wsSched = wb.Sheets[schedSheetName]; const schedRows = XLSX.utils.sheet_to_json(wsSched, { defval: '' }); schedule = schedRows.map(r => { const keys = Object.keys(r); return { time: r[keys[0]] || '', event: r[keys[1]] || '', loc: r[keys[2]] || '' }; }).filter(s => s.event); }
-const galleryStr = getField(['Gallery', 'Image IDs']); const gallery = String(galleryStr).split(',').map(s => s.trim()).filter(Boolean);
-const invData = {
-type: getField(['Category', 'Event Type', 'Type']) || 'Custom', title: getField(['Title', 'Celebration']) || '',
-names: getField(['Names', 'Honoree']) || '', event_date: formatDate(getField(['Date'])), event_time: formatTime(getField(['Time'])),
-venue: getField(['Venue']) || '', location: getField(['City', 'Region', 'Location']) || '', map_link: getField(['Maps', 'Directions']) || '',
-dress_code: getField(['Attire', 'Dress']) || '', host: getField(['Host', 'Organizer']) || '', email: getField(['Email', 'Host Email']) || '',
-whatsapp: getField(['WhatsApp', 'Phone', 'Host WhatsApp']) || '', device_limit: parseInt(getField(['Device Limit'])) || 10,
-custom_price: parseInt(getField(['Custom Price', 'Price'])) || 1500, hero_image: getField(['Hero', 'Background']) || '',
-video_url: getField(['Video', 'catbox']) || '', background_music: getField(['Music', 'Background Music', 'MP3']) || '',
-design_layout: 'classic', design_theme: 'classic-gold', status: 'draft', unique_views: 0
-};
-const preview = document.getElementById('importPreview');
-preview.innerHTML = `
-<h4 style="font-family:var(--serif);color:var(--gold);margin-bottom:15px">📋 Import Preview</h4>
-<div style="display:grid;grid-template-columns:140px 1fr;gap:8px;font-size:.85rem">
-<div style="color:var(--text-dim)">Event Type:</div><div>${invData.type}</div>
-<div style="color:var(--text-dim)">Title:</div><div>${invData.title}</div>
-<div style="color:var(--text-dim)">Names:</div><div>${invData.names}</div>
-<div style="color:var(--text-dim)">Date:</div><div>${invData.event_date} at ${invData.event_time}</div>
-<div style="color:var(--text-dim)">Venue:</div><div>${invData.venue}</div>
-<div style="color:var(--text-dim)">Device Limit:</div><div>${invData.device_limit}</div>
-<div style="color:var(--text-dim)">Custom Price:</div><div>₹${invData.custom_price.toLocaleString('en-IN')}</div>
-<div style="color:var(--text-dim)">Gallery:</div><div>${gallery.length} images</div>
-<div style="color:var(--text-dim)">Timeline:</div><div>${story.length} entries</div>
-<div style="color:var(--text-dim)">Schedule:</div><div>${schedule.length} items</div>
-<div style="color:var(--text-dim)">Music:</div><div>${invData.background_music ? '🎵 Yes' : '—'}</div>
-<div style="color:var(--text-dim)">Status:</div><div style="color:var(--gold)">Draft</div>
-</div>
-<button class="btn-gold small" style="margin-top:20px;width:100%" id="confirmImportBtn">✓ Import as Draft</button>`;
-preview.style.display = 'block';
-document.getElementById('confirmImportBtn').onclick = async () => {
-showLoading('Creating invitation...');
-const { data: newInv, error } = await db.from('invitations').insert(invData).select().single();
-if (error) { hideLoading(); toast('⚠️ ' + error.message); return; }
-if (gallery.length) await db.from('gallery_images').insert(gallery.map((url, i) => ({ invitation_id: newInv.id, image_url: url, sort_order: i })));
-if (story.length) await db.from('timeline_stories').insert(story.map((s, i) => ({ invitation_id: newInv.id, year: s.year, title: s.title, description: s.text, image_url: s.img, sort_order: i })));
-if (schedule.length) await db.from('event_schedules').insert(schedule.map((s, i) => ({ invitation_id: newInv.id, time_slot: s.time, activity: s.event, location: s.loc, sort_order: i })));
-hideLoading(); toast(`✓ Imported as draft ✦`);
-document.getElementById('ioModal').classList.remove('open'); renderAdmin();
-};
-} catch (err) { console.error(err); toast('⚠️ Error: ' + err.message); }
-};
-reader.readAsArrayBuffer(file);
-}
-function formatDate(val) {
-if (!val) return '';
-if (typeof val === 'number') { const date = XLSX.SSF.parse_date_code(val); if (date) return `${date.y}-${String(date.m).padStart(2, '0')}-${String(date.d).padStart(2, '0')}`; }
-const str = String(val).trim();
-if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
-const parts = str.split(/[\/\-]/);
-if (parts.length === 3) { if (parseInt(parts[0]) > 12) return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`; return `${parts[2]}-${parts[0].padStart(2, '0')}-${parts[1].padStart(2, '0')}`; }
-return str;
-}
-function formatTime(val) {
-if (!val) return '';
-if (typeof val === 'number') { const totalMinutes = Math.round(val * 24 * 60); const hours = Math.floor(totalMinutes / 60); const minutes = totalMinutes % 60; return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`; }
-const str = String(val).trim();
-if (/^\d{1,2}:\d{2}/.test(str)) { const parts = str.match(/(\d{1,2}):(\d{2})/); if (parts) return `${parts[1].padStart(2, '0')}:${parts[2]}`; }
-return str;
+
+XLSX.writeFile(wb, `${eventType.replace(/\s+/g, '_')}_Template_Vertical.xlsx`);
+toast(`${eventType} vertical template downloaded ✦`);
 }
 async function exportSelectedInv() {
-const id = document.getElementById('exportInvSelect').value; if (!id) { toast('⚠️ Please select an invitation'); return; }
+const id = document.getElementById('exportInvSelect').value; 
+if (!id) { toast('⚠️ Please select an invitation'); return; }
 showLoading('Loading invitation...');
 const { data: inv, error } = await db.from('invitations').select('*').eq('id', id).single();
 if (error || !inv) { hideLoading(); toast('⚠️ Not found'); return; }
 const [galleryRes, storyRes, schedRes, rsvpRes] = await Promise.all([
-db.from('gallery_images').select('*').eq('invitation_id', id).order('sort_order'),
-db.from('timeline_stories').select('*').eq('invitation_id', id).order('sort_order'),
-db.from('event_schedules').select('*').eq('invitation_id', id).order('sort_order'),
-db.from('rsvps').select('*').eq('invitation_id', id)
+  db.from('gallery_images').select('*').eq('invitation_id', id).order('sort_order'),
+  db.from('timeline_stories').select('*').eq('invitation_id', id).order('sort_order'),
+  db.from('event_schedules').select('*').eq('invitation_id', id).order('sort_order'),
+  db.from('rsvps').select('*').eq('invitation_id', id)
 ]);
 hideLoading();
 const wb = XLSX.utils.book_new();
-const eventHeaders = ['Event Category', 'Celebration Title', 'Honoree(s) / Main Names', 'Event Date (YYYY-MM-DD)', 'Event Time (HH:MM)', 'Venue Name', 'City / Region', 'Google Maps Directions URL', 'Attire / Dress Code', 'Host / Organizer', 'Host Email', 'Host WhatsApp', 'Device Limit', 'Custom Price (INR)', 'Current Unique Views', 'Design Layout', 'Design Theme', 'Hero Image (Drive File ID)', 'Background Music URL (MP3)', 'Featured Video URL (catbox.moe)', 'Gallery Image IDs (comma-separated)', 'Status', 'Invitation Code'];
-const eventRow = [inv.type, inv.title, inv.names, inv.event_date, inv.event_time, inv.venue, inv.location, inv.map_link, inv.dress_code, inv.host, inv.email || '', inv.whatsapp || '', inv.device_limit || 10, inv.custom_price || 0, inv.unique_views || 0, inv.design_layout || 'classic', inv.design_theme || 'classic-gold', inv.hero_image, inv.background_music || '', inv.video_url, (galleryRes.data || []).map(g => g.image_url).join(', '), inv.status, inv.code || '(Not yet published)'];
-const wsEvent = XLSX.utils.aoa_to_sheet([eventHeaders, eventRow]);
-wsEvent['!cols'] = [{ wch: 18 }, { wch: 28 }, { wch: 28 }, { wch: 15 }, { wch: 10 }, { wch: 28 }, { wch: 22 }, { wch: 45 }, { wch: 28 }, { wch: 28 }, { wch: 25 }, { wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 20 }, { wch: 20 }, { wch: 32 }, { wch: 48 }, { wch: 48 }, { wch: 65 }, { wch: 20 }, { wch: 20 }];
+
+// ============ SHEET 1: EVENT DETAILS (VERTICAL) ============
+const eventRows = [
+  ['FIELD NAME', 'VALUE / DETAILS'],
+  ['Event Category', inv.type],
+  ['Celebration Title', inv.title],
+  ['Honoree(s) / Main Names', inv.names],
+  ['Event Date (YYYY-MM-DD)', inv.event_date],
+  ['Event Time (HH:MM)', inv.event_time],
+  ['Venue Name', inv.venue],
+  ['City / Region', inv.location || ''],
+  ['Google Maps Directions URL', inv.map_link || ''],
+  ['Attire / Dress Code', inv.dress_code || ''],
+  ['Host / Organizer', inv.host || ''],
+  ['Host Email', inv.email || ''],
+  ['Host WhatsApp', inv.whatsapp || ''],
+  ['Device Limit', inv.device_limit || 10],
+  ['Custom Price (INR)', inv.custom_price || 0],
+  ['Current Unique Views', inv.unique_views || 0],
+  ['Design Layout', inv.design_layout || 'classic'],
+  ['Design Theme', inv.design_theme || 'classic-gold'],
+  ['Hero Image (Drive File ID)', inv.hero_image || ''],
+  ['Background Music URL (MP3)', inv.background_music || ''],
+  ['Featured Video URL (catbox.moe)', inv.video_url || ''],
+  ['Gallery Image IDs (comma-separated)', (galleryRes.data || []).map(g => g.image_url).join(', ')],
+  ['Status', inv.status],
+  ['Invitation Code', inv.code || '(Not yet published)']
+];
+const wsEvent = XLSX.utils.aoa_to_sheet(eventRows);
+wsEvent['!cols'] = [{ wch: 38 }, { wch: 65 }];
 XLSX.utils.book_append_sheet(wb, wsEvent, 'Event Details');
-const storyHeaders = ['Story Year / Era', 'Chapter Title', 'Story Description', 'Associated Image (Drive ID)'];
-let storyData = [storyHeaders];
-(storyRes.data || []).forEach(s => storyData.push([s.year, s.title, s.description, s.image_url]));
-const wsStory = XLSX.utils.aoa_to_sheet(storyData); wsStory['!cols'] = [{ wch: 15 }, { wch: 25 }, { wch: 50 }, { wch: 32 }];
-XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
-const schedHeaders = ['Time Slot', 'Activity / Program', 'Venue / Location Within Venue'];
-let schedData = [schedHeaders];
-(schedRes.data || []).forEach(s => schedData.push([s.time_slot, s.activity, s.location]));
-const wsSched = XLSX.utils.aoa_to_sheet(schedData); wsSched['!cols'] = [{ wch: 15 }, { wch: 35 }, { wch: 30 }];
-XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
-if (rsvpRes.data && rsvpRes.data.length) {
-const rsvpHeaders = ['Guest Name', 'Attendance Status', 'Number of Attendees', 'Meal Preference', 'Personal Message', 'Response Timestamp'];
-const rsvpRows = rsvpRes.data.map(r => [r.guest_name, r.attendance, r.guests_count, r.meal_preference, r.message, r.created_at]);
-const wsRsvp = XLSX.utils.aoa_to_sheet([rsvpHeaders, ...rsvpRows]);
-wsRsvp['!cols'] = [{ wch: 25 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 45 }, { wch: 28 }];
-XLSX.utils.book_append_sheet(wb, wsRsvp, 'Guest Responses');
+
+// ============ SHEET 2: LOVE STORY TIMELINE (VERTICAL PER ENTRY) ============
+let storyData = [['STORY ENTRY #', 'FIELD', 'VALUE']];
+const stories = storyRes.data || [];
+if (stories.length === 0) {
+  storyData.push([1, 'Year / Era', '']);
+  storyData.push([1, 'Chapter Title', '']);
+  storyData.push([1, 'Story Description', '']);
+  storyData.push([1, 'Image (Drive ID)', '']);
+} else {
+  stories.forEach((s, idx) => {
+    storyData.push([idx + 1, 'Year / Era', s.year || '']);
+    storyData.push([idx + 1, 'Chapter Title', s.title || '']);
+    storyData.push([idx + 1, 'Story Description', s.description || '']);
+    storyData.push([idx + 1, 'Image (Drive ID)', s.image_url || '']);
+  });
 }
-XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAFT'}_Export.xlsx`);
-toast(`${inv.names} exported ✦`);
+const wsStory = XLSX.utils.aoa_to_sheet(storyData);
+wsStory['!cols'] = [{ wch: 18 }, { wch: 22 }, { wch: 60 }];
+XLSX.utils.book_append_sheet(wb, wsStory, 'Love Story Timeline');
+
+// ============ SHEET 3: EVENT SCHEDULE (VERTICAL PER ENTRY) ============
+let schedData = [['SCHEDULE ENTRY #', 'FIELD', 'VALUE']];
+const schedules = schedRes.data || [];
+if (schedules.length === 0) {
+  schedData.push([1, 'Time Slot', '']);
+  schedData.push([1, 'Activity / Program', '']);
+  schedData.push([1, 'Location Within Venue', '']);
+} else {
+  schedules.forEach((s, idx) => {
+    schedData.push([idx + 1, 'Time Slot', s.time_slot || '']);
+    schedData.push([idx + 1, 'Activity / Program', s.activity || '']);
+    schedData.push([idx + 1, 'Location Within Venue', s.location || '']);
+  });
+}
+const wsSched = XLSX.utils.aoa_to_sheet(schedData);
+wsSched['!cols'] = [{ wch: 18 }, { wch: 25 }, { wch: 45 }];
+XLSX.utils.book_append_sheet(wb, wsSched, 'Event Schedule');
+
+// ============ SHEET 4: RSVP RESPONSES (VERTICAL PER GUEST) ============
+const rsvps = rsvpRes.data || [];
+if (rsvps.length > 0) {
+  let rsvpRows = [['GUEST #', 'FIELD', 'VALUE']];
+  rsvps.forEach((r, idx) => {
+    rsvpRows.push([idx + 1, 'Guest Name', r.guest_name || '']);
+    rsvpRows.push([idx + 1, 'Attendance Status', r.attendance || '']);
+    rsvpRows.push([idx + 1, 'Number of Attendees', r.guests_count || 1]);
+    rsvpRows.push([idx + 1, 'Meal Preference', r.meal_preference || '']);
+    rsvpRows.push([idx + 1, 'Personal Message', r.message || '']);
+    rsvpRows.push([idx + 1, 'Response Timestamp', r.created_at || '']);
+  });
+  const wsRsvp = XLSX.utils.aoa_to_sheet(rsvpRows);
+  wsRsvp['!cols'] = [{ wch: 12 }, { wch: 22 }, { wch: 60 }];
+  XLSX.utils.book_append_sheet(wb, wsRsvp, 'Guest Responses');
+}
+
+XLSX.writeFile(wb, `${inv.names.replace(/[^a-z0-9]/gi, '_')}_${inv.code || 'DRAFT'}_Vertical.xlsx`);
+toast(`${inv.names} vertical export complete ✦`);
 }
 function openInquiryModal() { document.getElementById('inquiryModal').classList.add('open'); }
 function getInquiryPayload() {
