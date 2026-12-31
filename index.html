@@ -1530,10 +1530,10 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 <div class="modal" id="sampleModal">
-  <div class="modal-card" style="max-width:95vw; width: 95vw; height: 95vh; padding: 0; overflow: hidden; background: #0B0B0F; position: relative;">
-    <button class="modal-close" onclick="closeSampleModal()" style="position: absolute; top: 15px; right: 15px; z-index: 10000; width: 40px; height: 40px; border-radius: 50%; background: var(--glass); border: 1px solid var(--line); color: var(--gold); font-size: 1.3rem; cursor: none; display: flex; align-items: center; justify-content: center;">×</button>
-    <iframe id="demoIframe" srcdoc="" style="width: 100%; height: 100%; border: none; border-radius: 12px; background: #0B0B0F;"></iframe>
-  </div>
+<div class="modal-card" style="max-width:95vw; width: 95vw; height: 95vh; padding: 0; overflow: hidden; background: #0B0B0F; position: relative;">
+<button class="modal-close" onclick="closeSampleModal()" style="position: absolute; top: 15px; right: 15px; z-index: 10000; width: 40px; height: 40px; border-radius: 50%; background: var(--glass); border: 1px solid var(--line); color: var(--gold); font-size: 1.3rem; cursor: none; display: flex; align-items: center; justify-content: center;">×</button>
+<iframe id="demoIframe" srcdoc="" style="width: 100%; height: 100%; border: none; border-radius: 12px; background: #0B0B0F;"></iframe>
+</div>
 </div>
 <div class="modal" id="inquiryModal">
 <div class="modal-card" style="max-width:550px">
@@ -2181,7 +2181,6 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 </div>
 </div>
 <div class="toast" id="toast"></div>
-
 <!-- DEMO TEMPLATE (Hidden, loaded into iframe for Sample Invitation) -->
 <script type="text/template" id="demoTemplate">
 <!DOCTYPE html>
@@ -2853,7 +2852,6 @@ updateProgress();
 </body>
 </html>
 </script>
-
 <script>
 const SUPABASE_CONFIG = {
 url: 'https://ujzuofqsfxrebokqwvse.supabase.co',
@@ -2909,73 +2907,62 @@ else { bgMusic.pause(); musicToggle.classList.remove('playing'); musicToggle.cla
 }
 musicToggle.addEventListener('click', toggleMusic);
 function stopBackgroundMusic() { bgMusic.pause(); bgMusic.currentTime = 0; bgMusic.src = ''; musicToggle.classList.remove('visible'); musicToggle.classList.remove('playing'); musicToggle.classList.remove('muted'); musicInitialized = false; }
-
 // UPDATED ADMIN ACCESS: 3 taps within 3 seconds OR 3-second hold
 (function setupAdminAccess() {
-  const gateTitle = document.getElementById('gateTitle');
-  const ring = document.getElementById('longPressRing');
-  if (!gateTitle) return;
-  
-  let tapCount = 0;
-  let tapTimer = null;
-  let pressTimer = null;
-  let isPressed = false;
-  const HOLD_DURATION = 3000;
-  const TAP_WINDOW = 3000;
-
-  function triggerAdmin() {
-    if (ring) ring.classList.remove('active');
-    if (navigator.vibrate) navigator.vibrate(50);
-    openAdminModal();
-    toast('🔐 Admin access unlocked ✦');
-    
-    tapCount = 0;
-    isPressed = false;
-    if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
-    if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
-  }
-
-  function startPress(e) {
-    isPressed = true;
-    if (ring) ring.classList.add('active');
-    pressTimer = setTimeout(() => {
-      if (isPressed) triggerAdmin();
-    }, HOLD_DURATION);
-  }
-
-  function cancelPress() {
-    isPressed = false;
-    if (ring) ring.classList.remove('active');
-    if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
-  }
-
-  function handleTap(e) {
-    tapCount++;
-    if (tapCount === 1) {
-      tapTimer = setTimeout(() => {
-        tapCount = 0;
-      }, TAP_WINDOW);
-    } else if (tapCount >= 3) {
-      triggerAdmin();
-    }
-  }
-
-  gateTitle.addEventListener('mousedown', startPress);
-  gateTitle.addEventListener('mouseup', cancelPress);
-  gateTitle.addEventListener('mouseleave', cancelPress);
-  gateTitle.addEventListener('contextmenu', (e) => e.preventDefault());
-  
-  gateTitle.addEventListener('touchstart', (e) => { 
-    startPress(e); 
-    handleTap(e);
-  }, { passive: true }); 
-  gateTitle.addEventListener('touchend', cancelPress);
-  gateTitle.addEventListener('touchcancel', cancelPress);
-  gateTitle.addEventListener('touchmove', cancelPress);
-  
-  gateTitle.addEventListener('click', handleTap);
+const gateTitle = document.getElementById('gateTitle');
+const ring = document.getElementById('longPressRing');
+if (!gateTitle) return;
+let tapCount = 0;
+let tapTimer = null;
+let pressTimer = null;
+let isPressed = false;
+const HOLD_DURATION = 3000;
+const TAP_WINDOW = 3000;
+function triggerAdmin() {
+if (ring) ring.classList.remove('active');
+if (navigator.vibrate) navigator.vibrate(50);
+openAdminModal();
+toast('🔐 Admin access unlocked ✦');
+tapCount = 0;
+isPressed = false;
+if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+}
+function startPress(e) {
+isPressed = true;
+if (ring) ring.classList.add('active');
+pressTimer = setTimeout(() => {
+if (isPressed) triggerAdmin();
+}, HOLD_DURATION);
+}
+function cancelPress() {
+isPressed = false;
+if (ring) ring.classList.remove('active');
+if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+}
+function handleTap(e) {
+tapCount++;
+if (tapCount === 1) {
+tapTimer = setTimeout(() => {
+tapCount = 0;
+}, TAP_WINDOW);
+} else if (tapCount >= 3) {
+triggerAdmin();
+}
+}
+gateTitle.addEventListener('mousedown', startPress);
+gateTitle.addEventListener('mouseup', cancelPress);
+gateTitle.addEventListener('mouseleave', cancelPress);
+gateTitle.addEventListener('contextmenu', (e) => e.preventDefault());
+gateTitle.addEventListener('touchstart', (e) => {
+startPress(e);
+handleTap(e);
+}, { passive: true });
+gateTitle.addEventListener('touchend', cancelPress);
+gateTitle.addEventListener('touchcancel', cancelPress);
+gateTitle.addEventListener('touchmove', cancelPress);
+gateTitle.addEventListener('click', handleTap);
 })();
-
 const DESIGNS = [
 { id: 'classic', name: 'Classic Elegant', emoji: '✨', description: 'Centered, ornamental dividers, rounded cards', preview: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', mockup: { heroBg: 'linear-gradient(135deg,#1a1a22,#2a2a35)', nameFont: 'cursive', titleStyle: 'centered', cardShape: 'rounded', accent: '#D4AF37' }},
 { id: 'editorial', name: 'Editorial', emoji: '📰', description: 'Left-aligned, asymmetric magazine grid, sharp corners', preview: 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)', mockup: { heroBg: 'linear-gradient(135deg,#2a2a2a,#1a1a1a)', nameFont: 'serif-bold', titleStyle: 'left', cardShape: 'square', accent: '#D4AF37' }},
@@ -4644,7 +4631,6 @@ document.getElementById('newInvBtn').addEventListener('click', () => openModal()
 document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
 document.getElementById('modalCancel').addEventListener('click', () => modal.classList.remove('open'));
 modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open') });
-// Modal Tab Switching
 document.querySelectorAll('.modal-tab').forEach(tab => {
 tab.addEventListener('click', () => {
 document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
@@ -4656,28 +4642,29 @@ document.getElementById('modal-tab-' + tab.dataset.modalTab).classList.add('acti
 function openModal(inv = null) {
 document.getElementById('invForm').reset();
 document.getElementById('inv-id').value = inv ? inv.id : '';
-// Reset to first tab
 document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
 document.querySelectorAll('.modal-tab-panel').forEach(p => p.classList.remove('active'));
 document.querySelector('.modal-tab[data-modal-tab="details"]').classList.add('active');
 document.getElementById('modal-tab-details').classList.add('active');
 const isEdit = !!inv;
 const isPublished = inv && inv.status === 'published';
-// Update modal title and button text based on edit status
 if (isEdit) {
 if (isPublished) {
 document.getElementById('modalTitle').innerHTML = 'Edit <em>Invitation</em>';
-document.getElementById('invSubmitBtn').textContent = '💾 Save Draft';
+document.getElementById('invSubmitBtn').textContent = '💾 Save Changes (Charges Apply)';
 document.getElementById('invSubmitBtn').style.background = 'linear-gradient(135deg, #f5c87d 0%, #d4a76a 100%)';
+document.getElementById('invSubmitBtn').style.color = '#0B0B0F';
 } else {
 document.getElementById('modalTitle').innerHTML = 'Edit <em>Invitation</em>';
 document.getElementById('invSubmitBtn').textContent = '💾 Save Draft';
 document.getElementById('invSubmitBtn').style.background = '';
+document.getElementById('invSubmitBtn').style.color = '';
 }
 } else {
 document.getElementById('modalTitle').innerHTML = 'New <em>Invitation</em>';
 document.getElementById('invSubmitBtn').textContent = 'Save as Draft';
 document.getElementById('invSubmitBtn').style.background = '';
+document.getElementById('invSubmitBtn').style.color = '';
 }
 const selectedDesign = inv ? (inv.design_layout || 'classic') : 'classic';
 const selectedTheme = inv ? (inv.design_theme || 'classic-gold') : 'classic-gold';
@@ -4723,11 +4710,9 @@ const story = getStoryEntries(); const schedule = getScheduleEntries();
 showLoading(isEdit ? 'Updating invitation...' : 'Creating invitation...');
 let invId;
 if (isEdit) {
-// For editing, update the existing invitation
 const { error } = await db.from('invitations').update(baseData).eq('id', id);
 if (error) { hideLoading(); toast('⚠️ ' + error.message); return; }
 invId = id;
-// Delete and re-insert related data
 await Promise.all([
 db.from('gallery_images').delete().eq('invitation_id', id),
 db.from('timeline_stories').delete().eq('invitation_id', id),
@@ -4923,13 +4908,18 @@ window.location.href = `mailto:infoinvitationcardstudio@gmail.com?subject=${enco
 }
 function openSampleModal() {
 document.getElementById('sampleModal').classList.add('open');
-const video = document.getElementById('sampleVideo');
-if (video) { video.currentTime = 0; video.play().catch(() => {}); }
+const demoIframe = document.getElementById('demoIframe');
+const demoTemplate = document.getElementById('demoTemplate');
+if (demoIframe && demoTemplate) {
+demoIframe.srcdoc = demoTemplate.innerHTML;
+}
 }
 function closeSampleModal() {
 document.getElementById('sampleModal').classList.remove('open');
-const video = document.getElementById('sampleVideo');
-if (video) { video.pause(); video.currentTime = 0; }
+const demoIframe = document.getElementById('demoIframe');
+if (demoIframe) {
+demoIframe.srcdoc = '';
+}
 }
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
