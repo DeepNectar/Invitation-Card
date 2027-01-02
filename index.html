@@ -2213,7 +2213,9 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 <label>Card Template Design</label>
 <div class="hint" style="margin-bottom:10px">Select from 22 Universal Card Templates</div>
 <div class="thumbnail-grid" id="universalDesignGrid">
-<!-- Thumbnails injected here by JS -->
+<!-- Thumbnails injected by renderUniversalDesignGrid() -->
+</div>
+<input type="hidden" id="inv-design-layout" value="style-01">
 </div>
 <input type="hidden" id="inv-design-layout" value="classic">
 </div>
@@ -2511,6 +2513,60 @@ gateTitle.addEventListener('touchcancel', cancelPress);
 gateTitle.addEventListener('touchmove', cancelPress);
 gateTitle.addEventListener('click', handleTap);
 })();
+/* ===== 22 UNIVERSAL CARD TEMPLATES ===== */
+const UNIVERSAL_TEMPLATES = [
+  { id: 'style-01', name: 'Arch Frame Elegance', tag: 'Centered · Script · Gold', desc: 'Soft arch framing, romantic script, gold dividers.', deco: '<div class="deco-arch"></div>', titleText: 'Elena & James', dateText: 'June 14 · 2025', extras: '<div class="tiny-line"></div><div class="tiny-dots"><span></span><span></span><span></span></div>' },
+  { id: 'style-02', name: 'Split Asymmetric', tag: 'Split · Bold · Playfair', desc: 'Half-tone split background, modern italic accent.', deco: '<div class="deco-split"></div>', titleText: 'She said <em>yes</em>', dateText: 'MAY 20 · 2025', extras: '<div class="tiny-line" style="width:28px;"></div>' },
+  { id: 'style-03', name: 'Medallion Classic', tag: 'Medallion · Formal · Cinzel', desc: 'Gold circular medallion, refined serif, regal tone.', deco: '<div class="deco-medallion"></div>', titleText: '25<sup>th</sup> Anniversary', dateText: 'SEPT 12 · 2025', extras: '' },
+  { id: 'style-04', name: 'Neon Pop', tag: 'Vibrant · Bebas · Neon', desc: 'High-energy bold type, neon pink & yellow accents.', deco: '<div class="deco-orb"></div>', titleText: 'BIRTHDAY', dateText: 'JULY 4 · 2025', extras: '' },
+  { id: 'style-05', name: 'Soft Cloud', tag: 'Pastel · Rounded · Gentle', desc: 'Cloud-like shapes, Sacramento script, soft pink tone.', deco: '<div class="deco-cloud"></div>', titleText: 'Baby Shower', dateText: 'OCT 3 · 2025', extras: '' },
+  { id: 'style-06', name: 'Floral Romance', tag: 'Floral · Blush · Script', desc: 'Delicate blossom accent, warm blush palette.', deco: '<div class="deco-floral">❀</div>', titleText: 'Bridal Shower', dateText: 'APR 18 · 2025', extras: '' },
+  { id: 'style-07', name: 'Double Arch', tag: 'Nested Arch · Italiana', desc: 'Layered arch frames, regal serif, ceremonial feel.', deco: '<div class="deco-arch2"></div>', titleText: 'Naming Ceremony', dateText: 'AUG 9 · 2025', extras: '' },
+  { id: 'style-08', name: 'Sacred Mandala', tag: 'Mandala · Cinzel · Deep', desc: 'Sacred geometry, rich burgundy, traditional motifs.', deco: '<div class="deco-mandala"></div>', titleText: 'Holy Matrimony', dateText: 'NOV 22 · 2025', extras: '' },
+  { id: 'style-09', name: 'Diagonal Academic', tag: 'Diagonal · DM Serif', desc: 'Angular hero cut, strong contrast, modern academic.', deco: '<div class="deco-diagonal"></div>', titleText: 'Class of <em>2025</em>', dateText: 'JUNE 1 · 2025', extras: '' },
+  { id: 'style-10', name: 'Sunset Glow', tag: 'Warm · Gradient · Baskerville', desc: 'Sunset tones, warm gold, heartfelt send-off feel.', deco: '<div class="deco-sun"></div>', titleText: 'Retirement', dateText: 'DEC 15 · 2025', extras: '' },
+  { id: 'style-11', name: 'Minimal Grid', tag: 'Clean · Spacious · Inter', desc: 'Ultra-clean typography, vast whitespace, quiet luxury.', deco: '<div class="deco-grid"></div>', titleText: 'ALEX & JORDAN', dateText: '10 · 10 · 2025', extras: '' },
+  { id: 'style-12', name: 'Botanical Leaf', tag: 'Leaf · Natural · Organic', desc: 'Soft greens, botanical accents, garden-inspired.', deco: '<div class="deco-leaf">❧</div>', titleText: 'Garden Wedding', dateText: 'MAY 5 · 2025', extras: '' },
+  { id: 'style-13', name: 'Gold Foil Luxe', tag: 'Metallic · Opulent · Dark', desc: 'High-contrast black and gold, premium metallic feel.', deco: '<div class="deco-foil"></div>', titleText: 'LUXURY', dateText: 'INVITATION', extras: '' },
+  { id: 'style-14', name: 'Block Modern', tag: 'Bold · Grotesk · Grid', desc: 'Geometric block accent, structured modern typography.', deco: '<div class="deco-block"></div>', titleText: 'WE ARE GETTING MARRIED', dateText: '06 · 22 · 2025', extras: '' },
+  { id: 'style-15', name: 'Letterpress Frame', tag: 'Antique · Frame · Serif', desc: 'Double-line vintage frame, old-world letterpress feel.', deco: '<div class="deco-frame"></div>', titleText: 'The Wedding of', dateText: 'ANNA & THOMAS', extras: '' },
+  { id: 'style-16', name: 'Art Deco Lines', tag: 'Geometric · Gold · Gatsby', desc: 'Symmetrical patterns, bold gold lines, 1920s elegance.', deco: '<div class="deco-deco"></div>', titleText: 'ART DECO', dateText: 'WEDDING · 2025', extras: '' },
+  { id: 'style-17', name: 'Coastal Wave', tag: 'Ocean · Light · Breezy', desc: 'Soft ocean blues, relaxed layout, breezy typography.', deco: '<div class="deco-wave"></div>', titleText: 'Beach Wedding', dateText: 'AUG 2 · 2025', extras: '' },
+  { id: 'style-18', name: 'Rustic Woodgrain', tag: 'Wood · Earth · Warm', desc: 'Earthy woodgrain texture, warm and inviting serif.', deco: '<div class="deco-wood"></div>', titleText: 'Rustic Wedding', dateText: 'OCT 18 · 2025', extras: '' },
+  { id: 'style-19', name: 'Glam Sparkle', tag: 'Bold · Sparkle · Script', desc: 'Vibrant pinks, glamorous script, festive night-out vibe.', deco: '<div class="deco-sparkle">✦</div>', titleText: 'Glam Party', dateText: 'DEC 31 · 2025', extras: '' },
+  { id: 'style-20', name: 'Bohemian Circle', tag: 'Earthy · Free · Organic', desc: 'Dashed circle accent, natural textures, free-spirited.', deco: '<div class="deco-boho"></div>', titleText: 'Boho Wedding', dateText: 'SEPT 5 · 2025', extras: '' },
+  { id: 'style-21', name: 'Celestial Stars', tag: 'Stars · Deep Blue · Ethereal', desc: 'Night-sky gradients, star motifs, dreamy atmosphere.', deco: '<div class="deco-star">✦</div><div class="deco-star2">✧</div>', titleText: 'Under the Stars', dateText: 'STARRY NIGHT · 2025', extras: '' },
+  { id: 'style-22', name: 'Royal Crest', tag: 'Regal · Crest · Cinzel', desc: 'Deep burgundy, gold crest emblem, ceremonial elegance.', deco: '<div class="deco-crest"></div>', titleText: 'ROYAL WEDDING', dateText: 'NOV 8 · 2025', extras: '' }
+];
+
+function renderUniversalDesignGrid(containerId, selectedId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = UNIVERSAL_TEMPLATES.map(t => `
+    <div class="thumb-card ${t.id === selectedId ? 'selected' : ''}" data-template-id="${t.id}" onclick="selectUniversalTemplate('${containerId}', '${t.id}')">
+      <div class="thumb-preview">
+        <div class="mock ${t.id}">
+          ${t.deco}
+          <div class="tiny-title">${t.titleText}</div>
+          <div class="tiny-date">${t.dateText}</div>
+          ${t.extras}
+        </div>
+      </div>
+      <div class="thumb-info">
+        <div class="style-name">${t.name}</div>
+        <div class="style-tag">${t.tag}</div>
+        <div class="style-desc">${t.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+function selectUniversalTemplate(containerId, templateId) {
+  const container = document.getElementById(containerId);
+  container.querySelectorAll('.thumb-card').forEach(c => c.classList.remove('selected'));
+  const card = container.querySelector(`[data-template-id="${templateId}"]`);
+  if (card) card.classList.add('selected');
+  document.getElementById('inv-design-layout').value = templateId;
+}
 const DESIGNS = [
 { id: 'classic', name: 'Classic Elegant', emoji: '✨', description: 'Centered, ornamental dividers, rounded cards', preview: 'linear-gradient(135deg, #0B0B0F 0%, #1a1a22 100%)', mockup: { heroBg: 'linear-gradient(135deg,#1a1a22,#2a2a35)', nameFont: 'cursive', titleStyle: 'centered', cardShape: 'rounded', accent: '#D4AF37' }},
 { id: 'editorial', name: 'Editorial', emoji: '📰', description: 'Left-aligned, asymmetric magazine grid, sharp corners', preview: 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%)', mockup: { heroBg: 'linear-gradient(135deg,#2a2a2a,#1a1a1a)', nameFont: 'serif-bold', titleStyle: 'left', cardShape: 'square', accent: '#D4AF37' }},
@@ -4216,8 +4272,9 @@ document.getElementById('invSubmitBtn').style.color = '';
 }
 const selectedDesign = inv ? (inv.design_layout || 'classic') : 'classic';
 const selectedTheme = inv ? (inv.design_theme || 'classic-gold') : 'classic-gold';
-renderDesignGrid('designGrid', selectedDesign); renderThemeGrid('themeGrid', selectedTheme);
-document.getElementById('inv-design-layout').value = selectedDesign; document.getElementById('inv-design-theme').value = selectedTheme;
+renderUniversalDesignGrid('universalDesignGrid', selectedDesign.startsWith('style-') ? selectedDesign : 'style-01');
+renderThemeGrid('themeGrid', selectedTheme);
+document.getElementById('inv-design-theme').value = selectedTheme;
 document.getElementById('storyEntries').innerHTML = ''; document.getElementById('scheduleEntries').innerHTML = '';
 if (inv) {
 document.getElementById('inv-type').value = inv.type; document.getElementById('inv-title').value = inv.title;
