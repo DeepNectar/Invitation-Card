@@ -1687,6 +1687,146 @@ footer.foot{padding:60px 5% 40px;text-align:center;border-top:1px solid var(--li
 .card-custom .field label{display:block;font-family:'Space Grotesk',sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#B8A8C8;margin-bottom:6px}
 .card-custom .field input,.card-custom .field select,.card-custom .field textarea{width:100%;padding:12px 14px;background:rgba(0,0,0,.3);border:1px solid rgba(196,138,255,.22);border-radius:10px;color:#F0E8F5;font-family:'Space Grotesk',sans-serif}
 .card-custom .btn-gold{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#C48AFF,#FF8AC8);color:#141018;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:.78rem;cursor:pointer}
+/* ============================================================
+   GUEST-FACING TEMPLATE STYLES (22 Universal Designs)
+   These override the card styling based on selected template
+   ============================================================ */
+
+/* === Style 01: Arch Frame Elegance === */
+.tpl-style-01 .hero{background:linear-gradient(180deg,rgba(11,11,15,.6),rgba(11,11,15,.95)),var(--hero-img,#1a1510) center/cover}
+.tpl-style-01 .hero::before{content:"";position:absolute;top:8%;left:50%;transform:translateX(-50%);width:380px;height:480px;border:1px solid rgba(212,175,55,.35);border-radius:190px 190px 0 0;pointer-events:none;z-index:2}
+.tpl-style-01 .hero h1{font-family:'Great Vibes',cursive!important;color:var(--gold-soft)!important}
+.tpl-style-01 .hero-eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic}
+
+/* === Style 02: Split Asymmetric === */
+.tpl-style-02 .hero{background:linear-gradient(135deg,rgba(31,27,22,.85) 0%,rgba(15,15,20,.7) 50%,rgba(15,15,20,.95) 100%),var(--hero-img,#1f1b16) center/cover}
+.tpl-style-02 .hero h1{font-family:'Playfair Display',serif!important;font-style:italic}
+.tpl-style-02 .hero-eyebrow{letter-spacing:.5em}
+
+/* === Style 03: Medallion Classic === */
+.tpl-style-03 .hero{background:radial-gradient(circle at 50% 30%,rgba(212,175,55,.15),transparent 60%),#0D0B08}
+.tpl-style-03 .hero::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;border:2px solid var(--gold);border-radius:50%;pointer-events:none;z-index:2}
+.tpl-style-03 .hero::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:360px;height:360px;border:1px dashed rgba(212,175,55,.4);border-radius:50%;pointer-events:none;z-index:2}
+.tpl-style-03 .hero h1{font-family:'Cinzel',serif!important;letter-spacing:.1em}
+
+/* === Style 04: Neon Pop === */
+.tpl-style-04 .hero{background:radial-gradient(circle at 20% 20%,rgba(255,79,163,.3),transparent 50%),radial-gradient(circle at 80% 80%,rgba(0,200,255,.25),transparent 50%),#120A1F}
+.tpl-style-04 .hero h1{font-family:'Bebas Neue',sans-serif!important;text-shadow:4px 4px 0 #FF4FA3,8px 8px 0 rgba(0,200,255,.5);letter-spacing:.05em}
+.tpl-style-04 .hero-eyebrow{color:#FF4FA3!important}
+.tpl-style-04 .cd-box{border:2px solid #FF4FA3;border-radius:16px;transform:rotate(-2deg)}
+.tpl-style-04 .cd-box:nth-child(even){border-color:#00C8FF;transform:rotate(2deg)}
+
+/* === Style 05: Soft Cloud === */
+.tpl-style-05 .hero{background:linear-gradient(180deg,#FFF0F6,#F0F7FF);color:#4A3B4F}
+.tpl-style-05 .hero::before{background:linear-gradient(180deg,rgba(255,240,246,.7),rgba(240,247,255,.9))}
+.tpl-style-05 .hero h1{font-family:'Sacramento',cursive!important;color:#E8A0C0!important}
+.tpl-style-05 .hero-eyebrow{color:#E8A0C0!important}
+.tpl-style-05 .cd-box{background:#FFF;border-radius:24px;box-shadow:0 8px 24px rgba(232,160,192,.2)}
+.tpl-style-05 .cd-num{color:#E8A0C0!important}
+
+/* === Style 06: Floral Romance === */
+.tpl-style-06 .hero{background:linear-gradient(rgba(253,246,240,.85),rgba(253,246,240,.95)),var(--hero-img,#F5E6D8) center/cover}
+.tpl-style-06 .hero::before{content:"❀";position:absolute;top:10%;left:10%;font-size:4rem;color:#D9A7A0;opacity:.5;z-index:2}
+.tpl-style-06 .hero h1{font-family:'Great Vibes',cursive!important;color:#A8706A!important}
+.tpl-style-06 .hero-eyebrow{color:#C98A7E!important}
+
+/* === Style 07: Double Arch === */
+.tpl-style-07 .hero{background:radial-gradient(circle at 50% 40%,rgba(212,175,55,.12),transparent 65%),#0F0E0A}
+.tpl-style-07 .hero::before{content:"";position:absolute;top:10%;left:50%;transform:translateX(-50%);width:400px;height:500px;border:1px solid rgba(212,175,55,.3);border-radius:200px 200px 0 0;pointer-events:none;z-index:2}
+.tpl-style-07 .hero::after{content:"";position:absolute;top:12%;left:50%;transform:translateX(-50%);width:360px;height:460px;border:1px solid rgba(212,175,55,.18);border-radius:180px 180px 0 0;pointer-events:none;z-index:2}
+.tpl-style-07 .hero h1{font-family:'Italiana',serif!important;letter-spacing:.1em}
+
+/* === Style 08: Sacred Mandala === */
+.tpl-style-08 .hero{background:radial-gradient(circle at 50% 35%,rgba(212,175,55,.18),transparent 55%),#1A0A0A}
+.tpl-style-08 .hero::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;border:1px solid rgba(212,175,55,.2);border-radius:50%;pointer-events:none;z-index:2}
+.tpl-style-08 .hero::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:440px;height:440px;border:1px dashed rgba(212,175,55,.25);border-radius:50%;pointer-events:none;z-index:2}
+.tpl-style-08 .hero h1{font-family:'Cinzel',serif!important;letter-spacing:.1em}
+
+/* === Style 09: Diagonal Academic === */
+.tpl-style-09 .hero{background:linear-gradient(135deg,#0B1220 0%,#141E33 100%);clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.tpl-style-09 .hero h1{font-family:'DM Serif Display',serif!important}
+.tpl-style-09 .hero h1 em{color:var(--gold)!important;font-style:italic}
+
+/* === Style 10: Sunset Glow === */
+.tpl-style-10 .hero{background:linear-gradient(180deg,#1A1410 0%,#3A2410 50%,#1A1410 100%)}
+.tpl-style-10 .hero::before{content:"";position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,200,125,.5),transparent 70%);filter:blur(30px);pointer-events:none;z-index:2}
+.tpl-style-10 .hero h1{font-family:'Libre Baskerville',serif!important}
+.tpl-style-10 .hero h1 em{color:#F5C87D!important;font-style:italic}
+
+/* === Style 11: Minimal Grid === */
+.tpl-style-11 .hero{background:#111118}
+.tpl-style-11 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.08) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:2}
+.tpl-style-11 .hero h1{font-family:'Inter',sans-serif!important;font-weight:300;letter-spacing:.3em;text-transform:uppercase;font-size:clamp(2rem,6vw,4rem)!important}
+
+/* === Style 12: Botanical Leaf === */
+.tpl-style-12 .hero{background:linear-gradient(145deg,#141f14,#0B120B)}
+.tpl-style-12 .hero::before{content:"❧";position:absolute;bottom:10%;right:10%;font-size:5rem;color:rgba(160,200,150,.25);z-index:2;transform:rotate(25deg)}
+.tpl-style-12 .hero h1{font-family:'Cormorant Garamond',serif!important;color:#DFF0D8!important}
+
+/* === Style 13: Gold Foil Luxe === */
+.tpl-style-13 .hero{background:radial-gradient(circle at 30% 30%,rgba(212,175,55,.2),transparent 60%),#0F0D0A}
+.tpl-style-13 .hero h1{font-family:'Playfair Display',serif!important;letter-spacing:.15em;color:var(--gold)!important}
+
+/* === Style 14: Block Modern === */
+.tpl-style-14 .hero{background:#0f0f16}
+.tpl-style-14 .hero::before{content:"";position:absolute;bottom:15px;left:15px;width:120px;height:120px;background:rgba(212,175,55,.1);border-radius:8px;pointer-events:none;z-index:2}
+.tpl-style-14 .hero h1{font-family:'Space Grotesk',sans-serif!important;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+
+/* === Style 15: Letterpress Frame === */
+.tpl-style-15 .hero{background:linear-gradient(145deg,#1c1710,#0D0A07)}
+.tpl-style-15 .hero::before{content:"";position:absolute;inset:30px;border:1px solid rgba(212,175,55,.3);pointer-events:none;z-index:2}
+.tpl-style-15 .hero::after{content:"";position:absolute;inset:40px;border:1px solid rgba(212,175,55,.15);pointer-events:none;z-index:2}
+.tpl-style-15 .hero h1{font-family:'Playfair Display',serif!important;font-style:italic;color:var(--gold)!important}
+
+/* === Style 16: Art Deco Lines === */
+.tpl-style-16 .hero{background:linear-gradient(145deg,#1a1518,#0B0A0E)}
+.tpl-style-16 .hero::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(212,175,55,.08) 0 1px,transparent 1px 12px);pointer-events:none;z-index:2}
+.tpl-style-16 .hero h1{font-family:'Cinzel',serif!important;letter-spacing:.2em;color:var(--gold)!important}
+
+/* === Style 17: Coastal Wave === */
+.tpl-style-17 .hero{background:linear-gradient(145deg,#12202a,#0A121A)}
+.tpl-style-17 .hero::before{content:"";position:absolute;bottom:0;left:0;right:0;height:150px;background:linear-gradient(180deg,transparent,rgba(160,200,230,.15));pointer-events:none;z-index:2}
+.tpl-style-17 .hero h1{font-family:'Quicksand',sans-serif!important;color:#D0E8F5!important}
+
+/* === Style 18: Rustic Woodgrain === */
+.tpl-style-18 .hero{background:linear-gradient(145deg,#1e1a14,#0E0B08)}
+.tpl-style-18 .hero::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(180,150,110,.08) 0 2px,transparent 2px 16px);pointer-events:none;z-index:2}
+.tpl-style-18 .hero h1{font-family:'Cormorant Garamond',serif!important;color:#E8D8C0!important}
+
+/* === Style 19: Glam Sparkle === */
+.tpl-style-19 .hero{background:linear-gradient(145deg,#1f1a1f,#0F0A0F)}
+.tpl-style-19 .hero::before{content:"✦";position:absolute;top:15%;right:15%;font-size:3rem;color:rgba(255,128,176,.5);z-index:2;animation:sparkle 2s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+.tpl-style-19 .hero h1{font-family:'Dancing Script',cursive!important;color:#FF80B0!important}
+
+/* === Style 20: Bohemian Circle === */
+.tpl-style-20 .hero{background:linear-gradient(145deg,#1f1a14,#0E0B0A)}
+.tpl-style-20 .hero::before{content:"";position:absolute;bottom:15%;left:15%;width:100px;height:100px;border:1px dashed rgba(212,175,55,.4);border-radius:50%;pointer-events:none;z-index:2}
+.tpl-style-20 .hero h1{font-family:'Cormorant Garamond',serif!important;color:#E0C8A8!important}
+
+/* === Style 21: Celestial Stars === */
+.tpl-style-21 .hero{background:radial-gradient(circle at 30% 20%,#1a1a2a,#0A0A12)}
+.tpl-style-21 .hero::before{content:"✦";position:absolute;top:15%;left:15%;font-size:2rem;color:rgba(212,225,255,.5);z-index:2}
+.tpl-style-21 .hero::after{content:"✧";position:absolute;bottom:20%;right:20%;font-size:1.5rem;color:rgba(212,225,255,.3);z-index:2}
+.tpl-style-21 .hero h1{font-family:'Cormorant Garamond',serif!important;color:#D4E0FF!important}
+
+/* === Style 22: Royal Crest === */
+.tpl-style-22 .hero{background:linear-gradient(145deg,#1a1418,#0A0A0F)}
+.tpl-style-22 .hero::before{content:"✦";position:absolute;top:12%;left:50%;transform:translateX(-50%);width:80px;height:80px;border:1px solid rgba(212,175,55,.4);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.8rem;z-index:2;line-height:80px;text-align:center}
+.tpl-style-22 .hero h1{font-family:'Cinzel',serif!important;letter-spacing:.15em;color:#E0C0B0!important}
+
+/* === Template-specific detail card overrides === */
+.tpl-style-04 .detail-card,.tpl-style-19 .detail-card{border-radius:20px}
+.tpl-style-11 .detail-card,.tpl-style-14 .detail-card,.tpl-style-16 .detail-card{border-radius:0}
+.tpl-style-05 .detail-card,.tpl-style-17 .detail-card,.tpl-style-20 .detail-card{border-radius:24px}
+.tpl-style-03 .detail-card,.tpl-style-08 .detail-card,.tpl-style-22 .detail-card{border-radius:4px}
+
+/* === Template-specific story card overrides === */
+.tpl-style-04 .story-card,.tpl-style-19 .story-card{border-radius:22px;transform:rotate(-1deg)}
+.tpl-style-04 .story-card:nth-child(even),.tpl-style-19 .story-card:nth-child(even){transform:rotate(1deg)}
+.tpl-style-11 .story-card{border-radius:0;border-left:3px solid var(--gold)}
+.tpl-style-05 .story-card{border-radius:30px;box-shadow:0 10px 30px rgba(232,160,192,.15)}
+
 @media(max-width:800px){
 [class^="card-"] .hero{grid-template-columns:1fr!important}
 [class^="card-"] .hero-left{padding:80px 30px!important}
@@ -2826,7 +2966,8 @@ const typeClassMap = {
 'Memorial': 'card-memorial', 'Custom': 'card-custom'
 };
 const cardClass = typeClassMap[inv.type] || 'card-custom';
-document.getElementById('site').className = `visible ${cardClass}`;
+const tplClass = inv.design_layout && inv.design_layout.startsWith('style-') ? `tpl-${inv.design_layout}` : '';
+document.getElementById('site').className = `visible ${cardClass} ${tplClass}`.trim();
 document.getElementById('siteLogo').textContent = inv.names;
 document.getElementById('heroBg').style.backgroundImage = `url('${parseDriveUrl(inv.hero_image)}')`;
 document.getElementById('heroEyebrow').textContent = content.eyebrow;
